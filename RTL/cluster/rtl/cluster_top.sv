@@ -640,9 +640,14 @@ module cluster_top #(
         if (j < batch_act_digits)
           idata[4*j+:4] = plane[4*(int'(command.cim_act_slot_sel[3*m+:3])*batch_act_digits+j)+:4];
     end
+`ifdef CLUSTER_MAPPED_SINGLEMACRO
+    // The mapped SingleMacro already has clock gating enabled and no parameters.
+    SingleMacro u_macro (
+`else
     SingleMacro #(
       .USE_CLOCK_GATING(USE_CLOCK_GATING)
     ) u_macro (
+`endif
       .clock(clock),
       .reset_n(reset_n),
       .rstn_config(rstn_config),

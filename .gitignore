@@ -12,3 +12,15 @@
 /transcript
 
 **/__pycache__/
+
+# Cluster synthesis keeps source scripts, SDC and logs. Generated run data stays local.
+/syn/*
+!/syn/script/
+!/syn/log/
+/syn/script/*
+!/syn/script/*.sh
+!/syn/script/*.tcl
+!/syn/script/*.sdc
+/syn/log/**
+!/syn/log/**/
+!/syn/log/**/*.log
