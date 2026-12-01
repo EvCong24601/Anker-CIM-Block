@@ -14,7 +14,9 @@ rtl/ 包含 cluster_top.sv、ClusterReduceTree.sv、cluster_pkg.sv 和 cluster_f
 
 在已配置 Design Compiler 的 FICS `boltzmann` 节点，从仓库根目录运行 `bash syn/script/run_cluster.sh`。传入 `link` 可只检查库、网表链接和约束。脚本读入 `SingleMacro_sramwrap` 中的固定门级网表，保护 8 个 `SingleMacro` 实例并检查 16 个 SRAM 实例。
 
-标准单元库为 TT、0.8 V、85 °C，SRAM 库为 TT、0.8 V、25 °C。时钟周期为 3.2 ns，非时钟输入延迟为 2.24 ns，输出延迟为 0.96 ns。运行输出按批次写入 `syn/log`、`syn/work`、`syn/unmapped`、`syn/mapped` 和 `syn/report`。
+标准单元库为 TT、0.8 V、85 °C，SRAM 库为 TT、0.8 V、25 °C。时钟周期为 3.2 ns，非时钟输入延迟为 2.24 ns，输出延迟为 0.96 ns。
+
+[`synopsys_dc.setup`](../../syn/synopsys_dc.setup) 统一配置路径和库，并创建 `lib/`、`log/`、`mapped/`、`report/`、`script/`、`unmapped/`、`upf/` 和 `work/`。日志、工作库、报告和网表按批次写入对应目录。
 
 OS/WS/AS count 各9bit、范围1～511，Command 共102bit，最低位为 cim_signed_en。DW 按 K=256，W2/W4/W8 分别使用2/4/8个完整ACT槽和Macro，由OC、split、enable mask控制。每个任务握手一次 cmd，weight 和 ACT 各自按序传输。两路的首个操作数可在 cmd 握手沿接收。默认OUTPUT_PSUM_DEPTH=16统一设置Psum及权重地址深度；MAX_CONTEXTS默认64。WS/AS不能同时大于1，容量限制继续有效。
 

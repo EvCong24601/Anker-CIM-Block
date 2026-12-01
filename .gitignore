@@ -15,6 +15,7 @@
 
 # Cluster synthesis keeps source scripts, SDC and logs. Generated run data stays local.
 /syn/*
+!/syn/synopsys_dc.setup
 !/syn/script/
 !/syn/log/
 /syn/script/*

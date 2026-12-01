@@ -1,0 +1,37 @@
+# Source this file from the Cluster Design Compiler flow.
+set PJ_PATH [file dirname [file dirname [file normalize [info script]]]]
+set SYN_ROOT_PATH [file join $PJ_PATH syn]
+set RTL_PATH [file join $PJ_PATH RTL cluster rtl]
+set SINGLE_MACRO_PATH [file join $PJ_PATH SingleMacro_sramwrap]
+set SCRIPT_PATH [file join $SYN_ROOT_PATH script]
+set LIB_PATH [file join $SYN_ROOT_PATH lib]
+set LOG_PATH [file join $SYN_ROOT_PATH log]
+set MAPPED_PATH [file join $SYN_ROOT_PATH mapped]
+set UNMAPPED_PATH [file join $SYN_ROOT_PATH unmapped]
+set REPORT_PATH [file join $SYN_ROOT_PATH report]
+set UPF_PATH [file join $SYN_ROOT_PATH upf]
+set WORK_PATH [file join $SYN_ROOT_PATH work]
+file mkdir $LIB_PATH $LOG_PATH $MAPPED_PATH $UNMAPPED_PATH $REPORT_PATH $SCRIPT_PATH $UPF_PATH $WORK_PATH
+
+set std_root /lamport/shared/hzzhu/techlib/tn22ull/stdcell/TSMCHOME/digital/Front_End/timing_power_noise/NLDM
+
+# HVT mapping and SVT ICG linking at TT, 0.8 V, 85 C.
+set cluster_target_dbs [list \
+    [file join $std_root tcbn22ullbwp30p140hvt_110b tcbn22ullbwp30p140hvttt0p8v85c.db]]
+set cluster_link_dbs [list \
+    [file join $std_root tcbn22ullbwp30p140_110b tcbn22ullbwp30p140tt0p8v85c.db] \
+    [file join $SINGLE_MACRO_PATH lib hdsram256w512btop_tt_scalar.db]]
+# The bundled SRAM model is at TT, 0.8 V, 25 C.
+set single_macro_netlist [file join $SINGLE_MACRO_PATH syn syn_files_SingleMacro \
+    20261126_193623_312p5MHz_22nmHVT_TT_sramwrap SingleMacro.syn.v]
+
+foreach path [concat $cluster_target_dbs $cluster_link_dbs [list $single_macro_netlist]] {
+    if {![file isfile $path] || ![file readable $path] || [file size $path] == 0} {
+        error "Missing or unreadable synthesis input: $path"
+    }
+    puts "SYNTHESIS_INPUT $path"
+}
+set_app_var search_path [concat [list . $PJ_PATH $RTL_PATH $SCRIPT_PATH $LIB_PATH] [get_app_var search_path]]
+set_app_var target_library $cluster_target_dbs
+set_app_var synthetic_library [list dw_foundation.sldb]
+set_app_var link_library [concat [list *] $cluster_target_dbs $cluster_link_dbs [get_app_var synthetic_library]]

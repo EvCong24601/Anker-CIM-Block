@@ -10,10 +10,7 @@ proc check_macro_hierarchy {stage} {
 
 if {[catch {
     set script_dir [file dirname [file normalize [info script]]]
-    set syn_dir [file dirname $script_dir]
-    set repo_dir [file dirname $syn_dir]
-    set cluster_rtl [file join $repo_dir RTL cluster rtl]
-    set macro_dir [file join $repo_dir SingleMacro_sramwrap]
+    source [file join $script_dir .. synopsys_dc.setup]
     set top cluster_top
 
     set stage compile
@@ -30,10 +27,10 @@ if {[catch {
     if {![regexp {^[A-Za-z0-9_-]+$} $run_id]} {
         error "Invalid CLUSTER_SYN_RUN_ID: $run_id"
     }
-    set work_dir [file join $syn_dir work $run_id]
-    set unmapped_dir [file join $syn_dir unmapped $run_id]
-    set mapped_dir [file join $syn_dir mapped $run_id]
-    set report_dir [file join $syn_dir report $run_id]
+    set work_dir [file join $WORK_PATH $run_id]
+    set unmapped_dir [file join $UNMAPPED_PATH $run_id]
+    set mapped_dir [file join $MAPPED_PATH $run_id]
+    set report_dir [file join $REPORT_PATH $run_id]
     file mkdir $work_dir $unmapped_dir $report_dir
     cd $work_dir
     define_design_lib WORK -path $work_dir
@@ -41,23 +38,6 @@ if {[catch {
         set_host_options -max_cores $::env(SLURM_CPUS_PER_TASK)
     }
 
-    set nldm /lamport/shared/hzzhu/techlib/tn22ull/stdcell/TSMCHOME/digital/Front_End/timing_power_noise/NLDM
-    set hvt_db [file join $nldm tcbn22ullbwp30p140hvt_110b tcbn22ullbwp30p140hvttt0p8v85c.db]
-    set svt_db [file join $nldm tcbn22ullbwp30p140_110b tcbn22ullbwp30p140tt0p8v85c.db]
-    set sram_db [file join $macro_dir lib hdsram256w512btop_tt_scalar.db]
-    set macro_netlist [file join $macro_dir syn syn_files_SingleMacro \
-        20261126_193623_312p5MHz_22nmHVT_TT_sramwrap SingleMacro.syn.v]
-    foreach path [list $hvt_db $svt_db $sram_db $macro_netlist] {
-        if {![file readable $path] || [file size $path] == 0} {
-            error "Missing or unreadable synthesis input: $path"
-        }
-        puts "SYNTHESIS_INPUT $path"
-    }
-
-    set_app_var target_library [list $hvt_db]
-    set_app_var synthetic_library [list dw_foundation.sldb]
-    set_app_var link_library [concat [list * $hvt_db $svt_db $sram_db] [get_app_var synthetic_library]]
-    set_app_var search_path [linsert [get_app_var search_path] 0 $cluster_rtl]
     set_app_var link_preserve_dangling_pins true
     set_app_var verilogout_show_unconnected_pins true
 
@@ -65,7 +45,7 @@ if {[catch {
         file mkdir $mapped_dir
         set_svf [file join $mapped_dir ${top}.svf]
     }
-    read_verilog $macro_netlist
+    read_verilog $single_macro_netlist
     set macro_design [get_designs -quiet SingleMacro]
     if {[sizeof_collection $macro_design] != 1} {
         error "The mapped netlist did not define SingleMacro exactly once"
@@ -74,10 +54,10 @@ if {[catch {
     # Only the Cluster's own ICG wrapper is analyzed. This version uses the SVT
     # ICG name in the TSMC library, while the imported netlist supplies all Macro logic.
     set rtl_files [list \
-        [file join $cluster_rtl cluster_pkg.sv] \
-        [file join $macro_dir rtl MacroClockGate.sv] \
-        [file join $cluster_rtl ClusterReduceTree.sv] \
-        [file join $cluster_rtl cluster_top.sv]]
+        [file join $RTL_PATH cluster_pkg.sv] \
+        [file join $SINGLE_MACRO_PATH rtl MacroClockGate.sv] \
+        [file join $RTL_PATH ClusterReduceTree.sv] \
+        [file join $RTL_PATH cluster_top.sv]]
     if {![analyze -format sverilog -define {SYNTHESIS CLUSTER_MAPPED_SINGLEMACRO} $rtl_files]} {
         error "Could not analyze Cluster RTL"
     }
@@ -101,7 +81,7 @@ if {[catch {
     set_dont_touch $macro_design true
     set_dont_touch $macros true
 
-    source [file join $script_dir cluster_tt_3p2ns.sdc]
+    source [file join $SCRIPT_PATH cluster_tt_3p2ns.sdc]
     set_fix_hold [get_clocks clock]
     set_fix_multiple_port_nets -buffer_constants -all
     write_sdc -nosplit [file join $unmapped_dir ${top}.sdc]
