@@ -31,7 +31,8 @@ if {[catch {
     set unmapped_dir [file join $UNMAPPED_PATH $run_id]
     set mapped_dir [file join $MAPPED_PATH $run_id]
     set report_dir [file join $REPORT_PATH $run_id]
-    file mkdir $work_dir $unmapped_dir $report_dir
+    set log_dir [file join $LOG_PATH $run_id]
+    file mkdir $work_dir $unmapped_dir $report_dir $log_dir
     cd $work_dir
     define_design_lib WORK -path $work_dir
     if {[info exists ::env(SLURM_CPUS_PER_TASK)]} {
@@ -80,15 +81,20 @@ if {[catch {
     set_boundary_optimization $macros false
     set_dont_touch $macro_design true
     set_dont_touch $macros true
+    puts "CLUSTER_LINK_OK $run_id (8 frozen SingleMacro instances, 16 linked SRAM leaves)"
 
     source [file join $SCRIPT_PATH cluster_tt_3p2ns.sdc]
     set_fix_hold [get_clocks clock]
     set_fix_multiple_port_nets -buffer_constants -all
+    check_timing > [file join $log_dir check_timing.log]
+    check_design > [file join $log_dir check_design.log]
+    check_mv_design -verbose > [file join $log_dir check_mv_design.log]
     write_sdc -nosplit [file join $unmapped_dir ${top}.sdc]
-    check_design > [file join $report_dir precompile_check_design.rpt]
     report_clock > [file join $report_dir clocks.rpt]
     report_reference -hierarchy > [file join $report_dir precompile_references.rpt]
-    puts "CLUSTER_LINK_OK $run_id (8 frozen SingleMacro instances, 16 linked SRAM leaves)"
+    report_timing -delay_type max -max_paths 10 > [file join $report_dir precompile_timing_setup.rpt]
+    report_timing -delay_type min -max_paths 10 > [file join $report_dir precompile_timing_hold.rpt]
+    puts "CLUSTER_PRECOMPILE_CHECKS_DONE $run_id ($log_dir)"
 
     if {$stage eq "compile"} {
         write_file -format ddc -hierarchy -output [file join $unmapped_dir ${top}.ddc]

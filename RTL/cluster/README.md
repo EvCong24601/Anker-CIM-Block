@@ -12,7 +12,7 @@ rtl/ 包含 cluster_top.sv、ClusterReduceTree.sv、cluster_pkg.sv 和 cluster_f
 
 ## Cluster 综合
 
-在已配置 Design Compiler 的 FICS `boltzmann` 节点，从仓库根目录运行 `bash syn/script/run_cluster.sh`。传入 `link` 可只检查库、网表链接和约束。脚本读入 `SingleMacro_sramwrap` 中的固定门级网表，保护 8 个 `SingleMacro` 实例并检查 16 个 SRAM 实例。
+在已配置 Design Compiler 的 FICS `boltzmann` 节点，从仓库根目录运行 `bash syn/script/run_cluster.sh`。传入 `link` 可仅运行编译前检查。脚本读入 `SingleMacro_sramwrap` 中的固定门级网表，保护 8 个 `SingleMacro` 实例并检查 16 个 SRAM 实例。链接和加载约束后，`check_timing`、`check_design` 和 `check_mv_design` 分别写入 `syn/log/<run-id>/`。编译前 setup/hold 路径写入 `syn/report/<run-id>/`。
 
 标准单元库为 TT、0.8 V、85 °C，SRAM 库为 TT、0.8 V、25 °C。时钟周期为 3.2 ns，非时钟输入延迟为 2.24 ns，输出延迟为 0.96 ns。
 
