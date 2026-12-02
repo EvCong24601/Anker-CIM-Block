@@ -23,7 +23,7 @@ set cluster_link_dbs [list \
     [file join $SINGLE_MACRO_PATH lib hdsram256w512btop_tt_scalar.db]]
 # The bundled SRAM model is at TT, 0.8 V, 25 C.
 set single_macro_netlist [file join $SINGLE_MACRO_PATH syn syn_files_SingleMacro \
-    20261126_193623_312p5MHz_22nmHVT_TT_sramwrap SingleMacro.syn.v]
+    20261202_134919_312p5MHz_22nmHVT_TT85C_sramwrap SingleMacro.syn.v]
 
 foreach path [concat $cluster_target_dbs $cluster_link_dbs [list $single_macro_netlist]] {
     if {![file isfile $path] || ![file readable $path] || [file size $path] == 0} {
