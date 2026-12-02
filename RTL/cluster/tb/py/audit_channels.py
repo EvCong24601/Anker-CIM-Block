@@ -16,11 +16,17 @@ def audit(directory):
     issue_index = act_count = weight_count = issues_due = 0
     totals = Counter()
     uninterrupted = []
+    offered_cycle = None
+    offer_cycles = []
     for event in events:
         e = {k: int(v, 16 if k.endswith('_hex') else 10) for k, v in event.items()}
         command = e['cmd_valid'] and e['cmd_ready']
         weight = e['weight_valid'] and e['weight_ready']
         act = e['act_valid'] and e['act_ready']
+        if e['cmd_valid'] and offered_cycle is None:
+            offered_cycle = e['cycle']
+        if offered_cycle is not None:
+            assert e['cmd_valid'], 'Command offer was withdrawn before acceptance'
         # Per-stream quotas decide ownership even on a command edge.
         old_act = bool(act and acts_left)
         old_weight = bool(weight and weights_left)
@@ -33,30 +39,23 @@ def audit(directory):
                 ctx, phase = divmod(within, phases)
             act_index = (tile * ws + (ctx if ws > 1 else 0)) * phases + phase
             weight_index = tile * ac + (ctx if ac > 1 else 0)
-            needs_act = act_count <= act_index
-            needs_weight = weight_count <= weight_index
-            eligible = (act_count + old_act > act_index and
-                        weight_count + old_weight > weight_index)
+            eligible = act_count > act_index and weight_count > weight_index
             if eligible:
                 assert (e['tile'], e['context'], e['phase']) == (tile, ctx, phase)
-                if needs_act or needs_weight:
-                    key = 'both' if needs_act and needs_weight else 'act' if needs_act else 'weight'
-                    totals['same_edge_issue_' + key] += 1
+                if old_act or old_weight:
+                    key = 'both' if old_act and old_weight else 'act' if old_act else 'weight'
+                    totals['issue_with_buffer_refill_' + key] += 1
         assert e['issue'] == eligible, ('issue eligibility', e['cycle'], job_index, issue_index)
         issue_index += int(eligible)
         totals['act_accepts'] += int(act)
         totals['weight_accepts'] += int(weight)
         if command:
+            assert offered_cycle < e['cycle'], 'Command accepted before offer was sampled'
+            offer_cycles.append(offered_cycle)
+            offered_cycle = None
             assert issue_index == issues_due, 'Command accepted before previous final issue'
-            if old_act or old_weight:
-                key = 'both' if old_act and old_weight else 'act' if old_act else 'weight'
-                totals['turnover_with_old_' + key] += 1
-            acts_left -= old_act
-            weights_left -= old_weight
             assert acts_left == weights_left == 0, (job_index, acts_left, weights_left)
             assert act == e['act_valid'] and weight == e['weight_valid'], 'Beat refused on command edge'
-            act = act and not old_act
-            weight = weight and not old_weight
             j = jobs[job_index]
             assert int(j['cmd_accept']) == e['cycle']
             totals['cmd_with_both_operands' if act and weight else
@@ -92,14 +91,13 @@ def audit(directory):
             totals['output_cycles_while_issue_stalled'] += 1
         if e['issue'] and (not e['act_ready'] or not e['weight_ready']):
             totals['issue_cycles_despite_input_not_ready'] += 1
-        assert not e['cmd_valid'] or e['cmd_ready'], 'Command offered outside ready window'
+    assert offered_cycle is None, 'Unaccepted command at end of trace'
     assert job_index == len(jobs) and acts_left == weights_left == 0
     assert issue_index == issues_due
     assert totals['output_cycles_while_issue_stalled'] > 0
     assert totals['issue_cycles_despite_input_not_ready'] > 0
-    assert totals['zero_bubble_turnovers'] >= 210
-    assert all(totals['same_edge_issue_' + key] for key in ('act', 'weight', 'both'))
-    assert all(totals['turnover_with_old_' + key] for key in ('act', 'weight', 'both'))
+    assert totals['zero_bubble_turnovers'] > 0
+    assert all(totals['issue_with_buffer_refill_' + key] for key in ('act', 'weight', 'both'))
     assert all(totals[key] for key in ('cmd_with_both_operands', 'cmd_with_act_only',
                                        'cmd_with_weight_only', 'cmd_without_operands'))
     for j, supplied in zip(jobs, uninterrupted):
@@ -116,8 +114,11 @@ def audit(directory):
         (same if int(j['same_config']) else switched)[bubbles] += 1
         if 'prior_drain' in jobs[index+1]:
             horizon = int(jobs[index+1]['prior_drain'])
+            expected_accept = max(horizon, offer_cycles[index+1] + 1)
+            actual_accept = int(jobs[index+1]['cmd_accept'])
+            assert actual_accept == expected_accept, ('command acceptance', index+1, actual_accept, expected_accept)
             if horizon > int(j['last_issue']):
-                acceptance_after_last_output[int(jobs[index+1]['cmd_accept']) - horizon] += 1
+                acceptance_after_last_output[actual_accept - expected_accept] += 1
         elif not int(j['same_config']) and int(j['last_output']) >= 0:
             acceptance_after_last_output[int(jobs[index+1]['cmd_accept']) - int(j['last_output'])] += 1
     # The pending command must enter on the earliest safe edge.

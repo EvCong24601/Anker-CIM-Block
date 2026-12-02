@@ -1,4 +1,3 @@
-`define TB_COMMAND_DUT g_cluster[0].dut
 `include "include/cluster_channel_driver.svh"
 // Matrix loading and physical packing checks are distinct from DUT checks.
 task automatic load_gemm_os1_ws32_w8a16_vectors();

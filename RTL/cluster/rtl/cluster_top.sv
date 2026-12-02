@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-// Three-channel Cluster: no pending command or output payload register.
+// Three-channel Cluster with registered ingress.
 //
 // File map. Search for "=====" to jump between the sections below:
 //    1. Parameters and ports
@@ -73,6 +73,14 @@ module cluster_top #(
   output logic        mbist_out_of_repair_o
 );
   import cluster_pkg::*;
+  // Only the ready/issue arbitration needs a registered copy. The functional
+  // request itself is captured by the existing per-Macro SRAM latches.
+  logic sram_cs_q;
+  always_ff @(posedge clock or negedge reset_n) begin
+    if (!reset_n) sram_cs_q <= 1'b0;
+    else sram_cs_q <= sram_cs_en;
+  end
+
   // Sample once at the Cluster boundary, then broadcast to all SRAM wrappers.
   logic [7:0] timing_config_q;
   logic waen_q, raen_q;
@@ -106,7 +114,7 @@ module cluster_top #(
   `include "cluster_check_func.sv"
 `endif
   // ===== 2. Batch decode nets and pipeline declarations =====
-  cluster_ctrl_t command;
+  cluster_ctrl_t command, batch_command;
   // Batch-invariant combinational decode; no additional configuration DFFs.
   logic [31:0] batch_lane_mask, batch_macro_demand;
   logic [2:0] batch_macro_group[0:7];
@@ -158,10 +166,7 @@ module cluster_top #(
   assign a4_packet = batch_is_as && batch_activation_bits == 4;
   // A lane forwarding the final missing old beat consumes it directly. On
   // turnover only the *other* beats may update the new job's input state.
-  wire forward_act, forward_weight;
-  wire store_act = act_accept && !(cmd_accept && forward_act);
-  wire act_buffer_we = store_act && !(forward_act && release_plane);
-  wire store_weight = weight_accept && !(cmd_accept && forward_weight);
+  wire act_buffer_we = act_accept;
   wire incoming_a4 = abits(int'(cmd_i.cim_precision)) == 4;
   wire [8:0] receive_ws_count = cmd_accept ? cmd_i.cim_ws_cnt : batch_command.cim_ws_cnt;
   wire [8:0] receive_as_count = cmd_accept ? cmd_i.cim_as_cnt : batch_command.cim_as_cnt;
@@ -170,9 +175,9 @@ module cluster_top #(
   // Only one of WS/AS can exceed one. Its stream owns the intra-tile counter.
   wire [REUSE_COUNT_W - 1:0] reuse_count = REUSE_COUNT_W'(receive_ws_count > 1 ? receive_ws_count : receive_as_count);
   wire [REUSE_COUNT_W - 1:0] receive_left = cmd_accept ? reuse_count : reuse_left;
-  wire consume_reuse = (receive_ws_count > 1 && store_act && receive_frame_end) ||
-                       (receive_as_count > 1 && store_weight);
-  assign deep_weight_active = store_weight && receive_deep_as;
+  wire consume_reuse = (receive_ws_count > 1 && act_accept && receive_frame_end) ||
+                       (receive_as_count > 1 && weight_accept);
+  assign deep_weight_active = weight_accept && receive_deep_as;
   assign write_context_slot = (cmd_accept || tile_end) ? 0 : 32'(command_count);
   wire [3:0] act_plane_clock;
   for (genvar p = 0; p < 4; p++) begin : g_act_plane
@@ -228,7 +233,7 @@ module cluster_top #(
       mbist_start_q <= mbist_test_memory_start_i;
       mbist_id_q <= mbist_macro_id_i;
       mbist_eligible_q <= bist_state == BIST_IDLE && !batch_active &&
-                          !packet_active && !sram_cs_en && !cmd_accept;
+                          !packet_active && !sram_cs_en && !cmd_valid_i;
     end
   end
   wire [7:0] bist_done, bist_busy, bist_valid, bist_unrepairable;
@@ -251,7 +256,7 @@ module cluster_top #(
   end
   wire [7:0] bist_select = bist_state == BIST_DISPATCH ? (8'b1 << bist_id) : 8'b0;
   wire bist_accept = mbist_start_q && mbist_eligible_q && !mbist_test_busy_o &&
-                     !batch_active && !packet_active && !sram_cs_en;
+                     !batch_active && !packet_active && !sram_cs_q;
   assign mbist_test_busy_o = bist_state != BIST_IDLE;
   always_ff @(posedge clock or negedge reset_n) begin
     if (!reset_n) begin
@@ -262,7 +267,7 @@ module cluster_top #(
       mbist_out_of_repair_o <= 0;
       mbist_test_error_sbk_o <= '0;
     end else case (bist_state)
-      BIST_IDLE: if (bist_accept) begin
+      BIST_IDLE: if (bist_accept && !sram_cs_en) begin
         bist_id <= mbist_id_q;
         mbist_test_done_o <= 0;
         mbist_test_memory_valid_o <= 0;
@@ -310,7 +315,7 @@ module cluster_top #(
 `ifndef SYNTHESIS
   always @(posedge clock)
     if (reset_n) begin
-      if (sram_cs_en && (batch_active || packet_active || cmd_valid_i || (|macro_valid)))
+      if (sram_cs_en && (batch_active || packet_active || cmd_accept || (|macro_valid)))
         $fatal(1, "CLUSTER_SRAM_PROTOCOL: regular access overlaps compute");
       if (sram_cs_en && ((^{sram_wr_en, sram_macro_group, sram_bank_sel, sram_row_addr}) === 1'bx))
         $fatal(1, "CLUSTER_SRAM_PROTOCOL: unknown regular address/control");
@@ -347,14 +352,15 @@ module cluster_top #(
   txn_meta_t pipe_meta[0:4];
   txn_meta_t tmp_path_meta[0:2];
   logic [CONTEXT_W - 1:0] raw_path_context[0:2];
-  pipeline_cfg_t raw_path_cfg[0:2];
   logic [31:0] tmp_path_lanes[0:2], raw_path_lanes[0:2];
+  logic [2:0] tmp_as_q, tmp_fuse_q, tmp_acc_q, tmp_write_q, tmp_done_q;
   logic [31:0] path_lanes[0:2];
   tag_t early_tag, macro_tag, red1_tag, red2_tag;
   tag_t tap_tag[0:2];
   wire [2:0] tap_valid;
   wire [31:0] tap_mask[0:2];
   wire [671:0] tap_data[0:2];
+  wire [2:0] tap_writes_psum, tap_ws_fuse;
   always_comb begin
     tap_tag[0] = macro_tag;
     tap_tag[1] = red1_tag;
@@ -373,14 +379,14 @@ module cluster_top #(
   // the final mathematical sum.
   logic signed [31:0] psum[0:OUTPUT_BUFFER_DEPTH - 1][0:31];
   wire [OUTPUT_BUFFER_DEPTH - 1:0] psum_depth_open;
-  cluster_ctrl_t batch_command;
   // All lanes on a reduction path have the same capture and publication edges.
   logic [2:0] tmp_path_valid, psum_path_valid;
   wire [31:0] tmp_input_cg_en;
   wire [31:0] psum_cg_en[0:OUTPUT_BUFFER_DEPTH - 1];
   wire [31:0] tmp_input_clock;
-  wire [31:0] psum_clock[0:OUTPUT_BUFFER_DEPTH - 1];
+  wire [7:0] psum_group_clock[0:OUTPUT_BUFFER_DEPTH - 1];
   logic [31:0] capture_valid;
+  logic [31:0] capture_ws_fuse;
   tag_t capture_tag[0:31];
   longint signed capture_data[0:31];
   longint signed fusion_a[0:31], fusion_b[0:31], fusion_result[0:31];
@@ -540,10 +546,6 @@ module cluster_top #(
     macro_tag = expand_meta(pipe_meta[2]);
     red1_tag = expand_meta(pipe_meta[3]);
     red2_tag = expand_meta(pipe_meta[4]);
-    for (int path = 0; path < 3; path++) begin
-      tmp_path_lanes[path] = pipeline_lanes(tmp_path_meta[path].cfg,path);
-      raw_path_lanes[path] = pipeline_lanes(raw_path_cfg[path],path);
-    end
     for (int l = 0; l < 32; l++) begin
       tmp_tag[l] = '0;
       raw_context[l] = 0;
@@ -558,28 +560,23 @@ module cluster_top #(
     end
   end
   // ===== 8. Independent channel reception and issue scheduling =====
-  // An empty slot can always accept its next beat. Derive forwarding from
-  // that capacity directly so issue does not feed back through ready.
+  // Issue only registered operands. A retiring beat can free a slot for
+  // replacement on the same edge, without depending on the incoming valid.
   wire buffered_weight = deep_batch ? context_idx < command_count : weight_available;
   wire issue_last_tile = tile == batch_last_tile;
-  assign forward_act = packet_active && !sram_cs_en && act_tiles_left != 0 &&
-      !act_slice_valid[phase] && external_phase == phase && act_valid_i;
-  assign forward_weight = packet_active && !sram_cs_en && weight_tiles_left != 0 &&
-      !buffered_weight && (!deep_batch || context_idx == command_count) && weight_valid_i;
   always_comb begin
     command = batch_command;
     phases = batch_phase_count;
     contexts = batch_command.cim_ws_cnt > 1 ? int'(batch_command.cim_ws_cnt) : int'(batch_command.cim_as_cnt);
-    plane = forward_act ? act_data_i : act_buffer[1024*phase+:1024];
+    plane = act_buffer[1024*phase+:1024];
     issue_mask = batch_lane_mask;
     active = batch_macro_active;
     final_issue = phase == batch_last_phase && issue_last_tile;
-    issue = packet_active && (act_slice_valid[phase] || forward_act) && (buffered_weight || forward_weight);
+    issue = packet_active && !sram_cs_q && act_slice_valid[phase] && buffered_weight;
     ren = active & {8{issue}};
     for (int m = 0; m < 8; m++) station[m] = !hold_valid[m] || hold_addr[m] != issue_weight_address;
   end
-  assign issue_weight_address = forward_weight ? weight_raddr_i :
-      deep_batch ? context_address[context_idx] : packet_weight_address;
+  assign issue_weight_address = deep_batch ? context_address[context_idx] : packet_weight_address;
   assign tile_end = issue && phase == batch_last_phase && context_idx == contexts - 1;
   assign job_end = tile_end && issue_last_tile;
   assign release_plane = issue && (!batch_is_as || context_idx == contexts - 1);
@@ -599,21 +596,42 @@ module cluster_top #(
   end
   assign drain_safe = !upstream_busy && !pending_psum;
   // Ready is a capacity promise; reset qualification belongs to the protocol.
-  logic pipeline_compatible;
+  logic pipeline_compatible, cmd_offer_q, cmd_compatible_q;
+  wire [4:0] next_compat_live;
+  // Qualification is registered. Compare the transactions that will still
+  // occupy a pipe stage or tmp after this edge. The new issue uses batch_command.
+  assign next_compat_live[1:0] = pipe_live[1:0];
+  assign next_compat_live[2] = pipe_live[2] &&
+      (|(pipeline_lanes(pipe_meta[2].cfg,1) | pipeline_lanes(pipe_meta[2].cfg,2)) ||
+       (tap_valid[0] && pipe_meta[2].cfg.accum_mode != 0));
+  assign next_compat_live[3] = pipe_meta[3].valid &&
+      (|pipeline_lanes(pipe_meta[3].cfg,2) || (tap_valid[1] && pipe_meta[3].cfg.accum_mode != 0));
+  assign next_compat_live[4] = tap_valid[2] && pipe_meta[4].cfg.accum_mode != 0;
   always_comb begin : compatible_inflight
     pipeline_compatible = compatible_pipeline(pipeline_config(cmd_i),pipeline_config(batch_command));
     for (int s = 0; s < 5; s++)
-      if (pipe_live[s]) pipeline_compatible &= compatible_pipeline(pipeline_config(cmd_i),pipe_meta[s].cfg);
-    for (int path = 0; path < 3; path++)
-      if (tmp_path_valid[path] && tmp_path_meta[path].cfg.accum_mode != 0)
-        pipeline_compatible &= compatible_pipeline(pipeline_config(cmd_i),tmp_path_meta[path].cfg);
+      if (next_compat_live[s]) pipeline_compatible &= compatible_pipeline(pipeline_config(cmd_i),pipe_meta[s].cfg);
   end
-  assign cmd_ready_o = !mbist_test_busy_o && !bist_accept && !sram_cs_en && input_slot_free && (!batch_active || pipeline_compatible || drain_safe);
+  // The sender holds valid and the descriptor until the handshake. Sample
+  // only the offer and the compatibility result. A new accepted command can
+  // change the comparison baseline, so discard that command's qualification.
+  // Until then any new in-flight work uses batch_command, already compared.
+  always_ff @(posedge clock or negedge reset_n) begin
+    if (!reset_n) begin
+      cmd_offer_q <= 1'b0;
+      cmd_compatible_q <= 1'b0;
+    end else begin
+      cmd_offer_q <= cmd_valid_i && !cmd_accept;
+      cmd_compatible_q <= cmd_valid_i && !cmd_accept && pipeline_compatible;
+    end
+  end
+  assign cmd_ready_o = cmd_offer_q && !mbist_test_busy_o && !bist_accept && !sram_cs_q &&
+      input_slot_free && (!batch_active || cmd_compatible_q || drain_safe);
   // Each stream is ordered independently. The old job has first claim on
   // its last missing beat; a stream already finished may start the next job.
-  assign act_ready_o = cmd_accept || (!sram_cs_en && packet_active && act_tiles_left != 0 &&
+  assign act_ready_o = cmd_ready_o || (!sram_cs_q && packet_active && act_tiles_left != 0 &&
       (!act_slice_valid[external_phase] || (release_plane && phase == external_phase)));
-  assign weight_ready_o = cmd_accept || (!sram_cs_en && packet_active && weight_tiles_left != 0 &&
+  assign weight_ready_o = cmd_ready_o || (!sram_cs_q && packet_active && weight_tiles_left != 0 &&
       (deep_batch ? (command_count < contexts || tile_end) : (!weight_available || release_weight)));
   // tmp-backed results are visible as soon as the final tmp write completes.
   // The consumer samples them before the following edge may overwrite tmp.
@@ -655,7 +673,7 @@ module cluster_top #(
       .waen(waen_q),
       .raen(raen_q),
       .mbist_select(bist_select[m]),
-      .mbist_repair_we(mbist_repair_we_i && (mbist_macro_id_i == 3'(m))),
+      .mbist_repair_we(repair_write_mask[m]),
       .mbist_config(mbist_test_red_sbk_i),
       .mbist_busy(bist_busy[m]),
       .mbist_done(bist_done[m]),
@@ -704,6 +722,7 @@ module cluster_top #(
   );
   always_comb begin : collect_tmp
     capture_valid = '0;
+    capture_ws_fuse = '0;
     for (int l = 0; l < 32; l++) begin
       capture_tag[l]  = '0;
       capture_data[l] = 0;
@@ -713,6 +732,7 @@ module cluster_top #(
       for (int l = 0; l < 32; l++)
       if (tap_mask[path][l]) begin
         capture_valid[l] = 1;
+        capture_ws_fuse[l] = tap_ws_fuse[path];
         capture_tag[l]   = tap_tag[path];
         capture_data[l]  = longint'($signed(tap_data[path][21*l+:21]));
       end
@@ -725,6 +745,11 @@ module cluster_top #(
   assign tmp_input_cg_en = tap_mask[0] | tap_mask[1] | tap_mask[2];
   assign tmp_valid = expand_path_mask(tmp_path_valid, tmp_path_lanes);
   assign psum_raw_valid = expand_path_mask(psum_path_valid, raw_path_lanes);
+  wire [31:0] tmp_as_lane = expand_path_mask(tmp_path_valid & tmp_as_q, tmp_path_lanes);
+  wire [31:0] tmp_fuse_lane = expand_path_mask(tmp_path_valid & tmp_fuse_q, tmp_path_lanes);
+  assign acc_enable = expand_path_mask(tmp_path_valid & tmp_acc_q, tmp_path_lanes);
+  assign psum_write = expand_path_mask(tmp_path_valid & tmp_write_q, tmp_path_lanes);
+  assign result_done = expand_path_mask(tmp_path_valid & tmp_done_q, tmp_path_lanes);
   for (genvar l = 0; l < 32; l++) begin : g_tmp_input
     MacroClockGate #(
       .ENABLE_GATING(USE_CLOCK_GATING)
@@ -748,9 +773,13 @@ module cluster_top #(
   for (genvar path = 0; path < 3; path++) begin : g_shared_meta
     wire tmp_meta_clock, raw_meta_clock;
     wire tmp_meta_req, raw_meta_req;
+    wire tap_is_as = tap_tag[path].cfg.accum_mode == 2;
+    wire tap_first_phase = tap_tag[path].ph == 0;
+    wire tap_last_phase = tap_tag[path].ph == int'(tap_tag[path].cfg.last_phase);
+    assign tap_ws_fuse[path] = !tap_is_as && !tap_first_phase;
+    assign tap_writes_psum[path] = tap_is_as || (tap_tag[path].cfg.accum_mode == 1 && tap_last_phase);
     assign tmp_meta_req = tap_valid[path] && (|tap_mask[path]);
-    assign raw_meta_req = tmp_path_valid[path] && tmp_path_meta[path].cfg.accum_mode != 0 &&
-                          (|(result_done & tmp_path_lanes[path]));
+    assign raw_meta_req = tmp_path_valid[path] && tmp_write_q[path] && tmp_done_q[path];
     always_ff @(posedge clock or negedge reset_n) begin
       if (!reset_n) begin
         tmp_path_valid[path] <= 1'b0;
@@ -774,16 +803,34 @@ module cluster_top #(
       .enable(raw_meta_req),
       .gated_clock(raw_meta_clock)
     );
+    // Capture routing and operand controls with the tmp result. The next
+    // cycle still reads the current Psum history for the selected context.
     always_ff @(posedge tmp_meta_clock or negedge reset_n)
-      if (!reset_n) tmp_path_meta[path] <= '0;
-      else if (tmp_meta_req) tmp_path_meta[path] <= compact_tag(tap_tag[path]);
+      if (!reset_n) begin
+        tmp_path_meta[path] <= '0;
+        tmp_path_lanes[path] <= '0;
+        tmp_as_q[path] <= 0;
+        tmp_fuse_q[path] <= 0;
+        tmp_acc_q[path] <= 0;
+        tmp_write_q[path] <= 0;
+        tmp_done_q[path] <= 0;
+      end else if (tmp_meta_req) begin
+        tmp_path_meta[path] <= compact_tag(tap_tag[path]);
+        tmp_path_lanes[path] <= tap_mask[path];
+        tmp_as_q[path] <= tap_is_as;
+        tmp_fuse_q[path] <= tap_is_as && !tap_first_phase;
+        tmp_acc_q[path] <= tap_writes_psum[path] && !tap_tag[path].first_tile &&
+                           (!tap_is_as || tap_first_phase);
+        tmp_write_q[path] <= tap_writes_psum[path];
+        tmp_done_q[path] <= tap_last_phase && tap_tag[path].last_tile;
+      end
     always_ff @(posedge raw_meta_clock or negedge reset_n)
       if (!reset_n) begin
         raw_path_context[path] <= '0;
-        raw_path_cfg[path] <= '0;
+        raw_path_lanes[path] <= '0;
       end else if (raw_meta_req) begin
         raw_path_context[path] <= tmp_path_meta[path].ctx;
-        raw_path_cfg[path] <= tmp_path_meta[path].cfg;
+        raw_path_lanes[path] <= tmp_path_lanes[path];
       end
   end
   for (genvar d = 0; d < OUTPUT_BUFFER_DEPTH; d++) begin : g_psum_depth
@@ -793,25 +840,27 @@ module cluster_top #(
     for (genvar path = 0; path < 3; path++) begin : g_path_req
       always_ff @(posedge clock or negedge reset_n)
         if (!reset_n) path_write_req[path] <= 1'b0;
-        else path_write_req[path] <= tap_valid[path] && tap_tag[path].ctx == d &&
-            (tap_tag[path].cfg.accum_mode == 2 || (tap_tag[path].cfg.accum_mode == 1 &&
-             tap_tag[path].ph == int'(tap_tag[path].cfg.last_phase)));
+        else path_write_req[path] <= tap_valid[path] && tap_tag[path].ctx == d && tap_writes_psum[path];
     end
     assign psum_cg_en[d] = expand_path_mask(path_write_req, tmp_path_lanes);
     // A retiring old Context may exceed the NEW job's Context count.
     // The aligned request already selects a legal physical entry and its lanes.
     assign psum_depth_open[d] = (|psum_cg_en[d]);
-    for (genvar l = 0; l < 32; l++) begin : g_lane
+    // The four OCs of one reduction group share a clock. A sparse mask
+    // still writes only its requested lanes, even when their siblings clock.
+    for (genvar g = 0; g < 8; g++) begin : g_oc_group
       MacroClockGate #(
         .ENABLE_GATING(USE_CLOCK_GATING)
       ) u_icg (
         .clock(clock),
-        .enable(psum_depth_open[d] && psum_cg_en[d][l]),
-        .gated_clock(psum_clock[d][l])
+        .enable(|psum_cg_en[d][4*g+:4]),
+        .gated_clock(psum_group_clock[d][g])
       );
-      always_ff @(posedge psum_clock[d][l] or negedge reset_n)
+    end
+    for (genvar l = 0; l < 32; l++) begin : g_lane
+      always_ff @(posedge psum_group_clock[d][l/4] or negedge reset_n)
         if (!reset_n) psum[d][l] <= 0;
-        else if (psum_depth_open[d] && psum_cg_en[d][l]) begin
+        else if (psum_cg_en[d][l]) begin
 `ifndef SYNTHESIS
           if (arithmetic_result[l] < -64'sd2147483648 || arithmetic_result[l] > 64'sd2147483647)
             $fatal(1, "CLUSTER_ARITH: Psum signed32 overflow");
@@ -830,51 +879,28 @@ module cluster_top #(
     for (int l = 0; l < 32; l++) begin
       longint signed shift_data;
       logic [1:0] shift_phase;
-      bit tmp_is_as, capture_is_as;
-      tmp_is_as = tmp_tag[l].cfg.accum_mode == 2;
-      capture_is_as = capture_tag[l].cfg.accum_mode == 2;
-      shift_data = tmp_is_as ? longint'($signed(tmp_result[l])) : capture_data[l];
-      shift_phase = tmp_is_as ? 2'(tmp_tag[l].ph) : 2'(capture_tag[l].ph);
-      fusion_enable[l] = 0;
-      acc_enable[l] = 0;
-      psum_write[l] = 0;
+      shift_data = tmp_as_lane[l] ? longint'($signed(tmp_result[l])) : capture_data[l];
+      shift_phase = tmp_as_lane[l] ? 2'(tmp_tag[l].ph) : 2'(capture_tag[l].ph);
+      fusion_enable[l] = capture_ws_fuse[l] || tmp_fuse_lane[l];
       fusion_a[l] = 0;
       fusion_b[l] = 0;
       acc_a[l] = 0;
       acc_b[l] = 0;
-      if (capture_valid[l] && !capture_is_as && capture_tag[l].ph > 0) begin
-        fusion_enable[l] = 1;
-        fusion_a[l] = tmp_result[l];
-      end
-      if (tmp_valid[l] && tmp_is_as && tmp_tag[l].ph > 0) begin
-        fusion_enable[l] = 1;
-        fusion_a[l] = psum[tmp_tag[l].ctx][l];
-      end
+      if (tmp_fuse_lane[l]) fusion_a[l] = psum[tmp_tag[l].ctx][l];
+      else if (capture_ws_fuse[l]) fusion_a[l] = tmp_result[l];
       if (fusion_enable[l]) fusion_b[l] = shift_data <<< {shift_phase, 2'b00};
-      if (tmp_valid[l]) begin
-        if (tmp_is_as) begin
-          psum_write[l] = 1;
-          acc_enable[l] = tmp_tag[l].ph == 0 && !tmp_tag[l].first_tile;
-        end else begin
-          psum_write[l] = tmp_tag[l].cfg.accum_mode == 1 && tmp_tag[l].ph == int'(tmp_tag[l].cfg.last_phase);
-          acc_enable[l] = psum_write[l] && !tmp_tag[l].first_tile;
-        end
-        if (acc_enable[l]) begin
-          acc_a[l] = psum[tmp_tag[l].ctx][l];
-          acc_b[l] = tmp_result[l];
-        end
+      if (acc_enable[l]) begin
+        acc_a[l] = psum[tmp_tag[l].ctx][l];
+        acc_b[l] = tmp_result[l];
       end
       shared_add_a[l] = acc_enable[l] ? acc_a[l] : fusion_a[l];
       shared_add_b[l] = acc_enable[l] ? acc_b[l] : fusion_b[l];
       shared_add_result[l] = shared_add_a[l] + shared_add_b[l];
       fusion_result[l] = fusion_enable[l] ? shared_add_result[l] : 0;
       acc_result[l] = acc_enable[l] ? shared_add_result[l] : 0;
-      tmp_store_data[l] = (capture_valid[l] && !capture_is_as && capture_tag[l].ph > 0) ?
-          fusion_result[l] : capture_data[l];
+      tmp_store_data[l] = capture_ws_fuse[l] ? fusion_result[l] : capture_data[l];
       arithmetic_result[l] = acc_enable[l] ? acc_result[l] :
-        (tmp_valid[l] && tmp_is_as && tmp_tag[l].ph > 0) ?
-        fusion_result[l] : tmp_result[l];
-      result_done[l] = tmp_valid[l] && tmp_tag[l].ph == int'(tmp_tag[l].cfg.last_phase) && tmp_tag[l].last_tile;
+        tmp_fuse_lane[l] ? fusion_result[l] : tmp_result[l];
     end
   end
   // ===== 11. Main pipeline state machine =====
@@ -952,18 +978,18 @@ module cluster_top #(
       end
       if (consume_reuse) reuse_left <= receive_left == 1 ? reuse_count : receive_left - 1'b1;
       else if (cmd_accept) reuse_left <= reuse_count;
-      if (store_act) begin
-        act_slice_valid[external_phase] <= !(forward_act && release_plane);
+      if (act_accept) begin
+        act_slice_valid[external_phase] <= 1'b1;
         if (receive_frame_end && (receive_ws_count == 1 || receive_left == 1))
           act_tiles_left <= (cmd_accept ? cmd_i.cim_os_cnt : act_tiles_left) - 1'b1;
         external_phase <= receive_frame_end ? 0 : external_phase + 1'b1;
       end
-      if (store_weight) begin
+      if (weight_accept) begin
         if (receive_as_count == 1 || receive_left == 1)
           weight_tiles_left <= (cmd_accept ? cmd_i.cim_os_cnt : weight_tiles_left) - 1'b1;
         if (receive_deep_as) command_count <= (cmd_accept || tile_end) ? 1 : command_count + 1'b1;
         else begin
-          weight_available <= !(forward_weight && release_weight);
+          weight_available <= 1'b1;
           packet_weight_address <= weight_raddr_i;
         end
       end
@@ -982,10 +1008,6 @@ module cluster_top #(
       // batch's shared mask after ready reopens. Input scheduling is unchanged.
       pipe_meta[0].valid <= issue && (|issue_mask);
       if (issue) begin
-`ifndef SYNTHESIS
-        if (forward_act && !act_accept || forward_weight && !weight_accept)
-          $fatal(1, "Internal issue forwarded an operand without a handshake");
-`endif
         pipe_meta[0].cfg <= pipeline_config(command);
         pipe_meta[0].ph  <= 2'(phase);
         pipe_meta[0].ctx <= CONTEXT_W'(context_idx);
@@ -1043,7 +1065,7 @@ module cluster_top #(
 `endif
       // Short endpoints may leave valid bits in unused deeper tag stages.
       // They must not be reinterpreted with a newly installed deeper route.
-      if (cmd_accept && (!batch_active || !pipeline_compatible))
+      if (cmd_accept && (!batch_active || !cmd_compatible_q))
         foreach (pipe_meta[s]) pipe_meta[s].valid <= 0;
     end
   end

@@ -61,7 +61,8 @@ module tb_ClusterChannels;
   `include "include/cluster_channel_driver.svh"
   localparam int JOBS = 4096, QUEUE = 4096;
   cluster_ctrl_t configs[JOBS];
-  int cmd_cycle[JOBS], cmd_offer_cycle[JOBS], first_issue[JOBS], last_issue[JOBS], last_output[JOBS];
+  int offered_cycle[JOBS], last_act_capture[JOBS], last_weight_capture[JOBS];
+  int cmd_cycle[JOBS], first_issue[JOBS], last_issue[JOBS], last_output[JOBS];
   int prior_drain[JOBS];
   int last_due[JOBS];
   int offered_job = -1, accepted_jobs = 0, issue_job = 0, issue_index = 0, cycle = 0;
@@ -217,17 +218,25 @@ module tb_ClusterChannels;
         channel_act(make_plane(j+1, 0, 0, 0), late_weight ? next_gap : 0);
       end
     join
-    if (last_issue[j] != cmd_cycle[j] + 3 || cmd_cycle[j+1] != last_issue[j] ||
-        first_issue[j+1] != (next_gap > 3 ? cmd_cycle[j] + next_gap + 1 : last_issue[j] + 1))
+    while (first_issue[j+1] < 0) @(negedge clock);
+    if (last_issue[j] != later_capture(j) + 1 || cmd_cycle[j+1] != last_issue[j] ||
+        first_issue[j+1] != later_capture(j+1) + 1)
       $fatal(1, "CHANNELS: mixed-owner turnover job=%0d", j);
   endtask
+  always @(negedge clock) begin : check_ready_has_no_live_input_dependency
+    logic [2:0] ready_before;
+    ready_before = {cmd_ready_o, act_ready_o, weight_ready_o};
+    #0.002;
+    if (reset_n && checking && {cmd_ready_o, act_ready_o, weight_ready_o} !== ready_before)
+      $fatal(1, "CHANNELS: ready changed with live inputs before the sampling edge");
+  end
+
   always @(posedge clock) begin : monitor
     int job, p, cx, kt, phase_count, nctx, latency, lane_job, earliest;
     bit outstanding, missing;
     cycle++;
     if (reset_n && checking) begin
       missing = dut.packet_active && !dut.issue;
-      if (command_pending && cmd_offer_cycle[offered_job] < 0) cmd_offer_cycle[offered_job] = cycle;
       $fdisplay(events, "%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%08h", cycle, cmd_valid_i, cmd_ready_o,
                 weight_valid_i, weight_ready_o, act_valid_i, act_ready_o, dut.issue, dut.packet_active, dut.phase,
                 dut.context_idx, dut.tile, psum_valid);
@@ -242,7 +251,7 @@ module tb_ClusterChannels;
       previous_weight = weight_raddr_i;
       held_act = act_valid_i && !act_ready_o;
       previous_act = act_data_i;
-      if (command_pending && !cmd_valid_i) switch_waits++;
+      if (cmd_valid_i && !cmd_ready_o) switch_waits++;
       if (held_weight) weight_backpressure++;
       if (held_act) act_backpressure++;
       if (missing && dut.act_slice_valid[dut.phase]) weight_stalls++;
@@ -274,6 +283,10 @@ module tb_ClusterChannels;
         results++;
         if (missing) drain_during_stall++;
       end
+      if (cmd_valid_i && offered_cycle[offered_job] < 0) offered_cycle[offered_job] = cycle;
+      job = dut.cmd_accept ? accepted_jobs : issue_job;
+      if (act_valid_i && act_ready_o) last_act_capture[job] = cycle;
+      if (weight_valid_i && weight_ready_o) last_weight_capture[job] = cycle;
       if (dut.issue) begin
         job = issue_job;
         if (job >= accepted_jobs) $fatal(1, "CHANNELS: issue before command");
@@ -318,9 +331,10 @@ module tb_ClusterChannels;
           issue_job++;
         end
       end
-      if (cmd_valid_i && cmd_ready_o) begin
-        job = offered_job;
-        if (job != accepted_jobs || (job > 0 && last_issue[job-1] < 0)) $fatal(1, "CHANNELS: pending command accepted");
+      if (dut.cmd_accept) begin
+        job = accepted_jobs;
+        if (job != offered_job || offered_cycle[job] >= cycle || (job > 0 && last_issue[job-1] < 0))
+          $fatal(1, "CHANNELS: command dispatched before capture or previous retirement");
         outstanding = 0;
         for (int l = 0; l < 32; l++) if (head[l] != tail[l]) outstanding = 1;
         if (job > 0 && !compatible(cmd_i,configs[job-1])) begin
@@ -335,7 +349,7 @@ module tb_ClusterChannels;
               prior_drain[job] = last_due[old];
           if (cycle < prior_drain[job]) $fatal(1,"CHANNELS: incompatible in-flight job not drained");
           earliest = prior_drain[job];
-          if (cmd_offer_cycle[job] > earliest) earliest = cmd_offer_cycle[job];
+          if (offered_cycle[job] + 1 > earliest) earliest = offered_cycle[job] + 1;
           if (cycle != earliest)
             $fatal(
               1, "CHANNELS: avoidable command switch bubble job=%0d actual=%0d earliest=%0d", job, cycle, earliest
@@ -399,7 +413,8 @@ module tb_ClusterChannels;
         channel_act(make_plane(old_job+1, 0, 0, 0));
       end
     join
-    if (last_issue[old_job] != cmd_cycle[old_job] + 5 || cmd_cycle[old_job+1] != last_issue[old_job])
+    while (last_issue[old_job] < 0) @(negedge clock);
+    if (last_issue[old_job] != later_capture(old_job) + 1 || cmd_cycle[old_job+1] != last_issue[old_job])
       $fatal(1, "CHANNELS: final live beats lost or assigned to the next command");
   endtask
   // The previous job has a different control word. Accept the new command,
@@ -409,37 +424,39 @@ module tb_ClusterChannels;
     job = offered_job + 1;
     send_job(cfg, wait_for_weight ? 10 : 0, wait_for_weight ? 0 : 10);
     while (first_issue[job] < 0) @(negedge clock);
-    if (first_issue[job] != cmd_cycle[job] + 11)
+    if (first_issue[job] != later_capture(job) + 1)
       $fatal(1, "CHANNELS: config switch with missing operand job=%0d weight_delayed=%0b cmd=%0d issue=%0d",
              job, wait_for_weight, cmd_cycle[job], first_issue[job]);
   endtask
-  task automatic check_last_act_bypass();
-    logic [4095:0] previous_bank;
-    do @(posedge clock); while (!(act_valid_i && act_ready_o && dut.issue && dut.issue_weight_address == 8'h03));
-    previous_bank = dut.act_buffer;
-    if (!dut.forward_act || dut.act_buffer_we !== 1'b0 || previous_bank[1023:0] === act_data_i)
-      $fatal(1, "ACT_WE: expected final live ACT with distinct payload and write disabled");
+  function automatic int later_capture(int job);
+    return last_act_capture[job] > last_weight_capture[job] ?
+           last_act_capture[job] : last_weight_capture[job];
+  endfunction
+
+  task automatic check_last_act_capture();
+    logic [1023:0] captured;
+    do @(posedge clock); while (!(act_valid_i && act_ready_o && dut.packet_weight_address == 8'h03));
+    captured = act_data_i;
+    if (dut.issue || !dut.act_buffer_we)
+      $fatal(1, "ACT_WE: live ACT must be captured before issue");
     #0.002;
-    if (cycle != 142 || dut.act_plane_clock !== 4'b0000 || dut.act_buffer !== previous_bank ||
-        dut.act_slice_valid !== '0 || dut.act_tiles_left != 0)
-      $fatal(1, "ACT_WE: C142 must hold all ACT data while consuming the plane");
-    $display("C%0d last-use bypass: act_plane_clock=%b", cycle, dut.act_plane_clock);
+    if (dut.act_plane_clock !== 4'b0001 || dut.act_buffer[1023:0] !== captured)
+      $fatal(1, "ACT_WE: first ACT storage must be the existing buffer");
+    @(posedge clock);
+    if (!dut.issue || dut.plane !== captured)
+      $fatal(1, "ACT_WE: captured ACT did not issue on the next edge");
   endtask
 
   // Two W4A4 tiles share one ACT bank slot. Each plane serves three AS contexts.
   task automatic check_as_plane_reuse();
     logic [1023:0] old_plane, new_plane;
     do @(posedge clock); while (!(dut.issue && dut.batch_command.cim_as_cnt == 3));
-    old_plane = act_data_i;
-    if (dut.context_idx != 0 || !dut.forward_act || dut.act_buffer_we !== 1'b1)
-      $fatal(1, "ACT_WE: ctx0 must forward and retain the first AS plane");
-    #0.002;
-    if (dut.act_plane_clock !== 4'b0001 || dut.act_buffer[1023:0] !== old_plane || dut.act_slice_valid[0] !== 1'b1)
-      $fatal(1, "ACT_WE: forwarded AS plane was not retained");
-    $display("C%0d AS ctx0 capture: act_plane_clock=%b", cycle, dut.act_plane_clock);
+    old_plane = dut.act_buffer[1023:0];
+    if (dut.context_idx != 0 || !dut.act_slice_valid[0] || dut.plane !== old_plane)
+      $fatal(1, "ACT_WE: ctx0 must consume the stored ACT plane");
     for (int ctx = 1; ctx <= 2; ctx++) begin
       @(posedge clock);
-      if (!dut.issue || dut.tile != 0 || dut.context_idx != ctx || dut.forward_act || dut.plane !== old_plane)
+      if (!dut.issue || dut.tile != 0 || dut.context_idx != ctx || dut.plane !== old_plane)
         $fatal(1, "ACT_WE: ctx%0d did not reuse the buffered plane", ctx);
       if (ctx == 1) begin
         #0.002;
@@ -457,7 +474,7 @@ module tb_ClusterChannels;
       $fatal(1, "ACT_WE: lost replacement plane on old-plane release");
     $display("C%0d AS ctx2 replace: act_plane_clock=%b", cycle, dut.act_plane_clock);
     @(posedge clock);
-    if (!dut.issue || dut.tile != 1 || dut.context_idx != 0 || dut.forward_act || dut.plane !== new_plane)
+    if (!dut.issue || dut.tile != 1 || dut.context_idx != 0 || dut.plane !== new_plane)
       $fatal(1, "ACT_WE: next tile did not issue with the replacement plane");
   endtask
 
@@ -511,7 +528,9 @@ module tb_ClusterChannels;
       reserved[l] = 0;
     end
     for (int j = 0; j < JOBS; j++) begin
-      cmd_offer_cycle[j] = -1;
+      offered_cycle[j] = -1;
+      last_act_capture[j] = -1;
+      last_weight_capture[j] = -1;
       first_issue[j] = -1;
       last_issue[j] = -1;
       last_output[j] = -1;
@@ -546,7 +565,7 @@ module tb_ClusterChannels;
       send_job(cfg, 0, 0);
       if ($test$plusargs("ACT_BUFFER_WE_TEST")) fork
         mixed_live_beats(cfg, 1, 6);
-        check_last_act_bypass();
+        check_last_act_capture();
       join
       else mixed_live_beats(cfg, 1, 6);
       cfg = config_for(2, 2, 0, 2, 1);
@@ -597,12 +616,12 @@ module tb_ClusterChannels;
     for (int l = 0; l < 32; l++)
     if (head[l] != tail[l] || reserved[l] != tail[l]) $fatal(1, "CHANNELS: missing lane outputs");
     if (dw_width != 0) begin
-      if (!dw_buffered || !dw_forwarded || !overlap || switches < 2 || !results)
-        $fatal(1, "K256 DW missing buffered, bypass, turnover or output coverage");
+      if (!dw_buffered || !overlap || switches < 2 || !results)
+        $fatal(1, "K256 DW missing buffered, turnover or output coverage");
       for (int m = 0; m < 8; m++)
         if (dw_slots_seen[m] !== 8'((1 << dw_width)-1)) $fatal(1, "Missing DW slot coverage macro=%0d", m);
-      $display("PASS K256 DW W%0d jobs=%0d results=%0d buffered=%0d forwarded=%0d",
-               dw_width, accepted_jobs, results, dw_buffered, dw_forwarded);
+      $display("PASS K256 DW W%0d jobs=%0d results=%0d buffered=%0d",
+               dw_width, accepted_jobs, results, dw_buffered);
     end else if ($test$plusargs("PATH_CLASS_TEST")) begin
       if (compatible_pairs < 1000 || !path_split_changes || !path_r1_r2 || !path_r4 || !path_empty_barriers)
         $fatal(1,"PATH: missing uniform-width split/empty-barrier coverage");

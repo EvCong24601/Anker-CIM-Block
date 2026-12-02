@@ -11,7 +11,7 @@ always @(posedge clock) begin : as_gemm_scoreboard
       if (first_accept < 0) first_accept = cycle;
       tile = row_commands / AS;
       cx   = row_commands % AS;
-      if (cycle != first_accept + TILE_CYCLES * tile + cx - int'(tile > 0) || weight_raddr_i !== BASE_ADDR + 8'(AS * tile + logical_context(
+      if (cycle != first_accept + TILE_CYCLES * tile + cx || weight_raddr_i !== BASE_ADDR + 8'(AS * tile + logical_context(
           active_m, cx
         )))
         $fatal(1, "AS GEMM: external Command schedule/address mismatch");
@@ -23,7 +23,7 @@ always @(posedge clock) begin : as_gemm_scoreboard
       tile = row_issues / (4 * AS);
       ph   = (row_issues % (4 * AS)) / AS;
       cx   = row_issues % AS;
-      if (cycle != first_accept + TILE_CYCLES * tile + AS * ph + cx || dut.tile != tile || dut.phase != ph ||
+      if (cycle != first_accept + TILE_CYCLES * tile + AS * ph + cx + 1 || dut.tile != tile || dut.phase != ph ||
         dut.context_idx != cx || dut.issue_weight_address !== BASE_ADDR + 8'(AS * tile + logical_context(
           active_m, cx
         )) || dut.plane !== act_planes[(active_m*OS+tile)*4+ph])
@@ -65,7 +65,7 @@ always @(posedge clock) begin : as_gemm_scoreboard
       if (out_valid_o[l]) begin
         cx = raw_next[l];
         n  = 4 * logical_context(active_m, cx) + l;
-        if (cx >= AS || cycle != first_accept + FIRST_RAW + cx || psum_data_o[32*l+:32] !== raw_golden[active_m*N+n])
+        if (cx >= AS || cycle != first_accept + FIRST_RAW + cx + 1 || psum_data_o[32*l+:32] !== raw_golden[active_m*N+n])
           $fatal(1, "AS GEMM: raw matrix/order/timing mismatch m=%0d ctx=%0d lane=%0d", active_m, cx, l);
         observed_raw[active_m*N+n] = psum_data_o[32*l+:32];
         $fdisplay(trace_fd, "%0d,%0d,raw,%0d,1,%0d,%0d,%0d,%0d", cycle, cycle - first_accept, active_m, cx, l, n,

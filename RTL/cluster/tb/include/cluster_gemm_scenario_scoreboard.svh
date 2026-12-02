@@ -13,7 +13,7 @@ always @(posedge clock) begin : edge_scoreboard
     if (dut.issue) begin
       row   = issues / phases;
       phase = issues % phases;
-      if (cycle != first_accept + phases * row + phase || dut.context_idx != row || dut.phase != phase ||
+      if (cycle != first_accept + phases * row + phase + 1 || dut.context_idx != row || dut.phase != phase ||
       dut.plane !== act_planes[row * phases + phase] || dut.ren !== 8'(en) ||
       dut.issue_weight_address !== 8'(base_address + active_tile))
         $fatal(1, "GEMM scenario: internal ACT/Context/phase/weight route mismatch");
@@ -36,7 +36,7 @@ always @(posedge clock) begin : edge_scoreboard
       if (out_valid_o[lane_base+c]) begin
         row   = raw_next[c];
         index = row * n_count + n;
-        if (n < 0 || row >= m_count || cycle != first_accept + row * phases + first_raw - 1 ||
+        if (n < 0 || row >= m_count || cycle != first_accept + row * phases + first_raw ||
         psum_data_o[32 * (lane_base + c) +: 32] !== raw_golden[index])
           $fatal(1, "GEMM scenario: raw matrix/timing mismatch row=%0d n=%0d OC=%0d", row, n, c);
         observed_raw[index] = psum_data_o[32*(lane_base+c)+:32];

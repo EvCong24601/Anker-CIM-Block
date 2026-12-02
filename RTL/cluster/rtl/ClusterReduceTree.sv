@@ -30,14 +30,18 @@ module ClusterReduceTree #(
   ctrl_t early_ctrl, c0, c1, c2;
   ctrl_t source_ctrl[0:6];
   // Each stage decodes its OWN aligned control. No sharing across time.
-  ctrl_t decode_ctrl[0:3];  // early, c0, c1, c2
-  logic leaf_live[0:3][0:7][0:3];
-  logic pair_live[0:3][0:3][0:3];
-  logic quad_live[0:3][0:1][0:3];
-  logic node_live[0:3][0:6][0:3];
+  ctrl_t decode_ctrl[0:2];  // early, c0, c1
+  logic leaf_live[0:2][0:7][0:3];
+  logic pair_live[0:2][0:3][0:3];
+  logic quad_live[0:2][0:1][0:3];
+  logic node_live[0:2][0:6][0:3];
   logic node_left_live[0:6][0:3], node_right_live[0:6][0:3];
-  logic [31:0] decode_demand[0:3];
-  logic [3:0] decode_forward[0:3][0:6];
+  logic [31:0] decode_demand[0:2];
+  logic [3:0] decode_forward[0:2][0:6];
+  // Sources 0..7 are Macro leaves, 8..14 are reduction nodes 0..6.
+  logic [14:0] tap_select[0:2][0:7], tap_select_q[0:2][0:7];
+  logic [31:0] tap_lanes[0:2], tap_lanes_q[0:2];
+  wire signed [20:0] tap_source[0:14][0:3];
   logic [3:0] cg_channel_req[1:6];
   wire signed [20:0] forward_q[1:6][0:3];
   logic signed [20:0] left_data[0:6][0:3], right_data[0:6][0:3];
@@ -101,8 +105,7 @@ module ClusterReduceTree #(
     decode_ctrl[0] = early_ctrl;
     decode_ctrl[1] = c0;
     decode_ctrl[2] = c1;
-    decode_ctrl[3] = c2;
-    for (int stage = 0; stage < 4; stage++) begin
+    for (int stage = 0; stage < 3; stage++) begin
       for (int m = 0; m < 8; m++)
       for (int c = 0; c < 4; c++) begin
         leaf_live[stage][m][c] = decode_ctrl[stage].en[m] && decode_ctrl[stage].oc[4*m+c];
@@ -136,20 +139,33 @@ module ClusterReduceTree #(
       source_ctrl[n] = n == 0 ? c2 : n < 3 ? c1 : c0;
       for (int c = 0; c < 4; c++) begin
         if (n == 0) begin
-          node_left_live[n][c] = quad_live[3][0][c];
-          node_right_live[n][c] = quad_live[3][1][c];
           left_data[n][c]  = forward_q[1][c];
           right_data[n][c] = forward_q[2][c];
         end else if (n < 3) begin
-          node_left_live[n][c] = pair_live[2][2*(n-1)][c];
-          node_right_live[n][c] = pair_live[2][2*(n-1)+1][c];
           left_data[n][c]  = forward_q[3+2*(n-1)][c];
           right_data[n][c] = forward_q[4+2*(n-1)][c];
         end else begin
-          node_left_live[n][c] = leaf_live[1][2*(n-3)][c];
-          node_right_live[n][c] = leaf_live[1][2*(n-3)+1][c];
           left_data[n][c]  = $signed(macro_data_i[72*(2*(n-3))+18*c+:18]);
           right_data[n][c] = $signed(macro_data_i[72*(2*(n-3)+1)+18*c+:18]);
+        end
+      end
+    end
+  end
+  for (genvar n = 0; n < 7; n++) begin : g_operand_control
+    for (genvar c = 0; c < 4; c++) begin : g_oc
+      always_ff @(posedge clock or negedge reset_n) begin
+        if (!reset_n) begin
+          node_left_live[n][c] <= 0;
+          node_right_live[n][c] <= 0;
+        end else if (n == 0) begin
+          node_left_live[n][c] <= quad_live[2][0][c];
+          node_right_live[n][c] <= quad_live[2][1][c];
+        end else if (n < 3) begin
+          node_left_live[n][c] <= pair_live[1][2*(n-1)][c];
+          node_right_live[n][c] <= pair_live[1][2*(n-1)+1][c];
+        end else begin
+          node_left_live[n][c] <= leaf_live[0][2*(n-3)][c];
+          node_right_live[n][c] <= leaf_live[0][2*(n-3)+1][c];
         end
       end
     end
@@ -235,39 +251,63 @@ module ClusterReduceTree #(
 `endif
   end
 
-  // Combinational taps BEFORE forwarding DFFs; receiver writes its existing
-  // Fusion/Psum/output storage. Different depths may target different Contexts
-  // in the same cycle, so each tap has its own mask/data and delayed metadata.
-  always_comb begin : terminal_taps
+  // Decode each tap using its own preceding tag. Capture the route at the
+  // same edge as its data becomes available, including the shallow Macro tap.
+  always_comb begin : decode_terminal_routes
     ctrl_t ctrl;
-    int width, g, n;
-    tap_valid_o = '0;
+    int width, g, n, source;
+    width = 0;
+    g = 0;
+    n = 0;
+    source = 0;
     for (int stage = 0; stage < 3; stage++) begin
-      ctrl = stage == 0 ? c0 : stage == 1 ? c1 : c2;
-      tap_mask_o[stage] = '0;
-      tap_data_o[stage] = '0;
+      ctrl = decode_ctrl[stage];
+      tap_lanes[stage] = '0;
+      for (int group = 0; group < 8; group++) tap_select[stage][group] = '0;
       if (ctrl.valid)
         for (int m = 0; m < 8; m++)
         if (first_leaf(ctrl.split, m) == m) begin
           width = span(ctrl.split, m);
           g = group_of(ctrl.split, m);
-          if ((stage == 0 && width <= 2) || (stage == 1 && width == 4) || (stage == 2 && width == 8))
-            for (int c = 0; c < 4; c++) begin
-              if (width == 1) begin
-                if (ctrl.en[m] && ctrl.oc[4*m+c]) begin
-                  tap_mask_o[stage][4*g+c] = 1;
-                  tap_data_o[stage][21*(4*g+c)+:21] = 21'($signed(macro_data_i[72*m+18*c+:18]));
-                end
-              end else begin
-                n = width == 2 ? 3 + m / 2 : width == 4 ? 1 + m / 4 : 0;
-                if (node_live[stage+1][n][c]) begin
-                  tap_mask_o[stage][4*g+c] = 1;
-                  tap_data_o[stage][21*(4*g+c)+:21] = node_value[n][c];
-                end
-              end
-            end
+          if ((stage == 0 && width <= 2) || (stage == 1 && width == 4) || (stage == 2 && width == 8)) begin
+            n = width == 2 ? 3 + m / 2 : width == 4 ? 1 + m / 4 : 0;
+            source = width == 1 ? m : 8 + n;
+            tap_select[stage][g][source] = 1;
+            for (int c = 0; c < 4; c++)
+              tap_lanes[stage][4*g+c] = width == 1 ? leaf_live[stage][m][c] : node_live[stage][n][c];
+          end
         end
-      tap_valid_o[stage] = |tap_mask_o[stage];
+    end
+  end
+  for (genvar stage = 0; stage < 3; stage++) begin : g_terminal_route
+    wire current_valid = stage == 0 ? valid_i : stage == 1 ? c1.valid : c2.valid;
+    always_ff @(posedge clock or negedge reset_n) begin
+      if (!reset_n) begin
+        tap_lanes_q[stage] <= '0;
+        for (int group = 0; group < 8; group++) tap_select_q[stage][group] <= '0;
+      end else begin
+        tap_lanes_q[stage] <= tap_lanes[stage];
+        for (int group = 0; group < 8; group++) tap_select_q[stage][group] <= tap_select[stage][group];
+      end
+    end
+    assign tap_mask_o[stage] = tap_lanes_q[stage] & {32{current_valid}};
+    assign tap_valid_o[stage] = |tap_mask_o[stage];
+    // Data still goes directly from the Macro/adder to the existing tap receiver.
+    always_comb begin : terminal_data
+      logic [20:0] selected;
+      for (int group = 0; group < 8; group++)
+        for (int c = 0; c < 4; c++) begin
+          selected = '0;
+          for (int source = 0; source < 15; source++)
+            selected |= tap_source[source][c] & {21{tap_select_q[stage][group][source]}};
+          tap_data_o[stage][21*(4*group+c)+:21] = selected & {21{tap_mask_o[stage][4*group+c]}};
+        end
+    end
+  end
+  for (genvar source = 0; source < 15; source++) begin : g_tap_source
+    for (genvar c = 0; c < 4; c++) begin : g_oc
+      if (source < 8) assign tap_source[source][c] = 21'($signed(macro_data_i[72*source+18*c+:18]));
+      else assign tap_source[source][c] = node_value[source-8][c];
     end
   end
 `ifndef SYNTHESIS

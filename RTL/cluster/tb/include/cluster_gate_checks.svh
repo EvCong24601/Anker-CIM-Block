@@ -189,7 +189,8 @@ for (genvar path = 0; path < 3; path++) begin : g_check_shared_meta
     logic [$bits(dut.tmp_path_meta[0]) - 1:0] saved_tmp;
     int want_ph, want_ctx, raw_ctx, saved_raw_ctx;
     logic want_first_tile, want_last_tile;
-    pipeline_cfg_t wanted_cfg, saved_raw_cfg, wanted_raw_cfg;
+    pipeline_cfg_t wanted_cfg;
+    logic [31:0] saved_tmp_mask, wanted_tmp_mask, saved_raw_mask, wanted_raw_mask;
     if (reset_n) begin
       tmp_req = dut.tap_valid[path] && (|dut.tap_mask[path]);
       raw_req = dut.tmp_path_valid[path] && dut.tmp_path_meta[path].cfg.accum_mode != 0 &&
@@ -202,8 +203,10 @@ for (genvar path = 0; path < 3; path++) begin : g_check_shared_meta
       saved_tmp = dut.tmp_path_meta[path];
       saved_raw_ctx = int'(dut.raw_path_context[path]);
       wanted_cfg = dut.tap_tag[path].cfg;
-      saved_raw_cfg = dut.raw_path_cfg[path];
-      wanted_raw_cfg = dut.tmp_path_meta[path].cfg;
+      saved_tmp_mask = dut.tmp_path_lanes[path];
+      wanted_tmp_mask = dut.tap_mask[path];
+      saved_raw_mask = dut.raw_path_lanes[path];
+      wanted_raw_mask = dut.tmp_path_lanes[path];
       #0.002;
       if (reset_n) begin
         if (dut.g_shared_meta[path].tmp_meta_clock !== tmp_req || dut.g_shared_meta[path].raw_meta_clock !== raw_req)
@@ -215,8 +218,10 @@ for (genvar path = 0; path < 3; path++) begin : g_check_shared_meta
           $fatal(1, "Inactive shared metadata changed path=%0d", path);
         if (tmp_req && dut.tmp_path_meta[path].cfg !== wanted_cfg)
           $fatal(1,"TMP configuration capture mismatch path=%0d",path);
-        if (dut.raw_path_cfg[path] !== (raw_req ? wanted_raw_cfg : saved_raw_cfg))
-          $fatal(1,"Output configuration capture/hold mismatch path=%0d",path);
+        if (dut.tmp_path_lanes[path] !== (tmp_req ? wanted_tmp_mask : saved_tmp_mask))
+          $fatal(1,"TMP lane mask capture/hold mismatch path=%0d",path);
+        if (dut.raw_path_lanes[path] !== (raw_req ? wanted_raw_mask : saved_raw_mask))
+          $fatal(1,"Output lane mask capture/hold mismatch path=%0d",path);
         if (dut.raw_path_context[path] != (raw_req ? raw_ctx : saved_raw_ctx))
           $fatal(1, "Shared result Context mismatch path=%0d", path);
       end

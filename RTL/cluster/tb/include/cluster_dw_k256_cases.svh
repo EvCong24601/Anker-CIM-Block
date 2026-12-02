@@ -27,7 +27,7 @@ for (genvar m = 0; m < 8; m++) begin : g_dw_route_probe
     end
   end
 end
-int dw_buffered = 0, dw_forwarded = 0;
+int dw_buffered = 0;
 bit [7:0] dw_slots_seen[8];
 task automatic check_k256_issue(cluster_ctrl_t cfg, logic [1023:0] expected_plane);
   int slot, width;
@@ -48,8 +48,8 @@ task automatic check_k256_issue(cluster_ctrl_t cfg, logic [1023:0] expected_plan
       dw_slots_seen[m][slot] = 1;
     end
   end
-  if (dut.forward_act) dw_forwarded++;
-  else dw_buffered++;
+  if (!dut.act_slice_valid[dut.phase]) $fatal(1, "DW issued an unregistered ACT");
+  dw_buffered++;
 endtask
 
 task automatic run_k256_cases(int width);

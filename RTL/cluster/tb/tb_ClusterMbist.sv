@@ -120,6 +120,7 @@ module tb_ClusterMbist #(parameter bit USE_CLOCK_GATING = 1);
 
   // One W4A4 dot product on OC0 of Macro 5, all 64 activations equal 1.
   task automatic compute(input int expected, output int latency);
+    bit cmd_sent, act_sent, weight_sent;
     cmd_i.cim_os_cnt = 1;
     cmd_i.cim_as_cnt = 1;
     cmd_i.cim_ws_cnt = 1;
@@ -128,10 +129,14 @@ module tb_ClusterMbist #(parameter bit USE_CLOCK_GATING = 1);
     cmd_i.cim_macro_oc_mask = 32'h0010_0000;
     cmd_i.cim_precision = 2;
     {cmd_valid_i, act_valid_i, weight_valid_i} = 3'b111;
-    @(posedge clock);
-    if ({cmd_ready_o,act_ready_o,weight_ready_o} !== 3'b111) $fatal(1, "compute handshake");
-    @(negedge clock);
-    {cmd_valid_i, act_valid_i, weight_valid_i} = 0;
+    do begin
+      @(posedge clock);
+      cmd_sent |= cmd_valid_i && cmd_ready_o;
+      act_sent |= act_valid_i && act_ready_o;
+      weight_sent |= weight_valid_i && weight_ready_o;
+      @(negedge clock);
+      {cmd_valid_i, act_valid_i, weight_valid_i} = {~cmd_sent, ~act_sent, ~weight_sent};
+    end while (!(cmd_sent && act_sent && weight_sent));
     latency = 0;
     while (!psum_valid && latency < 12) begin
       @(negedge clock);

@@ -18,7 +18,7 @@ always @(posedge clock) begin : gemm_scoreboard
       row = issues[active_tile] / 4;
       ph  = issues[active_tile] % 4;
       if (issue_context[c] != row || issue_phase[c] != ph || issue_address[c] !== WEIGHT_ADDR + 8'(active_tile) ||
-      issue_plane[c] !== act_planes[4 * row + ph] || cycle != first_accept[active_tile] + 4 * row + ph)
+      issue_plane[c] !== act_planes[4 * row + ph] || cycle != first_accept[active_tile] + 4 * row + ph + 1)
         $fatal(1, "GEMM: internal issue schedule/data mismatch cluster=%0d row=%0d slice=%0d", c, row, ph);
       for (int macro = 0; macro < 8; macro++)
       if (ren[c][macro]) begin
@@ -37,7 +37,7 @@ always @(posedge clock) begin : gemm_scoreboard
         n = 4 * active_tile + lane;
         if (out_valid_o[c][lane]) begin
           row = raw_rows[active_tile][lane];
-          if (row >= M || cycle != first_accept[active_tile] + 4 * row + 8)
+          if (row >= M || cycle != first_accept[active_tile] + 4 * row + 9)
             $fatal(1, "GEMM: raw row/order/latency mismatch cluster=%0d lane=%0d row=%0d", c, lane, row);
           if (psum_data_o[c][32*lane+:32] !== raw_golden[row*N+n])
             $fatal(

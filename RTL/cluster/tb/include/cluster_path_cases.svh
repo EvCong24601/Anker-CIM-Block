@@ -48,7 +48,7 @@ always @(posedge clock) begin
         if (channel_route_class(cmd_i)==1 && channel_route_class(configs[offered_job-1])==1) path_r4++;
       end
     end
-    if (command_pending && !cmd_valid_i && channel_route_class(dut.batch_command)==3)
+    if (cmd_valid_i && !cmd_ready_o && channel_route_class(dut.batch_command)==3)
       path_empty_barriers++;
   end
 end
@@ -80,10 +80,12 @@ task automatic path_chain(cluster_ctrl_t a,cluster_ctrl_t b,cluster_ctrl_t c,bit
     end
   join
   while(first_issue[j+2]<0) @(negedge clock);
-  if(cmd_cycle[j+1]!=last_issue[j] || first_issue[j+1]!=last_issue[j]+1)
+  if (cmd_cycle[j+1] != (last_issue[j] > offered_cycle[j+1] ? last_issue[j] : offered_cycle[j+1] + 1) ||
+      first_issue[j+1] != cmd_cycle[j+1]+1)
     $fatal(1,"PATH: empty bridge introduced avoidable first handoff bubble");
   if(same_class) begin
-    if(cmd_cycle[j+2]!=last_issue[j+1] || first_issue[j+2]!=last_issue[j+1]+1)
+    if (cmd_cycle[j+2] != (last_issue[j+1] > offered_cycle[j+2] ? last_issue[j+1] : offered_cycle[j+2] + 1) ||
+        first_issue[j+2] != cmd_cycle[j+2]+1)
       $fatal(1,"PATH: same-class empty bridge introduced bubble");
   end else if(cmd_cycle[j+2]!=prior_drain[j+2] || cmd_cycle[j+2]<=last_issue[j+1])
     $fatal(1,"PATH: empty bridge bypassed incompatible older transaction");

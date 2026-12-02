@@ -2,7 +2,7 @@ int compatible_pairs = 0, retiring_high_contexts = 0;
 // Independent streams queue the next command before the old final operand,
 // including A4 AS where the final address can issue on its acceptance edge.
 task automatic compatible_pair(cluster_ctrl_t old_cfg, cluster_ctrl_t next_cfg);
-  int j;
+  int j, earliest;
   j = offered_job+1;
   if (!compatible(old_cfg,next_cfg)) $fatal(1,"PIPELINE: test pair not compatible");
   configs[j] = old_cfg;
@@ -29,7 +29,8 @@ task automatic compatible_pair(cluster_ctrl_t old_cfg, cluster_ctrl_t next_cfg);
     end
   join
   while (first_issue[j+1] < 0) @(negedge clock);
-  if (cmd_cycle[j+1] != last_issue[j] || first_issue[j+1] != last_issue[j]+1)
+  earliest = last_issue[j] > offered_cycle[j+1] ? last_issue[j] : offered_cycle[j+1] + 1;
+  if (cmd_cycle[j+1] != earliest || first_issue[j+1] != earliest+1)
     $fatal(1,"PIPELINE: compatible pair bubble old=%0d next=%0d cmd=%0d first=%0d",
            last_issue[j],j+1,cmd_cycle[j+1],first_issue[j+1]);
   compatible_pairs++;
@@ -80,13 +81,15 @@ endtask
 
 // Check physical per-Context clocks as well as the independent output oracle.
 always @(posedge clock) begin
-  logic [31:0] wanted_clock[16];
+  logic [31:0] wanted_write[16];
+  logic signed [31:0] saved_psum[16][32];
   if (reset_n && ($test$plusargs("PIPELINE_CONFIG_TEST") || $test$plusargs("MASK_PIPELINE_TEST") || $test$plusargs("PATH_CLASS_TEST"))) begin
     for (int d = 0; d < 16; d++)
     for (int l = 0; l < 32; l++) begin
-      wanted_clock[d][l] = dut.tmp_valid[l] && dut.tmp_tag[l].ctx == d && dut.psum_write[l];
-      if (dut.psum_cg_en[d][l] !== wanted_clock[d][l])
-        $fatal(1,"PIPELINE: missing/spurious Context clock request");
+      wanted_write[d][l] = dut.tmp_valid[l] && dut.tmp_tag[l].ctx == d && dut.psum_write[l];
+      saved_psum[d][l] = dut.psum[d][l];
+      if (dut.psum_cg_en[d][l] !== wanted_write[d][l])
+        $fatal(1,"PIPELINE: missing/spurious Context lane write request");
       if (dut.psum_cg_en[d][l]) begin
         if (!dut.tmp_valid[l] || dut.tmp_tag[l].ctx != d || !dut.psum_write[l])
           $fatal(1,"PIPELINE: write request/tag mismatch Context=%0d lane=%0d",d,l);
@@ -95,8 +98,15 @@ always @(posedge clock) begin
     end
     #0.002;
     for (int d = 0; d < 16; d++)
-      if (dut.psum_clock[d] !== wanted_clock[d])
-        $fatal(1,"PIPELINE: physical Context clocks disagree with retiring transaction");
+    for (int g = 0; g < 8; g++)
+      begin
+        if (dut.psum_group_clock[d][g] !== (|wanted_write[d][4*g+:4]))
+          $fatal(1,"PIPELINE: physical Context group clock disagrees with retiring transaction");
+        if (dut.psum_group_clock[d][g])
+          for (int l = 4*g; l < 4*g+4; l++)
+            if (!wanted_write[d][l] && dut.psum[d][l] !== saved_psum[d][l])
+              $fatal(1,"PIPELINE: masked Psum sibling changed Context=%0d lane=%0d",d,l);
+      end
     for (int s = 0; s < 5; s++)
       if (dut.pipe_meta[s].valid &&
           (dut.pipe_meta[s].cfg.split_mask !== dut.pipe_meta[s].check_cmd.cim_reduce_split_mask ||

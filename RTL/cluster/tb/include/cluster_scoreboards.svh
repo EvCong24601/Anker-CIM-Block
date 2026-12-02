@@ -15,15 +15,11 @@ always @(posedge clock) begin : act_buffer_scoreboard
   if (reset_n) begin
     wanted = dut.act_buffer;
     expected_clocks = '0;
-    // Predict last use from the issuing context and the consumed plane slot.
-    if (act_valid_i && act_ready_o && !(dut.issue && !dut.act_slice_valid[dut.phase] &&
-        dut.external_phase == dut.phase && (dut.batch_command.cim_as_cnt <= 1 ||
-        dut.context_idx == dut.batch_command.cim_as_cnt - 1))) begin
+    if (act_valid_i && act_ready_o) begin
       wanted[1024*dut.external_phase+:1024] = act_data_i;
       expected_clocks[dut.external_phase] = 1;
     end
-    if (dut.issue && !dut.act_slice_valid[dut.phase] &&
-        !(act_valid_i && act_ready_o && dut.external_phase == dut.phase))
+    if (dut.issue && !dut.act_slice_valid[dut.phase])
       $fatal(1, "Issue before ACT acceptance");
     if (monitoring) begin
       if (dut.issue && act_valid_i && act_ready_o) act_issue_overlap++;
@@ -49,7 +45,7 @@ end
 always @(posedge clock) begin : buffer_clock_scoreboard
   longint signed old_p[0:OUTPUT_BUFFER_DEPTH - 1][0:31];
   longint signed old_tmp[0:31], want_tmp[0:31];
-  bit want_p[0:OUTPUT_BUFFER_DEPTH - 1][0:31];
+  bit [31:0] want_p[0:OUTPUT_BUFFER_DEPTH - 1];
   logic [31:0] want_input;
   int c, ph, ab, writes;
   bit writes_psum;
@@ -78,29 +74,29 @@ always @(posedge clock) begin : buffer_clock_scoreboard
         want_p[c][l] = 1;
       end
     end
-    #0.001;
-    if (dut.tmp_input_clock !== want_input) $fatal(1, "Advance tmp ICG mismatch");
     for (int l = 0; l < 32; l++) begin
       writes = 0;
       for (int d = 0; d < OUTPUT_BUFFER_DEPTH; d++) begin
-        if (dut.psum_clock[d][l] !== want_p[d][l]) $fatal(1, "Psum ICG mismatch");
-        if (dut.psum_clock[d][l]) writes++;
-        if (!want_p[d][l]) begin
-          if (dut.psum_clock[d][l]) $fatal(1, "Unrequested Context entry not gated");
-          high_depth_checks++;
-        end
+        if (dut.psum_cg_en[d][l] !== want_p[d][l]) $fatal(1, "Psum lane write request mismatch");
+        if (want_p[d][l]) writes++;
+        else high_depth_checks++;
         buffer_gate_checks++;
       end
-      if (writes > 1) $fatal(1, "More than one Context entry clocked for one OC");
+      if (writes > 1) $fatal(1, "More than one Context entry written for one OC");
     end
-    #0.001;
+    #0.002;
+    if (dut.tmp_input_clock !== want_input) $fatal(1, "Advance tmp ICG mismatch");
+    for (int d = 0; d < OUTPUT_BUFFER_DEPTH; d++)
+    for (int g = 0; g < 8; g++)
+      if (dut.psum_group_clock[d][g] !== (|want_p[d][4*g+:4]))
+        $fatal(1, "Psum group ICG mismatch Context=%0d group=%0d", d, g);
     for (int l = 0; l < 32; l++)
     if (dut.tmp_result[l] !== (want_input[l] ? want_tmp[l] : old_tmp[l]))
       $fatal(1, "Single tmp register data/hold mismatch lane=%0d", l);
     for (int d = 0; d < OUTPUT_BUFFER_DEPTH; d++)
     for (int l = 0; l < 32; l++)
     if (!want_p[d][l]) begin
-      if (dut.psum[d][l] !== old_p[d][l]) $fatal(1, "Gated Psum DFF changed");
+      if (dut.psum[d][l] !== old_p[d][l]) $fatal(1, "Masked Psum lane changed");
       if (dut.batch_active && dut.batch_command.cim_os_cnt == 1) bypass_psum_hold_checks++;
     end
   end
@@ -278,7 +274,7 @@ always @(posedge clock) begin : scoreboard
         int earliest;
         earliest = act_cycle[t][case_as > 1 ? 0 : c][p];
         if (weight_cycle[t][case_as > 1 ? c : 0] > earliest) earliest = weight_cycle[t][case_as > 1 ? c : 0];
-        if (first_external + 1 > earliest) earliest = first_external + 1;
+        earliest++;
         if (last_issue + 1 > earliest) earliest = last_issue + 1;
         if (cycle != earliest)
           $fatal(1, "Issue not at earliest operand-ready edge actual=%0d expected=%0d", cycle, earliest);
