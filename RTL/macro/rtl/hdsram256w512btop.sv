@@ -28,7 +28,7 @@ module hdsram256w512btop (
     // The unselected half keeps its previous registered DOUT value; 00 is
     // intentionally undefined and drives DOUT to X on a read.
     input [1:0] read_mask,
-    output reg [511:0] DOUT,
+    output wire [511:0] DOUT,
 
     // Test/repair configuration pins.  testcode is retained as a macro pin;
     // the four MUX vectors select the logical-to-physical column remap.
@@ -57,7 +57,7 @@ module hdsram256w512btop (
     integer j;
     integer p;
     integer physical_index;
-    wire clk_d;
+    reg [511:0] DOUT_0;
 
     reg [PHYSICAL_BITS_PER_BANK-1:0] physical_mem [0:PHYSICAL_ROWS-1];
 
@@ -114,10 +114,8 @@ module hdsram256w512btop (
         end
     endfunction
 
-    // Retain the 100-ps macro-level clock delay used by the previous model.
-    assign #1.5 clk_d = CK;
-
-    always @(posedge clk_d) begin
+    // Sample the macro pins on the macro clock.
+    always @(posedge CK) begin
         case (CEN)
             1'b0: begin
                 case (WEN)
@@ -155,7 +153,7 @@ module hdsram256w512btop (
                                     physical_index = b * WORD_LINES + ADDR;
 
                                     for (j = 0; j < LOGICAL_BITS_PER_BANK; j = j + 1) begin
-                                        DOUT[b*LOGICAL_BITS_PER_BANK + j] <=
+                                        DOUT_0[b*LOGICAL_BITS_PER_BANK + j] <=
                                             mux_select(b, j) ?
                                             physical_mem[physical_index][j + 1] :
                                             physical_mem[physical_index][j];
@@ -167,7 +165,7 @@ module hdsram256w512btop (
                                 for (b = 0; b < 2; b = b + 1) begin
                                     physical_index = b * WORD_LINES + ADDR;
                                     for (j = 0; j < LOGICAL_BITS_PER_BANK; j = j + 1) begin
-                                        DOUT[b*LOGICAL_BITS_PER_BANK + j] <=
+                                        DOUT_0[b*LOGICAL_BITS_PER_BANK + j] <=
                                             mux_select(b, j) ?
                                             physical_mem[physical_index][j + 1] :
                                             physical_mem[physical_index][j];
@@ -179,7 +177,7 @@ module hdsram256w512btop (
                                 for (b = 2; b < BANKS; b = b + 1) begin
                                     physical_index = b * WORD_LINES + ADDR;
                                     for (j = 0; j < LOGICAL_BITS_PER_BANK; j = j + 1) begin
-                                        DOUT[b*LOGICAL_BITS_PER_BANK + j] <=
+                                        DOUT_0[b*LOGICAL_BITS_PER_BANK + j] <=
                                             mux_select(b, j) ?
                                             physical_mem[physical_index][j + 1] :
                                             physical_mem[physical_index][j];
@@ -187,7 +185,7 @@ module hdsram256w512btop (
                                 end
                             end
 
-                            default: DOUT <= {512{1'bx}};
+                            default: DOUT_0 <= {512{1'bx}};
                         endcase
 
                         // Spare-column observations remain available for all
@@ -206,7 +204,7 @@ module hdsram256w512btop (
                     // Unknown WEN means that the operation is ambiguous.  Do
                     // not alter the array, but make the sampled output X.
                     default: begin
-                        DOUT <= {512{1'bx}};
+                        DOUT_0 <= {512{1'bx}};
                         redsbk0OUT <= 1'bx;
                         redsbk1OUT <= 1'bx;
                         redsbk2OUT <= 1'bx;
@@ -222,7 +220,7 @@ module hdsram256w512btop (
             // Unknown chip select makes the operation/output unknown without
             // corrupting a physical row speculatively.
             default: begin
-                DOUT <= {512{1'bx}};
+                DOUT_0 <= {512{1'bx}};
                 redsbk0OUT <= 1'bx;
                 redsbk1OUT <= 1'bx;
                 redsbk2OUT <= 1'bx;
@@ -230,5 +228,5 @@ module hdsram256w512btop (
             end
         endcase
     end
-
+    assign #0.8ns DOUT = DOUT_0;
 endmodule

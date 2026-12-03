@@ -6,6 +6,10 @@
 module tb_ClusterMbistSerial #(parameter bit USE_CLOCK_GATING = 1);
   import cluster_pkg::*;
 
+  // The v3 controller waits for DOUT before each read comparison.
+  localparam int MBIST_MIN_CYCLES = 14000;
+  localparam int MBIST_TIMEOUT_CYCLES = 16000;
+
   logic clock = 0, reset_n = 0;
   always #5 clock = !clock;
   cluster_ctrl_t cmd_i = '0;
@@ -95,7 +99,7 @@ module tb_ClusterMbistSerial #(parameter bit USE_CLOCK_GATING = 1);
     if ({mbist_test_busy_o, mbist_test_done_o} !== 2'b10)
       $fatal(1, "Macro%0d did not accept MBIST", id);
     cycles = 0;
-    while (mbist_test_busy_o && cycles < 9600) begin
+    while (mbist_test_busy_o && cycles < MBIST_TIMEOUT_CYCLES) begin
       if (cmd_ready_o !== 0 || mbist_test_done_o !== 0)
         $fatal(1, "Macro%0d functional command accepted during MBIST", id);
       if ($countones(dut.bist_busy) > 1 ||
@@ -111,7 +115,7 @@ module tb_ClusterMbistSerial #(parameter bit USE_CLOCK_GATING = 1);
       @(negedge clock);
       cycles++;
     end
-    if (cycles < 9400 || mbist_test_busy_o !== 0 || mbist_test_done_o !== 1)
+    if (cycles < MBIST_MIN_CYCLES || mbist_test_busy_o !== 0 || mbist_test_done_o !== 1)
       $fatal(1, "Macro%0d MBIST timeout/premature done, cycles=%0d", id, cycles);
     if ({mbist_test_memory_valid_o, mbist_out_of_repair_o, mbist_test_error_sbk_o}
         !== {expected_valid, 1'b0, expected_errors})

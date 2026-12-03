@@ -1,6 +1,10 @@
 `timescale 1ns/1ps
 module tb_ClusterMbist #(parameter bit USE_CLOCK_GATING = 1);
   import cluster_pkg::*;
+
+  // The v3 controller waits for DOUT before each read comparison.
+  localparam int MBIST_MIN_CYCLES = 14000;
+  localparam int MBIST_TIMEOUT_CYCLES = 16000;
   logic clock = 0, reset_n = 0, rstn_config = 0;
   always #5 clock = !clock;
   cluster_ctrl_t cmd_i = '0;
@@ -93,13 +97,13 @@ module tb_ClusterMbist #(parameter bit USE_CLOCK_GATING = 1);
   task automatic finish_test(input logic [2:0] id);
     int cycles;
     cycles = 0;
-    while (mbist_test_busy_o && cycles < 9600) begin
+    while (mbist_test_busy_o && cycles < MBIST_TIMEOUT_CYCLES) begin
       if (mbist_test_done_o !== 0 || cmd_ready_o !== 0) $fatal(1, "busy protocol");
       if (cycles == 10 && dut.bist_busy !== (8'b1 << id)) $fatal(1, "wrong Macro active");
       @(negedge clock);
       cycles++;
     end
-    if (cycles < 9400 || {mbist_test_busy_o,mbist_test_done_o} !== 2'b01)
+    if (cycles < MBIST_MIN_CYCLES || {mbist_test_busy_o,mbist_test_done_o} !== 2'b01)
       $fatal(1, "premature completion or timeout id=%d cycles=%d", id, cycles);
   endtask
 
@@ -155,9 +159,9 @@ module tb_ClusterMbist #(parameter bit USE_CLOCK_GATING = 1);
                     dut.g_macro[7].u_macro.u_weight_sram.g_bank[0].u_wrapper.u_mbist.case_id == 17 &&
                     dut.g_macro[7].u_macro.u_weight_sram.g_bank[0].u_wrapper.macro_addr == 255;
   bit inject_final_read;
-  // Observe the issued read after CK's NBA updates and inject before clk_d.
-  always @(posedge clock)
-    #1ps if (inject_final_read && final_read)
+  // Inject after the controller launches the read and before CK samples it.
+  always @(negedge clock)
+    if (inject_final_read && final_read)
       dut.g_macro[7].u_macro.u_weight_sram.g_bank[0].u_wrapper.u_sram.physical_mem[255][5] = 0;
 
   int before_latency, after_latency;

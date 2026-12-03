@@ -19,12 +19,8 @@ module MacroWeightSRAM (
   output wire mbist_done, mbist_busy, mbist_valid, mbist_unrepairable,
   output wire [63:0] mbist_errors
 );
+  // Drive the v3 wrapper directly. The SRAM samples these pins on rising CK.
   wire [7:0] address = write_enable ? write_address : read_address;
-  // The v2 model samples its pins 1.5 ns after CK rises. Functional
-  // requests are accepted at CK's rising edge: pass them through in the
-  // low phase and hold them throughout the high phase, including clk_d.
-  logic [7:0] functional_address;
-  always_latch if (!clock && (write_enable || read_enable)) functional_address <= address;
 
   wire [1:0] done, busy, valid, unrepairable;
   assign mbist_done = &done;
@@ -38,28 +34,14 @@ module MacroWeightSRAM (
     wire [1:0] bank_read_mask = read_oc_mask[2*bank+:2];
     wire bank_write = write_enable && (|bank_write_mask);
     wire bank_read = !write_enable && read_enable && (|bank_read_mask);
-    logic functional_cen, functional_wen;
-    logic [1:0] functional_write_mask, functional_read_mask;
-    logic [511:0] functional_data;
-    always_latch begin
-      if (!clock) begin
-        functional_cen <= !(bank_write || bank_read);
-        functional_wen <= !bank_write;
-        if (bank_write) begin
-          functional_write_mask <= bank_write_mask;
-          functional_data <= write_data[512*bank+:512];
-        end
-        if (bank_read) functional_read_mask <= bank_read_mask;
-      end
-    end
 
-    // Each v2 wrapper owns one SRAM and its controller. Cluster byte
+    // Each wrapper owns one 512-bit SRAM and its MBIST controller. Cluster byte
     // 4*bank + sbk is the repair code and report for that subbank.
     hdsram256w512b_mbist_top u_wrapper (
       .CK(clock), .rst_n(reset_n),
-      .CEN(functional_cen), .WEN(functional_wen),
-      .ADDR(functional_address), .DIN(functional_data),
-      .write_mask(functional_write_mask), .read_mask(functional_read_mask),
+      .CEN(!(bank_write || bank_read)), .WEN(!bank_write),
+      .ADDR(address), .DIN(write_data[512*bank+:512]),
+      .write_mask(bank_write_mask), .read_mask(bank_read_mask),
       .DOUT(read_data[512*bank+:512]),
       .timing_config(timing_config), .waen(waen), .raen(raen),
       .test_red_sbk0(repair_config[32*bank+0+:8]),

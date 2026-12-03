@@ -18,4 +18,5 @@
 ../RTL/macro/rtl/MacroW8MainOC.sv
 ../RTL/macro/rtl/SingleMacro.sv
 ../RTL/macro/tb/tb_SingleMacro.sv
+../RTL/macro/tb/tb_hdsram256w512b_mbist_top.sv
 

@@ -95,7 +95,6 @@ module SRAM_MBIST #(
     wire [ERROR_WIDTH-1:0] expected_compare = {expected_data,
                                                  {4{expected_data[126]}}};
     wire [ERROR_WIDTH-1:0] compare_error = observed_data ^ expected_compare;
-
     // This is the same encoding used by the original
     // FP4TE_CimMacro_merge_BIST.sv: report the first failing logical column
     // in each 128-bit bank as {valid, column[6:0]}.
@@ -205,12 +204,18 @@ module SRAM_MBIST #(
                             end else address <= address + 1'b1;
                         end
 
-                        // case2: (R0,W(A/5)) upward.
+                        // case2: (R0,W(A/5)) upward.  step 0 issues the
+                        // read, step 1 waits for DOUT, and step 2 compares it
+                        // and performs the write.
                         CASE2: begin
                             if (step == 0) begin
                                 test_ren      <= 1'b1;
                                 expected_data <= ALL_0;
                                 step          <= 1;
+                            end else if (step == 1) begin
+                                // Wait one CK for the SRAM's synchronous
+                                // read result to become visible.
+                                step          <= 2;
                             end else begin
                                 // Original case2 intentionally skipped the
                                 // first comparison (latency == 18).
@@ -225,12 +230,15 @@ module SRAM_MBIST #(
                             end
                         end
 
-                        // case3: (R(A/5),W(A/5)) upward.
+                        // case3: the SRAM read is issued in step 0 and its
+                        // registered DOUT is compared in step 2.
                         CASE3: begin
                             if (step == 0) begin
                                 test_ren      <= 1'b1;
                                 expected_data <= address[0] ? ALL_5 : ALL_A;
                                 step          <= 1;
+                            end else if (step == 1) begin
+                                step          <= 2;
                             end else begin
                                 test_error_BL <= test_error_BL | compare_error;
                                 test_wen      <= 1'b1;
@@ -248,6 +256,8 @@ module SRAM_MBIST #(
                                 test_ren      <= 1'b1;
                                 expected_data <= address[0] ? ALL_5 : ALL_A;
                                 step          <= 1;
+                            end else if (step == 1) begin
+                                step          <= 2;
                             end else begin
                                 test_error_BL <= test_error_BL | compare_error;
                                 test_wen      <= 1'b1;
@@ -265,6 +275,8 @@ module SRAM_MBIST #(
                                 test_ren      <= 1'b1;
                                 expected_data <= address[0] ? ALL_A : ALL_5;
                                 step          <= 1;
+                            end else if (step == 1) begin
+                                step          <= 2;
                             end else begin
                                 test_error_BL <= test_error_BL | compare_error;
                                 test_wen      <= 1'b1;
@@ -282,6 +294,8 @@ module SRAM_MBIST #(
                                 test_ren      <= 1'b1;
                                 expected_data <= address[0] ? ALL_A : ALL_5;
                                 step          <= 1;
+                            end else if (step == 1) begin
+                                step          <= 2;
                             end else begin
                                 test_error_BL <= test_error_BL | compare_error;
                                 test_wen      <= 1'b1;
@@ -299,6 +313,8 @@ module SRAM_MBIST #(
                                 test_ren      <= 1'b1;
                                 expected_data <= address[0] ? ALL_5 : ALL_A;
                                 step          <= 1;
+                            end else if (step == 1) begin
+                                step          <= 2;
                             end else begin
                                 test_error_BL <= test_error_BL | compare_error;
                                 test_wen      <= 1'b1;
@@ -314,8 +330,10 @@ module SRAM_MBIST #(
                         CASE9: begin
                             case (step)
                                 0: begin test_ren <= 1'b1; expected_data <= ALL_0; step <= 1; end
-                                1: begin test_error_BL <= test_error_BL | compare_error; test_wen <= 1'b1; Mbist_pattern <= ALL_1; expected_data <= ALL_0; step <= 2; end
-                                2: begin test_ren <= 1'b1; expected_data <= ALL_1; step <= 3; end
+                                1: begin step <= 2; end
+                                2: begin test_error_BL <= test_error_BL | compare_error; test_wen <= 1'b1; Mbist_pattern <= ALL_1; expected_data <= ALL_0; step <= 3; end
+                                3: begin test_ren <= 1'b1; expected_data <= ALL_1; step <= 4; end
+                                4: begin step <= 5; end
                                 default: begin
                                     test_error_BL <= test_error_BL | compare_error;
                                     test_wen <= 1'b1; Mbist_pattern <= ALL_1; expected_data <= ALL_1; step <= 0;
@@ -329,8 +347,10 @@ module SRAM_MBIST #(
                         CASE10: begin
                             case (step)
                                 0: begin test_ren <= 1'b1; expected_data <= ALL_1; step <= 1; end
-                                1: begin test_error_BL <= test_error_BL | compare_error; test_wen <= 1'b1; Mbist_pattern <= ALL_0; expected_data <= ALL_1; step <= 2; end
-                                2: begin test_ren <= 1'b1; expected_data <= ALL_0; step <= 3; end
+                                1: begin step <= 2; end
+                                2: begin test_error_BL <= test_error_BL | compare_error; test_wen <= 1'b1; Mbist_pattern <= ALL_0; expected_data <= ALL_1; step <= 3; end
+                                3: begin test_ren <= 1'b1; expected_data <= ALL_0; step <= 4; end
+                                4: begin step <= 5; end
                                 default: begin
                                     test_error_BL <= test_error_BL | compare_error;
                                     test_wen <= 1'b1; Mbist_pattern <= ALL_0; expected_data <= ALL_0; step <= 0;
@@ -344,10 +364,11 @@ module SRAM_MBIST #(
                         CASE11: begin
                             case (step)
                                 0: begin test_ren <= 1'b1; expected_data <= ALL_0; step <= 1; end
-                                1: begin test_error_BL <= test_error_BL | compare_error; test_wen <= 1'b1; Mbist_pattern <= ALL_1; expected_data <= ALL_1; step <= 2; end
-                                2: begin test_ren <= 1'b1; step <= 3; end
+                                1: begin step <= 2; end
+                                2: begin test_error_BL <= test_error_BL | compare_error; test_wen <= 1'b1; Mbist_pattern <= ALL_1; expected_data <= ALL_1; step <= 3; end
+                                3: begin test_ren <= 1'b1; step <= 4; end
+                                4: begin step <= 5; end
                                 default: begin
-                                    test_ren <= 1'b1;
                                     test_error_BL <= test_error_BL | compare_error; expected_data <= ALL_0; step <= 0;
                                     if (address == '0) begin address <= LAST_ADDR; case_id <= CASE12; end
                                     else address <= address - 1'b1;
@@ -359,10 +380,11 @@ module SRAM_MBIST #(
                         CASE12: begin
                             case (step)
                                 0: begin test_ren <= 1'b1; expected_data <= ALL_1; step <= 1; end
-                                1: begin test_error_BL <= test_error_BL | compare_error; test_wen <= 1'b1; Mbist_pattern <= ALL_0; expected_data <= ALL_0; step <= 2; end
-                                2: begin test_ren <= 1'b1; step <= 3; end
+                                1: begin step <= 2; end
+                                2: begin test_error_BL <= test_error_BL | compare_error; test_wen <= 1'b1; Mbist_pattern <= ALL_0; expected_data <= ALL_0; step <= 3; end
+                                3: begin test_ren <= 1'b1; step <= 4; end
+                                4: begin step <= 5; end
                                 default: begin
-                                    test_ren <= 1'b1;
                                     test_error_BL <= test_error_BL | compare_error; expected_data <= ALL_1; step <= 0;
                                     if (address == '0) begin address <= LAST_ADDR; case_id <= CASE13; end
                                     else address <= address - 1'b1;
@@ -373,6 +395,7 @@ module SRAM_MBIST #(
                         // case13: (R1,W0) downward.
                         CASE13: begin
                             if (step == 0) begin test_ren <= 1'b1; expected_data <= ALL_0; step <= 1; end
+                            else if (step == 1) begin step <= 2; end
                             else begin
                                 test_error_BL <= test_error_BL | compare_error;
                                 test_wen <= 1'b1; Mbist_pattern <= ALL_0; expected_data <= ALL_0; step <= 0;
@@ -384,6 +407,7 @@ module SRAM_MBIST #(
                         // case14/15: (R0,W1) upward.
                         CASE14: begin
                             if (step == 0) begin test_ren <= 1'b1; expected_data <= ALL_0; step <= 1; end
+                            else if (step == 1) begin step <= 2; end
                             else begin
                                 test_error_BL <= test_error_BL | compare_error;
                                 test_wen <= 1'b1; Mbist_pattern <= ALL_1; expected_data <= (address == '0) ? ALL_0 : ALL_1; step <= 0;
@@ -395,6 +419,7 @@ module SRAM_MBIST #(
                         // case16: (R1,W1) upward.
                         CASE16: begin
                             if (step == 0) begin test_ren <= 1'b1; expected_data <= ALL_1; step <= 1; end
+                            else if (step == 1) begin step <= 2; end
                             else begin
                                 test_error_BL <= test_error_BL | compare_error;
                                 test_wen <= 1'b1; Mbist_pattern <= ALL_1; expected_data <= ALL_1; step <= 0;
@@ -406,6 +431,7 @@ module SRAM_MBIST #(
                         // case17/18: (R1,W0) upward.
                         CASE17: begin
                             if (step == 0) begin test_ren <= 1'b1; expected_data <= ALL_1; step <= 1; end
+                            else if (step == 1) begin step <= 2; end
                             else begin
                                 test_error_BL <= test_error_BL | compare_error;
                                 test_wen <= 1'b1; Mbist_pattern <= ALL_0; expected_data <= (address == '0) ? ALL_1 : ALL_0; step <= 0;
