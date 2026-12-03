@@ -1,0 +1,22 @@
+Information: Updating graph... (UID-83)
+Warning: Design 'SingleMacro' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : clocks
+Design : SingleMacro
+Version: P-2019.03-SP5
+Date   : Wed Dec  2 10:35:14 2026
+****************************************
+
+Attributes:
+    d - dont_touch_network
+    f - fix_hold
+    p - propagated_clock
+    G - generated_clock
+    g - lib_generated_clock
+
+Clock          Period   Waveform            Attrs     Sources
+--------------------------------------------------------------------------------
+clock            3.20   {0 1.6}             f         {clock}
+--------------------------------------------------------------------------------
+1
