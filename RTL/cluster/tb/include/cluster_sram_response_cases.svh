@@ -13,7 +13,7 @@ always @(posedge clock or negedge reset_n) begin : check_sampled_sram_response
   end else begin
     macro_id = {sram_macro_group, sram_bank_sel};
     expected_sram_valid = sram_cs_en && !sram_wr_en;
-    response_data_ready_at = $realtime + 1.5ns;
+    response_data_ready_at = $realtime + 0.8ns;
     expected_sram_data = expected_sram_valid ? response_memory[macro_id][sram_row_addr] : 1024'b0;
     if (sram_cs_en && sram_wr_en)
       for (int c = 0; c < 4; c++)
@@ -55,7 +55,7 @@ task automatic run_sram_response_suite();
     #0.002;
     saved = sram_pattern(m, a, 91);
     if (!sram_rd_valid) $fatal(1, "SRAM_RESPONSE: consecutive response missing");
-    // Change the live pins before the model's delayed sampling edge.
+    // Change the live pins after sampling and before DOUT updates.
     sram_macro_group = 1'(((m + 1) % 8) / 4);
     sram_bank_sel = 2'((m + 1) % 4);
     sram_row_addr = 8'(a == 3 ? 7 : 3);

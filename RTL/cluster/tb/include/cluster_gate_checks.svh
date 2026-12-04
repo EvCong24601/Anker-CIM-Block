@@ -164,7 +164,7 @@ end
 for (genvar pair_id = 0; pair_id < 4; pair_id++) begin : g_check_pair_source_hold
   for (genvar oc = 0; oc < 4; oc++) begin : g_oc
     always @(posedge clock) begin
-      bit left_update, right_update;
+      bit left_update, right_update, sum_enabled;
       logic signed [20:0] saved_left, saved_right, saved_adder;
       if (reset_n) begin
         left_update  = dut.g_macro[2*pair_id].u_macro.g_oc[oc].result_enable;
@@ -172,13 +172,15 @@ for (genvar pair_id = 0; pair_id < 4; pair_id++) begin : g_check_pair_source_hol
         saved_left   = dut.u_reduce.left_data[3+pair_id][oc];
         saved_right  = dut.u_reduce.right_data[3+pair_id][oc];
         saved_adder  = dut.u_reduce.node_adder[3+pair_id][oc];
+        sum_enabled  = dut.u_reduce.node_sum_q[3+pair_id][oc];
         #0.002;
         if (reset_n) begin
           if (!left_update && dut.u_reduce.left_data[3+pair_id][oc] !== saved_left)
             $fatal(1, "Closed left child changed pair adder input pair=%0d OC=%0d", pair_id, oc);
           if (!right_update && dut.u_reduce.right_data[3+pair_id][oc] !== saved_right)
             $fatal(1, "Closed right child changed pair adder input pair=%0d OC=%0d", pair_id, oc);
-          if (!left_update && !right_update && dut.u_reduce.node_adder[3+pair_id][oc] !== saved_adder)
+          if (!left_update && !right_update && sum_enabled == dut.u_reduce.node_sum_q[3+pair_id][oc] &&
+              dut.u_reduce.node_adder[3+pair_id][oc] !== saved_adder)
             $fatal(1, "Pair adder toggled behind closed child clocks pair=%0d OC=%0d", pair_id, oc);
         end
       end

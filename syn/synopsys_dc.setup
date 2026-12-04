@@ -22,8 +22,17 @@ set cluster_link_dbs [list \
     [file join $std_root tcbn22ullbwp30p140_110b tcbn22ullbwp30p140tt0p8v85c.db] \
     [file join $SINGLE_MACRO_PATH lib hdsram256w512btop_tt_scalar.db]]
 # The bundled SRAM model is at TT, 0.8 V, 25 C.
-set single_macro_netlist [file join $SINGLE_MACRO_PATH syn syn_files_SingleMacro \
-    20261202_134919_312p5MHz_22nmHVT_TT85C_sramwrap SingleMacro.syn.v]
+# Set CLUSTER_SINGLE_MACRO_NETLIST to the absolute path of a mapped SingleMacro
+# Verilog netlist when running syn/script/run_cluster.sh link or compile.
+if {[info exists ::env(CLUSTER_SINGLE_MACRO_NETLIST)]} {
+    set single_macro_netlist $::env(CLUSTER_SINGLE_MACRO_NETLIST)
+    if {[file pathtype $single_macro_netlist] ne "absolute"} {
+        error "CLUSTER_SINGLE_MACRO_NETLIST must be an absolute path"
+    }
+} else {
+    set single_macro_netlist [file join $SINGLE_MACRO_PATH syn syn_files_SingleMacro \
+        20261202_134919_312p5MHz_22nmHVT_TT85C_sramwrap SingleMacro.syn.v]
+}
 
 foreach path [concat $cluster_target_dbs $cluster_link_dbs [list $single_macro_netlist]] {
     if {![file isfile $path] || ![file readable $path] || [file size $path] == 0} {

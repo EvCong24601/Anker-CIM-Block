@@ -122,8 +122,8 @@ module cluster_top #(
   logic [3:0] batch_group_size[0:7];
   logic [7:0] batch_macro_active;
   logic batch_is_as, batch_uses_psum;
-  int batch_activation_bits, batch_weight_bits, batch_phase_count;
-  int batch_last_phase, batch_last_tile, batch_act_digits;
+  int batch_activation_bits, batch_phase_count;
+  int batch_last_phase, batch_last_tile;
   wire [4095:0] act_buffer;  // four 1024-bit bit-slice planes, A0..A3
   logic [1023:0] plane;
   localparam int CONTEXT_W = MAX_CONTEXTS > 1 ? $clog2(MAX_CONTEXTS) : 1;
@@ -140,6 +140,12 @@ module cluster_top #(
   // Nested receive counters avoid multiplying run-time descriptor counts.
   logic [8:0] act_tiles_left, weight_tiles_left;
   logic [REUSE_COUNT_W - 1:0] reuse_left;
+  typedef struct packed {
+    logic [8:0] os_count, os_after_first;
+    logic [REUSE_COUNT_W - 1:0] reuse_count, reuse_after_first;
+    logic ws_multi, as_multi, ws_single, as_single, a4, reuse_single;
+  } offer_counts_t;
+  offer_counts_t offer_counts_q;
   wire cmd_accept, act_accept, weight_accept;
   logic [1:0] phase;
   logic [CONTEXT_W - 1:0] context_idx;
@@ -167,16 +173,23 @@ module cluster_top #(
   // A lane forwarding the final missing old beat consumes it directly. On
   // turnover only the *other* beats may update the new job's input state.
   wire act_buffer_we = act_accept;
-  wire incoming_a4 = abits(int'(cmd_i.cim_precision)) == 4;
-  wire [8:0] receive_ws_count = cmd_accept ? cmd_i.cim_ws_cnt : batch_command.cim_ws_cnt;
-  wire [8:0] receive_as_count = cmd_accept ? cmd_i.cim_as_cnt : batch_command.cim_as_cnt;
-  wire receive_deep_as = receive_as_count > 1 && (cmd_accept ? !incoming_a4 : batch_activation_bits > 4);
-  wire receive_frame_end = cmd_accept ? incoming_a4 : external_phase == batch_last_phase;
   // Only one of WS/AS can exceed one. Its stream owns the intra-tile counter.
-  wire [REUSE_COUNT_W - 1:0] reuse_count = REUSE_COUNT_W'(receive_ws_count > 1 ? receive_ws_count : receive_as_count);
-  wire [REUSE_COUNT_W - 1:0] receive_left = cmd_accept ? reuse_count : reuse_left;
-  wire consume_reuse = (receive_ws_count > 1 && act_accept && receive_frame_end) ||
-                       (receive_as_count > 1 && weight_accept);
+  wire offered_ws_multi = cmd_i.cim_ws_cnt > 1;
+  wire [REUSE_COUNT_W - 1:0] offered_reuse =
+      REUSE_COUNT_W'(offered_ws_multi ? cmd_i.cim_ws_cnt : cmd_i.cim_as_cnt);
+  wire batch_ws_multi = batch_command.cim_ws_cnt > 1;
+  wire [REUSE_COUNT_W - 1:0] batch_reuse =
+      REUSE_COUNT_W'(batch_ws_multi ? batch_command.cim_ws_cnt : batch_command.cim_as_cnt);
+  wire receive_ws_single = cmd_accept ? offer_counts_q.ws_single : batch_command.cim_ws_cnt == 1;
+  wire receive_as_single = cmd_accept ? offer_counts_q.as_single : batch_command.cim_as_cnt == 1;
+  wire receive_reuse_single = cmd_accept ? offer_counts_q.reuse_single : reuse_left == 1;
+  wire receive_deep_as = cmd_accept ? offer_counts_q.as_multi && !offer_counts_q.a4 : deep_batch;
+  wire receive_frame_end = cmd_accept ? offer_counts_q.a4 : external_phase == batch_last_phase;
+  wire consume_reuse = cmd_accept ?
+      ((offer_counts_q.ws_multi && act_accept && offer_counts_q.a4) ||
+       (offer_counts_q.as_multi && weight_accept)) :
+      ((batch_ws_multi && act_accept && receive_frame_end) ||
+       (batch_is_as && weight_accept));
   assign deep_weight_active = weight_accept && receive_deep_as;
   assign write_context_slot = (cmd_accept || tile_end) ? 0 : 32'(command_count);
   wire [3:0] act_plane_clock;
@@ -360,7 +373,8 @@ module cluster_top #(
   wire [2:0] tap_valid;
   wire [31:0] tap_mask[0:2];
   wire [671:0] tap_data[0:2];
-  wire [2:0] tap_writes_psum, tap_ws_fuse;
+  wire [2:0] tap_writes_psum;
+  logic [2:0] tap_ws_fuse_q;
   always_comb begin
     tap_tag[0] = macro_tag;
     tap_tag[1] = red1_tag;
@@ -383,15 +397,18 @@ module cluster_top #(
   logic [2:0] tmp_path_valid, psum_path_valid;
   wire [31:0] tmp_input_cg_en;
   wire [31:0] psum_cg_en[0:OUTPUT_BUFFER_DEPTH - 1];
+  wire [31:0] psum_read_en[0:OUTPUT_BUFFER_DEPTH - 1];
   wire [31:0] tmp_input_clock;
   wire [7:0] psum_group_clock[0:OUTPUT_BUFFER_DEPTH - 1];
   logic [31:0] capture_valid;
   logic [31:0] capture_ws_fuse;
   tag_t capture_tag[0:31];
   longint signed capture_data[0:31];
-  longint signed fusion_a[0:31], fusion_b[0:31], fusion_result[0:31];
-  longint signed acc_a[0:31], acc_b[0:31], acc_result[0:31];
-  longint signed shared_add_a[0:31], shared_add_b[0:31], shared_add_result[0:31];
+`ifndef SYNTHESIS
+  longint signed fusion_a[0:31], fusion_b[0:31];
+  longint signed acc_a[0:31], acc_b[0:31];
+`endif
+  longint signed shared_add_a[0:31], shared_add_b[0:31];
   longint signed tmp_store_data[0:31], arithmetic_result[0:31];
   logic [31:0] fusion_enable, acc_enable, psum_write, result_done;
   // ===== 6. Operation step counters (simulation only) =====
@@ -506,18 +523,9 @@ module cluster_top #(
     batch_is_as = batch_command.cim_as_cnt > 1;
     batch_uses_psum = batch_command.cim_os_cnt > 1 || batch_is_as;
     batch_activation_bits = abits(int'(batch_command.cim_precision));
-    batch_weight_bits = wbits(int'(batch_command.cim_precision));
     batch_phase_count = batch_activation_bits / 4;
     batch_last_phase = batch_phase_count - 1;
     batch_last_tile = int'(batch_command.cim_os_cnt) - 1;
-    // Each Macro uses its full 256-bit OC row: 128/64/32 ACT digits.
-    // K=256 uses 2/4/8 distinct slots in W2/W4/W8; masks set participation.
-    case (batch_weight_bits)
-      2: batch_act_digits = 128;
-      4: batch_act_digits = 64;
-      8: batch_act_digits = 32;
-      default: batch_act_digits = 0;
-    endcase
     batch_lane_mask = '0;
     batch_macro_demand = '0;
     batch_macro_active = '0;
@@ -597,6 +605,7 @@ module cluster_top #(
   assign drain_safe = !upstream_busy && !pending_psum;
   // Ready is a capacity promise; reset qualification belongs to the protocol.
   logic pipeline_compatible, cmd_offer_q, cmd_compatible_q;
+  wire clear_pipe_valid = cmd_accept && (!batch_active || !cmd_compatible_q);
   wire [4:0] next_compat_live;
   // Qualification is registered. Compare the transactions that will still
   // occupy a pipe stage or tmp after this edge. The new issue uses batch_command.
@@ -620,9 +629,22 @@ module cluster_top #(
     if (!reset_n) begin
       cmd_offer_q <= 1'b0;
       cmd_compatible_q <= 1'b0;
+      offer_counts_q <= '0;
     end else begin
       cmd_offer_q <= cmd_valid_i && !cmd_accept;
       cmd_compatible_q <= cmd_valid_i && !cmd_accept && pipeline_compatible;
+      if (cmd_valid_i && !cmd_accept) begin
+        offer_counts_q.os_count <= cmd_i.cim_os_cnt;
+        offer_counts_q.os_after_first <= cmd_i.cim_os_cnt - 1'b1;
+        offer_counts_q.reuse_count <= offered_reuse;
+        offer_counts_q.reuse_after_first <= offered_reuse == 1 ? offered_reuse : offered_reuse - 1'b1;
+        offer_counts_q.ws_multi <= offered_ws_multi;
+        offer_counts_q.as_multi <= cmd_i.cim_as_cnt > 1;
+        offer_counts_q.ws_single <= cmd_i.cim_ws_cnt == 1;
+        offer_counts_q.as_single <= cmd_i.cim_as_cnt == 1;
+        offer_counts_q.a4 <= abits(int'(cmd_i.cim_precision)) == 4;
+        offer_counts_q.reuse_single <= offered_reuse == 1;
+      end
     end
   end
   assign cmd_ready_o = cmd_offer_q && !mbist_test_busy_o && !bist_accept && !sram_cs_q &&
@@ -644,20 +666,59 @@ module cluster_top #(
   for (genvar l = 0; l < 32; l++) begin : g_output_lane
     assign raw_data[32*l+:32] = psum_raw_valid[l] ? psum[raw_context[l]][l] : tmp_result[l];
   end
+
+  // The registered offer opens the selection clock before the accept edge.
+  // Only a handshake replaces the active job's selection, including after a stall.
+  wire act_select_clock;
+  wire offered_w2 = wbits(int'(cmd_i.cim_precision)) == 2;
+  wire offered_w4 = wbits(int'(cmd_i.cim_precision)) == 4;
+  wire offered_w8 = wbits(int'(cmd_i.cim_precision)) == 8;
+  MacroClockGate #(.ENABLE_GATING(USE_CLOCK_GATING)) u_act_select_icg (
+    .clock(clock), .enable(cmd_offer_q), .gated_clock(act_select_clock)
+  );
   for (genvar m = 0; m < 8; m++) begin : g_macro
-    logic [511:0] idata;
+    wire [511:0] idata;
+    wire [2:0] offered_slot = cmd_i.cim_act_slot_sel[3*m+:3];
+    wire [2:0] offered_chunk = offered_w2 ? {offered_slot[0], 2'b00} :
+                               offered_w4 ? {offered_slot[1:0], 1'b0} : offered_slot;
+    wire offered_slot_valid = offered_w8 || (offered_w4 && !offered_slot[2]) ||
+                              (offered_w2 && !(|offered_slot[2:1]));
+    wire offered_act_enabled = cmd_i.cim_macro_en_mask[m] &&
+                               (|cmd_i.cim_macro_oc_mask[4*m+:4]) && offered_slot_valid;
+    logic [7:0] low_select_q;
+    logic [3:0] middle_select_q;
+    logic [1:0] high_select_q;
+    logic [127:0] act_low, act_middle;
+    logic [255:0] act_high;
     wire  [  3:0] result_mask;
+    always_ff @(posedge act_select_clock or negedge reset_n) begin
+      if (!reset_n) begin
+        low_select_q <= '0;
+        middle_select_q <= '0;
+        high_select_q <= '0;
+      end else if (cmd_accept) begin
+        low_select_q <= offered_act_enabled ? 8'b1 << offered_chunk : '0;
+        middle_select_q <= offered_act_enabled && (offered_w2 || offered_w4) ?
+                           4'b1 << offered_chunk[2:1] : '0;
+        high_select_q <= offered_act_enabled && offered_w2 ? 2'b1 << offered_chunk[2] : '0;
+      end
+    end
     for (genvar c = 0; c < 4; c++) begin : g_result_demand
       // Input-boundary demand is registered inside Macro before its output edge.
       assign result_mask[c] = batch_macro_demand[4*m+c];
     end
     always_comb begin
-      idata = '0;
-      if (batch_act_digits != 0)
-        for (int j = 0; j < 128; j++)
-        if (j < batch_act_digits)
-          idata[4*j+:4] = plane[4*(int'(command.cim_act_slot_sel[3*m+:3])*batch_act_digits+j)+:4];
+      act_low = '0;
+      act_middle = '0;
+      act_high = '0;
+      for (int s = 0; s < 8; s++)
+        act_low |= plane[128*s+:128] & {128{low_select_q[s]}};
+      for (int s = 0; s < 4; s++)
+        act_middle |= plane[256*s+128+:128] & {128{middle_select_q[s]}};
+      for (int s = 0; s < 2; s++)
+        act_high |= plane[512*s+256+:256] & {256{high_select_q[s]}};
     end
+    assign idata = {act_high, act_middle, act_low};
 `ifdef CLUSTER_MAPPED_SINGLEMACRO
     // The mapped SingleMacro already has clock gating enabled and no parameters.
     SingleMacro u_macro (
@@ -703,11 +764,12 @@ module cluster_top #(
     );
   end
   ClusterReduceTree #(
-    .USE_CLOCK_GATING(USE_CLOCK_GATING)
+    .USE_CLOCK_GATING(USE_CLOCK_GATING),
+    .ALIGNED_TAP_VALID(1'b1)
   ) u_reduce (
     .clock(clock),
     .reset_n(reset_n),
-    .early_valid_i(early_tag.valid),
+    .early_valid_i(early_tag.valid && !clear_pipe_valid),
     .early_split_i(early_tag.cmd.cim_reduce_split_mask),
     .early_en_i(early_tag.cmd.cim_macro_en_mask),
     .early_oc_i(early_tag.cmd.cim_macro_oc_mask),
@@ -732,7 +794,7 @@ module cluster_top #(
       for (int l = 0; l < 32; l++)
       if (tap_mask[path][l]) begin
         capture_valid[l] = 1;
-        capture_ws_fuse[l] = tap_ws_fuse[path];
+        capture_ws_fuse[l] = tap_ws_fuse_q[path];
         capture_tag[l]   = tap_tag[path];
         capture_data[l]  = longint'($signed(tap_data[path][21*l+:21]));
       end
@@ -776,7 +838,11 @@ module cluster_top #(
     wire tap_is_as = tap_tag[path].cfg.accum_mode == 2;
     wire tap_first_phase = tap_tag[path].ph == 0;
     wire tap_last_phase = tap_tag[path].ph == int'(tap_tag[path].cfg.last_phase);
-    assign tap_ws_fuse[path] = !tap_is_as && !tap_first_phase;
+    // The tag advances into this tap on the same edge as its route mask.
+    always_ff @(posedge clock or negedge reset_n)
+      if (!reset_n) tap_ws_fuse_q[path] <= 1'b0;
+      else tap_ws_fuse_q[path] <= pipe_meta[path+1].cfg.accum_mode != 2 &&
+                                  pipe_meta[path+1].ph != 0;
     assign tap_writes_psum[path] = tap_is_as || (tap_tag[path].cfg.accum_mode == 1 && tap_last_phase);
     assign tmp_meta_req = tap_valid[path] && (|tap_mask[path]);
     assign raw_meta_req = tmp_path_valid[path] && tmp_write_q[path] && tmp_done_q[path];
@@ -843,6 +909,10 @@ module cluster_top #(
         else path_write_req[path] <= tap_valid[path] && tap_tag[path].ctx == d && tap_writes_psum[path];
     end
     assign psum_cg_en[d] = expand_path_mask(path_write_req, tmp_path_lanes);
+    // A direct write has no history operand. Qualify the existing registered
+    // context request before expanding it to lane and data width.
+    assign psum_read_en[d] = expand_path_mask(path_write_req & (tmp_fuse_q | tmp_acc_q),
+                                             tmp_path_lanes);
     // A retiring old Context may exceed the NEW job's Context count.
     // The aligned request already selects a legal physical entry and its lanes.
     assign psum_depth_open[d] = (|psum_cg_en[d]);
@@ -875,32 +945,51 @@ module cluster_top #(
   // AS traverses Contexts within each slice and stores history per Context.
   // Every multi-Context AS writes Psum, including A4 OS1 final results.
   // Both operands of an unused adder are isolated to zero. ASIC STA required.
+  for (genvar l = 0; l < 32; l++) begin : g_psum_adder
+    wire signed [31:0] sum;
+    wire signed [63:0] result;
+    ClusterPsumAdder u_adder (
+      .a_i(shared_add_a[l][31:0]),
+      .b_i(shared_add_b[l][31:0]),
+      .sum_o(sum)
+    );
+`ifndef SYNTHESIS
+    // Only the low word is stored. Retain the original wide checker value
+    // so shifts and overflow are still checked before the write truncates.
+    wire signed [63:0] check_sum = shared_add_a[l] + shared_add_b[l];
+    assign result = $signed({check_sum[63:32], sum});
+`else
+    assign result = {{32{sum[31]}}, sum};
+`endif
+    assign tmp_store_data[l] = capture_ws_fuse[l] ? result : capture_data[l];
+    assign arithmetic_result[l] = (acc_enable[l] || tmp_fuse_lane[l]) ? result : tmp_result[l];
+`ifndef SYNTHESIS
+    assign fusion_a[l] = fusion_enable[l] ? shared_add_a[l] : '0;
+    assign fusion_b[l] = fusion_enable[l] ? shared_add_b[l] : '0;
+    assign acc_a[l] = acc_enable[l] ? shared_add_a[l] : '0;
+    assign acc_b[l] = acc_enable[l] ? shared_add_b[l] : '0;
+`endif
+  end
   always_comb begin : arithmetic
     for (int l = 0; l < 32; l++) begin
       longint signed shift_data;
+      longint signed tmp_operand;
       logic [1:0] shift_phase;
-      shift_data = tmp_as_lane[l] ? longint'($signed(tmp_result[l])) : capture_data[l];
-      shift_phase = tmp_as_lane[l] ? 2'(tmp_tag[l].ph) : 2'(capture_tag[l].ph);
+      logic signed [31:0] psum_history;
+      logic select_tmp_a, select_shift;
+      psum_history = '0;
+      for (int d = 0; d < OUTPUT_BUFFER_DEPTH; d++)
+        psum_history |= psum[d][l] & {32{psum_read_en[d][l]}};
       fusion_enable[l] = capture_ws_fuse[l] || tmp_fuse_lane[l];
-      fusion_a[l] = 0;
-      fusion_b[l] = 0;
-      acc_a[l] = 0;
-      acc_b[l] = 0;
-      if (tmp_fuse_lane[l]) fusion_a[l] = psum[tmp_tag[l].ctx][l];
-      else if (capture_ws_fuse[l]) fusion_a[l] = tmp_result[l];
-      if (fusion_enable[l]) fusion_b[l] = shift_data <<< {shift_phase, 2'b00};
-      if (acc_enable[l]) begin
-        acc_a[l] = psum[tmp_tag[l].ctx][l];
-        acc_b[l] = tmp_result[l];
-      end
-      shared_add_a[l] = acc_enable[l] ? acc_a[l] : fusion_a[l];
-      shared_add_b[l] = acc_enable[l] ? acc_b[l] : fusion_b[l];
-      shared_add_result[l] = shared_add_a[l] + shared_add_b[l];
-      fusion_result[l] = fusion_enable[l] ? shared_add_result[l] : 0;
-      acc_result[l] = acc_enable[l] ? shared_add_result[l] : 0;
-      tmp_store_data[l] = capture_ws_fuse[l] ? fusion_result[l] : capture_data[l];
-      arithmetic_result[l] = acc_enable[l] ? acc_result[l] :
-        tmp_fuse_lane[l] ? fusion_result[l] : tmp_result[l];
+      select_tmp_a = capture_ws_fuse[l] && !(tmp_fuse_lane[l] || acc_enable[l]);
+      select_shift = fusion_enable[l] && !acc_enable[l];
+      tmp_operand = longint'($signed(tmp_result[l]));
+      shift_data = (tmp_operand & {64{select_shift && tmp_as_lane[l]}}) |
+                   (capture_data[l] & {64{select_shift && !tmp_as_lane[l]}});
+      shift_phase = tmp_as_lane[l] ? 2'(tmp_tag[l].ph) : 2'(capture_tag[l].ph);
+      shared_add_a[l] = longint'($signed(psum_history)) | (tmp_operand & {64{select_tmp_a}});
+      shared_add_b[l] = (tmp_operand & {64{acc_enable[l]}}) |
+                        (shift_data <<< {shift_phase, 2'b00});
     end
   end
   // ===== 11. Main pipeline state machine =====
@@ -973,20 +1062,21 @@ module cluster_top #(
         external_phase <= 0;
         command_count <= 0;
         weight_available <= 0;
-        act_tiles_left <= cmd_i.cim_os_cnt;
-        weight_tiles_left <= cmd_i.cim_os_cnt;
+        act_tiles_left <= offer_counts_q.os_count;
+        weight_tiles_left <= offer_counts_q.os_count;
       end
-      if (consume_reuse) reuse_left <= receive_left == 1 ? reuse_count : receive_left - 1'b1;
-      else if (cmd_accept) reuse_left <= reuse_count;
+      if (cmd_accept)
+        reuse_left <= consume_reuse ? offer_counts_q.reuse_after_first : offer_counts_q.reuse_count;
+      else if (consume_reuse) reuse_left <= reuse_left == 1 ? batch_reuse : reuse_left - 1'b1;
       if (act_accept) begin
         act_slice_valid[external_phase] <= 1'b1;
-        if (receive_frame_end && (receive_ws_count == 1 || receive_left == 1))
-          act_tiles_left <= (cmd_accept ? cmd_i.cim_os_cnt : act_tiles_left) - 1'b1;
+        if (receive_frame_end && (receive_ws_single || receive_reuse_single))
+          act_tiles_left <= cmd_accept ? offer_counts_q.os_after_first : act_tiles_left - 1'b1;
         external_phase <= receive_frame_end ? 0 : external_phase + 1'b1;
       end
       if (weight_accept) begin
-        if (receive_as_count == 1 || receive_left == 1)
-          weight_tiles_left <= (cmd_accept ? cmd_i.cim_os_cnt : weight_tiles_left) - 1'b1;
+        if (receive_as_single || receive_reuse_single)
+          weight_tiles_left <= cmd_accept ? offer_counts_q.os_after_first : weight_tiles_left - 1'b1;
         if (receive_deep_as) command_count <= (cmd_accept || tile_end) ? 1 : command_count + 1'b1;
         else begin
           weight_available <= 1'b1;
@@ -1065,8 +1155,17 @@ module cluster_top #(
 `endif
       // Short endpoints may leave valid bits in unused deeper tag stages.
       // They must not be reinterpreted with a newly installed deeper route.
-      if (cmd_accept && (!batch_active || !cmd_compatible_q))
+      if (clear_pipe_valid)
         foreach (pipe_meta[s]) pipe_meta[s].valid <= 0;
     end
   end
+endmodule
+
+// Kept in the Cluster compilation unit for the existing simulation filelists.
+// DC can select the implementation of this adder independently of the tree.
+module ClusterPsumAdder (
+  input  logic signed [31:0] a_i, b_i,
+  output wire  signed [31:0] sum_o
+);
+  assign sum_o = a_i + b_i;
 endmodule

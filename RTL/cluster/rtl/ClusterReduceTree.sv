@@ -2,7 +2,8 @@
 // Ellipses = combinational reduction logic; t1..t6 = FORWARDING DFFs.
 // Terminal results are tapped BEFORE these DFFs. No root/output/alignment DFF.
 module ClusterReduceTree #(
-  parameter bit USE_CLOCK_GATING = 1
+  parameter bit USE_CLOCK_GATING = 1,
+  parameter bit ALIGNED_TAP_VALID = 0
 ) (
   input logic clock,
   input logic reset_n,
@@ -35,7 +36,8 @@ module ClusterReduceTree #(
   logic pair_live[0:2][0:3][0:3];
   logic quad_live[0:2][0:1][0:3];
   logic node_live[0:2][0:6][0:3];
-  logic node_left_live[0:6][0:3], node_right_live[0:6][0:3];
+  logic node_sum_q[0:6][0:3];
+  logic node_left_only_q[0:6][0:3], node_right_only_q[0:6][0:3];
   logic [31:0] decode_demand[0:2];
   logic [3:0] decode_forward[0:2][0:6];
   // Sources 0..7 are Macro leaves, 8..14 are reduction nodes 0..6.
@@ -152,20 +154,38 @@ module ClusterReduceTree #(
     end
   end
   for (genvar n = 0; n < 7; n++) begin : g_operand_control
+    localparam int STAGE = n == 0 ? 2 : n < 3 ? 1 : 0;
     for (genvar c = 0; c < 4; c++) begin : g_oc
+      wire left_live, right_live, forward_use;
+      logic terminal_use;
+      if (n == 0) begin : g_root
+        assign left_live = quad_live[STAGE][0][c];
+        assign right_live = quad_live[STAGE][1][c];
+      end else if (n < 3) begin : g_quad
+        assign left_live = pair_live[STAGE][2*(n-1)][c];
+        assign right_live = pair_live[STAGE][2*(n-1)+1][c];
+      end else begin : g_pair
+        assign left_live = leaf_live[STAGE][2*(n-3)][c];
+        assign right_live = leaf_live[STAGE][2*(n-3)+1][c];
+      end
+      assign forward_use = n != 0 && decode_forward[STAGE][n][c];
+      always_comb begin
+        terminal_use = 1'b0;
+        for (int g = 0; g < 8; g++)
+          terminal_use |= tap_select[STAGE][g][8+n] && tap_lanes[STAGE][4*g+c];
+      end
+      // Terminal consumers use the current value even when the forwarding
+      // DFF clock is closed. Register the three data selects with the route.
+      wire needed = terminal_use || forward_use;
       always_ff @(posedge clock or negedge reset_n) begin
         if (!reset_n) begin
-          node_left_live[n][c] <= 0;
-          node_right_live[n][c] <= 0;
-        end else if (n == 0) begin
-          node_left_live[n][c] <= quad_live[2][0][c];
-          node_right_live[n][c] <= quad_live[2][1][c];
-        end else if (n < 3) begin
-          node_left_live[n][c] <= pair_live[1][2*(n-1)][c];
-          node_right_live[n][c] <= pair_live[1][2*(n-1)+1][c];
+          node_sum_q[n][c] <= 1'b0;
+          node_left_only_q[n][c] <= 1'b0;
+          node_right_only_q[n][c] <= 1'b0;
         end else begin
-          node_left_live[n][c] <= leaf_live[0][2*(n-3)][c];
-          node_right_live[n][c] <= leaf_live[0][2*(n-3)+1][c];
+          node_sum_q[n][c] <= needed && left_live && right_live;
+          node_left_only_q[n][c] <= needed && left_live && !right_live;
+          node_right_only_q[n][c] <= needed && !left_live && right_live;
         end
       end
     end
@@ -175,19 +195,14 @@ module ClusterReduceTree #(
     wire signed [W - 2:0] lhs[0:3], rhs[0:3];
     wire signed [W - 1:0] sum[0:3];
     for (genvar c = 0; c < 4; c++) begin : g_oc
-      assign lhs[c] = left_data[n][c];
-      assign rhs[c] = right_data[n][c];
+      assign lhs[c] = node_sum_q[n][c] ? (W-1)'(left_data[n][c]) : '0;
+      assign rhs[c] = node_sum_q[n][c] ? (W-1)'(right_data[n][c]) : '0;
       assign sum[c] = $signed({lhs[c][W-2], lhs[c]}) + $signed({rhs[c][W-2], rhs[c]});
       assign node_adder[n][c] = sum[c];
+      assign node_value[n][c] = node_adder[n][c] |
+        (left_data[n][c] & {21{node_left_only_q[n][c]}}) |
+        (right_data[n][c] & {21{node_right_only_q[n][c]}});
     end
-    always_comb
-      for (int c = 0; c < 4; c++) begin
-        if (node_left_live[n][c] && node_right_live[n][c])
-          node_value[n][c] = node_adder[n][c];
-        else if (node_left_live[n][c]) node_value[n][c] = left_data[n][c];
-        else if (node_right_live[n][c]) node_value[n][c] = right_data[n][c];
-        else node_value[n][c] = '0;
-      end
   end
 
   // ICG enable is explicitly registered ONE edge before its forwarding DFF:
@@ -290,8 +305,22 @@ module ClusterReduceTree #(
         for (int group = 0; group < 8; group++) tap_select_q[stage][group] <= tap_select[stage][group];
       end
     end
-    assign tap_mask_o[stage] = tap_lanes_q[stage] & {32{current_valid}};
-    assign tap_valid_o[stage] = |tap_mask_o[stage];
+    if (ALIGNED_TAP_VALID) begin : g_aligned_valid
+      logic tap_valid_q;
+      always_ff @(posedge clock or negedge reset_n)
+        if (!reset_n) tap_valid_q <= 1'b0;
+        else tap_valid_q <= |tap_lanes[stage];
+      assign tap_mask_o[stage] = tap_lanes_q[stage];
+      assign tap_valid_o[stage] = tap_valid_q;
+`ifndef SYNTHESIS
+      always @(posedge clock)
+        if (reset_n && !current_valid && tap_valid_q)
+          $fatal(1, "Early terminal route outlived its valid tag at tap %0d", stage);
+`endif
+    end else begin : g_current_valid
+      assign tap_mask_o[stage] = tap_lanes_q[stage] & {32{current_valid}};
+      assign tap_valid_o[stage] = |tap_mask_o[stage];
+    end
     // Data still goes directly from the Macro/adder to the existing tap receiver.
     always_comb begin : terminal_data
       logic [20:0] selected;
@@ -321,22 +350,31 @@ module ClusterReduceTree #(
   end
   always @(posedge clock) begin : check_downstream
     logic [3:0] changed_inputs[0:2];
+    logic [3:0] sum_enabled[0:2];
     logic signed [20:0] saved_sum[0:2][0:3];
     if (reset_n) begin
       for (int stage = 0; stage < 3; stage++) begin
         if (tap_valid_o[stage]) terminal_writes[stage]++;
         changed_inputs[stage] = stage == 0 ? cg_channel_req[1] | cg_channel_req[2] :
           cg_channel_req[3 + 2 * (stage - 1)] | cg_channel_req[4 + 2 * (stage - 1)];
-        for (int c = 0; c < 4; c++) saved_sum[stage][c] = node_adder[stage][c];
+        for (int c = 0; c < 4; c++) begin
+          saved_sum[stage][c] = node_adder[stage][c];
+          sum_enabled[stage][c] = node_sum_q[stage][c];
+        end
       end
       #1;
       if (reset_n)
         for (int n = 0; n < 3; n++)
         for (int c = 0; c < 4; c++)
-        if (!changed_inputs[n][c]) begin
+        if (!changed_inputs[n][c] && sum_enabled[n][c] == node_sum_q[n][c]) begin
           if (node_adder[n][c] !== saved_sum[n][c]) $fatal(1, "Downstream adder t%0d toggled behind closed DFFs", n);
           downstream_hold_checks[n]++;
         end
+      if (reset_n)
+        for (int n = 0; n < 7; n++)
+        for (int c = 0; c < 4; c++)
+          if (!node_sum_q[n][c] && node_adder[n][c] !== '0)
+            $fatal(1, "Unused reduction adder t%0d OC%0d is not isolated", n, c);
     end
   end
 `endif

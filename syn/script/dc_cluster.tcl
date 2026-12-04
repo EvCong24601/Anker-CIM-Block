@@ -83,6 +83,17 @@ if {[catch {
     set_dont_touch $macros true
     puts "CLUSTER_LINK_OK $run_id (8 frozen SingleMacro instances, 16 linked SRAM leaves)"
 
+    # Apply SmartGen before mapping, scoped to the shared Psum/fusion adders.
+    set psum_adders [get_cells -hierarchical -filter {ref_name =~ ClusterPsumAdder*}]
+    if {[sizeof_collection $psum_adders] != 32} {
+        error "Expected 32 ClusterPsumAdder instances, got [sizeof_collection $psum_adders]"
+    }
+    set_ungroup $psum_adders false
+    if {![set_dp_smartgen_options -optimize_for speed $psum_adders]} {
+        error "Failed to set SmartGen on the Psum adders"
+    }
+    puts "CLUSTER_PSUM_ADDER_OPT speed ([sizeof_collection $psum_adders] instances)"
+
     source [file join $SCRIPT_PATH cluster_tt_3p2ns.sdc]
     set_fix_hold [get_clocks clock]
     set_fix_multiple_port_nets -buffer_constants -all
@@ -114,6 +125,19 @@ if {[catch {
         report_area -hierarchy > [file join $report_dir area.rpt]
         report_timing -delay_type max -max_paths 20 > [file join $report_dir timing_setup.rpt]
         report_timing -delay_type min -max_paths 20 > [file join $report_dir timing_hold.rpt]
+        set psum_adders [get_cells -hierarchical -filter {ref_name =~ ClusterPsumAdder*}]
+        if {[sizeof_collection $psum_adders] != 32} {
+            error "Expected 32 ClusterPsumAdder instances after compile"
+        }
+        set psum_adder_outputs [get_pins -of_objects $psum_adders -filter {full_name =~ */sum_o*}]
+        set psum_registers [get_cells -filter {full_name =~ psum_reg*}]
+        set psum_writeback_pins [get_pins -of_objects $psum_registers -filter {full_name =~ */D}]
+        if {![sizeof_collection $psum_adder_outputs] || ![sizeof_collection $psum_writeback_pins]} {
+            error "Could not find adder outputs or Psum writeback registers after compile"
+        }
+        report_timing -through $psum_adder_outputs -to $psum_writeback_pins -delay_type max \
+            -max_paths 20 -significant_digits 5 > [file join $report_dir timing_psum_writeback.rpt]
+        report_resources -hierarchy > [file join $report_dir resources.rpt]
         report_constraint -all_violators > [file join $report_dir violations.rpt]
         report_clock_gating -verbose > [file join $report_dir clock_gating.rpt]
 
