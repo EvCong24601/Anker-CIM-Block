@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 `default_nettype none
-// CSA followed by a synthesizable final carry-propagate sum.
+// Extracted mapped CSA followed by a synthesizable final carry-propagate sum.
 // CSA outputs are captured together; correction is decoded from shared
 // n+1 mode registers and added during the CPA cycle, without payload DFFs.
 module MacroW8MainTree (
@@ -10,9 +10,9 @@ module MacroW8MainTree (
     input wire [17:0] correction,
     output wire signed [17:0] result
 );
-    wire [17:0] sum_row,carry_row;
+    wire [15:0] sum_row,carry_row;
     wire carry_in;
-    logic [17:0] sum_row_q,carry_row_q;
+    logic [15:0] sum_row_q,carry_row_q;
     logic carry_in_q;
 `ifdef SYNTHESIS
     MacroW8MainTreeCSA u_csa (
@@ -22,7 +22,6 @@ module MacroW8MainTree (
     MacroW8MainTreeCSA u_csa (
 `endif
         .query_rows(query_rows),
-        .correction(18'b0),
         .sum_row(sum_row),
         .carry_row(carry_row),
         .carry_in(carry_in)
@@ -35,9 +34,10 @@ module MacroW8MainTree (
             carry_in_q <= carry_in;
         end
     end
-    // Three aligned 18-bit operands plus the original bit-zero carry.
-    // The CSA contributes no correction; add it exactly once here.
+    // Zero-extend the two unsigned CSA rows for the 18-bit CPA.
+    // Add the shared correction exactly once here.
     // Retain the low 18 bits and interpret their bit pattern as signed.
-    assign result = sum_row_q + carry_row_q + correction + {17'b0,carry_in_q};
+    assign result = {2'b00, sum_row_q} + {2'b00, carry_row_q}
+                  + correction + {17'b0, carry_in_q};
 endmodule
 `default_nettype wire

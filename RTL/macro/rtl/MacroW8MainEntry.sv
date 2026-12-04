@@ -7,44 +7,27 @@
 module MacroW8MainEntry (
     input wire [15:0] body,
     input wire [7:0] extension,
-    input wire [1:0] weight_mode,
-    output logic [8:0] row0, row1
+    input wire mode_w2, mode_w4, mode_w8,
+    output wire [8:0] row0, row1
 );
-    import single_macro_pkg::*;
-    logic [8*3-1:0] w2_operands;
+    wire [8*3-1:0] w2_operands;
     wire [4*4-1:0] w2_middle_rows;
-    logic [4*5-1:0] shared_operands;
+    wire [4*5-1:0] shared_operands;
     wire [6:0] shared_sum,shared_carry;
-    always_comb begin
-        // Defaults isolate W2's first stage in W4/W8 and the shared stage in W8.
-        w2_operands='0;
-        shared_operands='0;
-        row0='0;
-        row1='0;
-        case (weight_mode)
-            W_MODE_2: begin
-                for (integer n=0;n<8;n=n+1)
-                    w2_operands[3*n+:3]={extension[n],body[2*n+:2]};
-                // Four 4-bit carry-save rows occupy the shared 5-bit inputs.
-                for (integer n=0;n<4;n=n+1)
-                    shared_operands[5*n+:5]={1'b0,w2_middle_rows[4*n+:4]};
-                row0={2'b00,shared_sum};
-                row1={2'b00,shared_carry};
-            end
-            W_MODE_4: begin
-                for (integer n=0;n<4;n=n+1)
-                    shared_operands[5*n+:5]={extension[2*n+1],body[4*n+:4]};
-                row0={2'b00,shared_sum};
-                row1={2'b00,shared_carry};
-            end
-            W_MODE_8: begin
-                row0={extension[3],body[7:0]};
-                row1={extension[7],body[15:8]};
-            end
-            default: begin end
-        endcase
+    // Isolate W2's first stage in W4/W8 and the shared stage in W8.
+    for (genvar n=0;n<8;n=n+1) begin : g_w2_operand
+        assign w2_operands[3*n+:3]={3{mode_w2}} & {extension[n],body[2*n+:2]};
     end
-    // Module instances are elaborated statically, outside procedural case.
+    for (genvar n=0;n<4;n=n+1) begin : g_shared_operand
+        // The first stage produces zero in W4/W8 because its inputs are masked.
+        assign shared_operands[5*n+:5]={1'b0,w2_middle_rows[4*n+:4]} |
+                                       ({5{mode_w4}} & {extension[2*n+1],body[4*n+:4]});
+    end
+    // Both sets of shared operands are zero in W8, so only the bypass needs a mask.
+    assign row0={2'b00,shared_sum} |
+                 ({9{mode_w8}} & {extension[3],body[7:0]});
+    assign row1={2'b00,shared_carry} |
+                 ({9{mode_w8}} & {extension[7],body[15:8]});
     for (genvar g=0;g<2;g=g+1) begin : g_w2_first
         MacroCompress4to2 #(.INPUT_WIDTH(3),.OUTPUT_WIDTH(4)) u_42 (
             .operands(w2_operands[12*g+:12]),

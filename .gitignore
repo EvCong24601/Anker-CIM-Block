@@ -22,6 +22,7 @@
 !/syn/script/*.sh
 !/syn/script/*.tcl
 !/syn/script/*.sdc
+!/syn/script/singlemacro_rtl.f
 /syn/log/**
 !/syn/log/**/
 !/syn/log/**/*.log

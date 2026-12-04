@@ -115,6 +115,15 @@ initial begin : stimulus
   drain();
   $display("PASS cpa_correction_mode gating=%0d mode_transitions=64 II=1", CLOCK_GATING);
 
+  // Refresh a retained row without consumers, then immediately reuse it
+  // in another precision. The first active issue must capture all W2 ACT.
+  case_description = "ACT-bank-gating/no-consumer-then-reuse";
+  send_phase(5, 1, 1, 15, 5, 1, random_activation(), 4'h0);
+  send_phase(3, 0, 0, 15, 5, 0, random_activation(), 4'h0);
+  send_phase(1, 1, 1, 15, 5, 0, random_activation(), 4'h5);
+  send_phase(5, 0, 0, 15, 5, 0, random_activation());
+  drain();
+
   // Hold preserves masked-off OC data and ignores zero-mask refreshes.
   case_description = "Hold-preservation/zero-compute-mask";
   send_phase(3, 0, 1, 1, 5, 1, padded_activation(random_activation(), 3));

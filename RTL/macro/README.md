@@ -27,25 +27,25 @@
 vlog -sv -f rtl/filelist.f
 ```
 
-以上仅为 ModelSim 源码编译示例，不执行展开或仿真。默认清单包含依赖 HVT FA/HA 的固定 CSA，完整展开需要对应工艺单元模型。本地无库时使用下文 golden model 流程。旧 `MacroMul2x4`/`MacroSliceFusion` 保留供历史 primitive 检查，当前计算路径不实例化它们。`single_macro_pkg.sv` 完整沿用上游常量及函数，须先于引用它的模块编译。旧 `single_macro_func.sv` 与 `single_macro_check_func.sv` 仍保留，但当前顶层不再 include 它们。
+以上仅为 ModelSim 源码编译示例，不执行展开或仿真。默认清单包含依赖 HVT 工艺单元的固定 CSA，完整展开需要对应工艺单元模型。本地无库时使用下文 golden model 流程。旧 `MacroMul2x4`/`MacroSliceFusion` 保留供历史 primitive 检查，当前计算路径不实例化它们。`single_macro_pkg.sv` 完整沿用上游常量及函数，须先于引用它的模块编译。旧 `single_macro_func.sv` 与 `single_macro_check_func.sv` 仍保留，但当前顶层不再 include 它们。
 
 ## 集成约定
 
-- 请求在上升沿 n 接受，同时捕获 ACT、读权重或复用已读出的行。固定 CSA 的 correction 输入为零，n+1 捕获每 OC 原有的 37 bit `sum_row_q/carry_row_q/carry_in_q`，同时捕获四个 OC 共享的 4 bit W 模式/符号信息。第二拍按这组模式译码 correction，直接计算 `sum_row_q + carry_row_q + correction + carry_in_q`。四路 signed18 Phase Sum、phase、OC mask 和 valid 在 n+2 沿后一起可见。可每拍发射一个 phase（II=1），下游上升沿寄存器在 n+3 采样。CSA 数据及新增模式寄存器不复位，由 valid/control 取消复位前的在途请求。不新增 18 bit correction 数据寄存器。
+- 请求在上升沿 n 接受，同时捕获 ACT 和 W2/W4/W8 one-hot、读权重或复用已读出的行。n+1 捕获每 OC 的 33 bit CSA 行及进位，以及四个 OC 共享的 4 bit CPA 模式与符号信息。第二拍将两条 16 位行零扩展后与 correction 和 carry_in 相加。四路 signed18 Phase Sum、phase、OC mask 和 valid 在 n+2 沿后可见，II=1。
 - `reset_n` 低有效、异步拉低有效；释放须由集成端同步并满足恢复/移除时序。SRAM 内容不复位，Hold-valid 复位。
 - `reset_n` 仅连接有复位状态的子模块，不参与请求、ICG 使能或 SRAM 使能的组合译码。`MacroWeightSRAM` 是无复位 wrapper，阵列和读出保持值均不清零。复位期间上层必须将 `cim_ren`、`sram_wen`、`sram_ren` 置0；wrapper 不会自动阻止使能有效时的读写。
 - `cim_station=1` 在输入沿读取选中的 OC。`cim_station=0` 复用该行已读的 OC，并在同一输入沿补读还缺的 OC。Macro 保存行号和已读 OC 掩码，权重数据由 SRAM 保持输出承载。
 - 零 OC mask 不发射。输出无 ready，Cluster 须提前预留接收位置。最后请求 n 后最早 n+2 写；最后写 w 后最早 w+1 发射刷新计算。
-- `USE_CLOCK_GATING` 默认 1，仿真使用功能 ICG 模型，`SYNTHESIS` 分支沿用上游 HVT `CKLNQD8BWP30P140HVT`；置 0 使用普通时钟和寄存器使能。四个 OC 的 CSA 与结果分别门控。
+- `USE_CLOCK_GATING` 默认 1，仿真使用功能 ICG 模型，`SYNTHESIS` 分支使用 SVT `CKLNQD8BWP30P140`；置 0 使用普通时钟和寄存器使能。四个 OC 的 CSA 与结果分别门控。
 - `MacroWeightSRAM` 以两块 `hdsram256w512btop` 提供逻辑 1024-bit 行，按 OC 掩码写入并同步读取。计算读和权重复用共用其保持输出。综合黑盒的端口同步定义于 `rtl/blackbox/MacroWeightSRAM.sv`。
 
-仿真时定义 `SINGLE_MACRO_ASSERTIONS` 可启用协议检查；定义 `SYNTHESIS` 排除仿真检查器。本次集成的固定树门级仿真、综合和 STA 暂不进行，上游归档的 PPA 不代表适配后的结果。
+仿真时定义 SINGLE_MACRO_ASSERTIONS 可启用协议检查。独立综合和 setup 报告入口见 [RTL 说明](rtl/README.md)。
 
 ## 无工艺库的 golden model 仿真
 
 仿真编译加 `+define+MACRO_W8_CSA_GOLDEN` 时，`MacroW8MainTree` 例化 [MacroW8MainTreeCSA_golden](rtl/MacroW8MainTreeCSA_golden.sv)。默认例化固定门级 CSA，定义 `SYNTHESIS` 时也选择固定门级 CSA。
 
-golden 按四个 ACT bit-plane 的位权累加 64 个 unsigned9 query row，再加一次 correction，并对 18 bit 取模。输出使用 `sum_row=total, carry_row=0, carry_in=0` 的规范形式。真实 CSA 寄存器、CPA、LUT、精度译码和 ICG 仍在仿真路径中。
+golden 按 ACT 位权累加 64 个 unsigned9 query row，把 17 位总和拆成两条 16 位行和一个最低位。生产 CPA 在第二拍加入 correction。
 
 当前 golden 实例的 correction 同样接零，实际修正量在真实第二拍路径中计算并相加。TB 检查固定/golden 输入恒零、共享模式捕获及保持、数学公式得到的修正量，以及精度、符号和 phase 逐拍切换的 II=1 序列。
 

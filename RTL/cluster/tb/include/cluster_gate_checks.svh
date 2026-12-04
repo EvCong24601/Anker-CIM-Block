@@ -21,6 +21,13 @@ function automatic bit expected_result_demand(input cluster_ctrl_t cmd, input in
   for (int width = 1; width <= size; width *= 2) if (!cmd.cim_macro_oc_mask[4*((m/width)*width)+c]) return 0;
   return 1;
 endfunction
+
+function automatic bit expected_macro_act_demand(input cluster_ctrl_t cmd, input int m);
+  for (int oc = 0; oc < 4; oc++)
+    if (expected_result_demand(cmd, m, oc)) return 1;
+  return 0;
+endfunction
+
 // Physical clock checks use the pre-edge transaction/tag, never the live OC
 // mask of a later Command. Root valid/control clocks deliberately keep running.
 for (genvar lane = 0; lane < 32; lane++) begin : g_check_output_gate
@@ -57,7 +64,7 @@ for (genvar macro_id = 0; macro_id < 8; macro_id++) begin : g_check_act_bank_gat
         if (dut.g_macro[macro_id].u_macro.activation_in[FIRST+:WIDTH] !== '0)
           $fatal(1, "Cluster ACT bank reset_n failed macro=%0d bank=%0d", macro_id, bank);
       end else begin
-        want = dut.ren[macro_id] &&
+        want = dut.ren[macro_id] && expected_macro_act_demand(dut.command, macro_id) &&
                (bank == 0 || (bank == 1 ? dut.command.cim_precision <= 4 : dut.command.cim_precision <= 1));
         saved = dut.g_macro[macro_id].u_macro.activation_in[FIRST+:WIDTH];
         expected_act = dut.g_macro[macro_id].idata[FIRST+:WIDTH];
@@ -79,15 +86,13 @@ for (genvar macro_id = 0; macro_id < 8; macro_id++) begin : g_check_macro_gate
       bit consumer;
       bit want_csa;
       logic [17:0] saved;
-      logic [36:0] saved_csa;
+      logic [32:0] saved_csa;
       if (reset_n) begin
-        if (dut.g_macro[macro_id].u_macro.g_oc[oc].u_compute.u_main_tree.u_csa.correction !== 18'b0)
-          $fatal(1, "Fixed CSA correction is not zero macro=%0d OC=%0d", macro_id, oc);
         consumer = expected_result_demand(dut.pipe_meta[0].check_cmd, macro_id, oc);
-        if (dut.g_macro[macro_id].u_macro.in_valid && dut.g_macro[macro_id].u_macro.result_mask_in[oc] !== consumer)
-          $fatal(1, "Macro consumer request not aligned ahead of result macro=%0d OC=%0d", macro_id, oc);
         want_csa = dut.g_macro[macro_id].u_macro.in_valid &&
                    dut.g_macro[macro_id].u_macro.mask_in[oc] && consumer;
+        if (dut.g_macro[macro_id].u_macro.consume_in[oc] !== want_csa)
+          $fatal(1, "Macro consumer request not aligned ahead of result macro=%0d OC=%0d", macro_id, oc);
         saved_csa = {dut.g_macro[macro_id].u_macro.g_oc[oc].u_compute.u_main_tree.sum_row_q,
                      dut.g_macro[macro_id].u_macro.g_oc[oc].u_compute.u_main_tree.carry_row_q,
                      dut.g_macro[macro_id].u_macro.g_oc[oc].u_compute.u_main_tree.carry_in_q};
@@ -120,13 +125,12 @@ for (genvar macro_id = 0; macro_id < 8; macro_id++) begin : g_check_macro_gate
     logic [3:0] saved_correction_mode, incoming_correction_mode;
     if (!reset_n) retained_ocs <= '0;
     else begin
-      correction_req = dut.g_macro[macro_id].u_macro.in_valid &&
-                       (|(dut.g_macro[macro_id].u_macro.mask_in &
-                          dut.g_macro[macro_id].u_macro.result_mask_in));
+      correction_req = |dut.g_macro[macro_id].u_macro.consume_in;
       saved_correction_mode = {dut.g_macro[macro_id].u_macro.weight_mode_cpa,
                                dut.g_macro[macro_id].u_macro.signed_en_cpa,
                                dut.g_macro[macro_id].u_macro.activation_signed_cpa};
-      incoming_correction_mode = {dut.g_macro[macro_id].u_macro.weight_mode_in,
+      incoming_correction_mode = {dut.g_macro[macro_id].u_macro.mode_w8_in,
+                                  dut.g_macro[macro_id].u_macro.mode_w4_in,
                                   dut.g_macro[macro_id].u_macro.signed_en_in,
                                   dut.g_macro[macro_id].u_macro.activation_signed_in};
       compute_req = dut.ren[macro_id] || dut.g_macro[macro_id].u_macro.in_valid ||

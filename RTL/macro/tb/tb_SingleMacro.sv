@@ -22,7 +22,7 @@ module tb_SingleMacro;
   wire cim_odata_valid;
   wire [3:0] cim_odata_oc_mask;
   wire [1:0] cim_odata_phase;
-  wire [3:0] cim_result_mask = 4'hf;  // Standalone: every enabled OC has a consumer.
+  logic [3:0] cim_result_mask = 4'hf;
   SingleMacro #(.USE_CLOCK_GATING(CLOCK_GATING)) dut (
     .rstn_config(reset_n),
     .timing_config(8'b0), .waen(1'b0), .raen(1'b0),
@@ -53,6 +53,7 @@ module tb_SingleMacro;
   logic [EXPECTED_LATENCY:0] expected_valid = 0;
   logic [71:0] expected_data[0:EXPECTED_LATENCY];
   logic [3:0] expected_mask[0:EXPECTED_LATENCY];
+  logic [3:0] expected_result_mask[0:EXPECTED_LATENCY];
   logic [1:0] expected_phase[0:EXPECTED_LATENCY];
   logic pending_refresh = 0;
   logic [1023:0] pending_hold_row;

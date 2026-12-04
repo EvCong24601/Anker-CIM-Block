@@ -7,8 +7,14 @@ proc check_csa_structure {report_path} {
         error "Expected 4 MacroW8MainTreeCSA cores; found [sizeof_collection $cores]."
     }
     set expected {
-        FA1D1BWP30P140HVT 558
-        HA1D1BWP30P140HVT 5
+        FA1D1BWP30P140HVT 543
+        CKAN2D1BWP30P140HVT 15
+        IAO21D1BWP30P140HVT 15
+        ND2D1BWP30P140HVT 1
+        INVD1BWP30P140HVT 1
+        NR2D1BWP30P140HVT 1
+        AOI21D1BWP30P140HVT 1
+        OA21D1BWP30P140HVT 1
     }
     set leaves [get_cells -hierarchical -filter {is_hierarchical == false}]
     dict for {ref count} $expected {
@@ -16,7 +22,7 @@ proc check_csa_structure {report_path} {
             error "Unresolved PDK cell type $ref"
         }
     }
-    set report "CSA preservation: 4 cores, 563 cells per core\n"
+    set report "CSA preservation: 4 cores, 578 cells per core\n"
     foreach_in_collection core $cores {
         set core_name [get_object_name $core]
         if {![get_attribute $core dont_touch]} {
@@ -33,7 +39,7 @@ proc check_csa_structure {report_path} {
             dict incr counts $ref
             incr total
         }
-        if {$total != 563} { error "$core_name contains $total cells, expected 563." }
+        if {$total != 578} { error "$core_name contains $total cells, expected 578." }
         dict for {ref count} $expected {
             if {![dict exists $counts $ref] || [dict get $counts $ref] != $count} {
                 error "Wrong cell count for $ref in $core_name; expected $count."
@@ -45,5 +51,5 @@ proc check_csa_structure {report_path} {
     set stream [open $report_path w]
     puts $stream $report
     close $stream
-    puts "PASS CSA preservation: 4 x 563 cells; report $report_path"
+    puts "PASS CSA preservation: 4 x 578 cells; report $report_path"
 }

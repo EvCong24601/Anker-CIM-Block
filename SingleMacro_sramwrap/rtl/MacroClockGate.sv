@@ -8,8 +8,8 @@
 module MacroClockGate #(
   parameter bit ENABLE_GATING = 1
 ) (
-  input  wire  clock,
-  input  wire  enable,
+  input  logic clock,
+  input  logic enable,
   output wire  gated_clock
 );
   generate

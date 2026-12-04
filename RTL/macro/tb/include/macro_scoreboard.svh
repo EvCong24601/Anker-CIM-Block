@@ -13,6 +13,7 @@ always @(posedge clock or negedge reset_n) begin : scoreboard
     for (int i = 0; i <= EXPECTED_LATENCY; i++) begin
       expected_data[i]  = '0;
       expected_mask[i]  = '0;
+      expected_result_mask[i] = '0;
       expected_phase[i] = '0;
     end
     last_data = 0;
@@ -34,6 +35,7 @@ always @(posedge clock or negedge reset_n) begin : scoreboard
       expected_valid[i] = expected_valid[i-1];
       expected_data[i]  = expected_data[i-1];
       expected_mask[i]  = expected_mask[i-1];
+      expected_result_mask[i] = expected_result_mask[i-1];
       expected_phase[i] = expected_phase[i-1];
     end
     expected_valid[0] = cim_ren && (|cim_oc_mask);
@@ -60,6 +62,7 @@ always @(posedge clock or negedge reset_n) begin : scoreboard
       end
       expected_data[0]  = golden_phase(row, cim_idata, cim_precision, cim_signed_en, cim_phase, cim_oc_mask);
       expected_mask[0]  = cim_oc_mask;
+      expected_result_mask[0] = cim_oc_mask & cim_result_mask;
       expected_phase[0] = cim_phase;
     end else if (cim_ren) zero_mask_count++;
     else bubble_count++;
@@ -75,7 +78,7 @@ always @(posedge clock or negedge reset_n) begin : scoreboard
     if (expected_valid[EXPECTED_LATENCY]) begin
       result_count++;
       for (int c = 0; c < 4; c++)
-      if (expected_mask[EXPECTED_LATENCY][c]) last_data[18*c+:18] = expected_data[EXPECTED_LATENCY][18*c+:18];
+      if (expected_result_mask[EXPECTED_LATENCY][c]) last_data[18*c+:18] = expected_data[EXPECTED_LATENCY][18*c+:18];
       last_mask  = expected_mask[EXPECTED_LATENCY];
       last_phase = expected_phase[EXPECTED_LATENCY];
     end
@@ -98,17 +101,21 @@ end
 // capture/hold and independently derive the CPA-cycle correction formula.
 always @(posedge clock) begin : shared_correction_check
   bit capture;
+  logic [2:0] input_mode;
   logic [3:0] saved, incoming;
   logic [17:0] expected_correction;
   int width, pairs, pair_offset;
   if (reset_n && !negative_mode) begin
-    capture = dut.in_valid && (|(dut.mask_in & dut.result_mask_in));
+    capture = |dut.consume_in;
     saved = {dut.weight_mode_cpa, dut.signed_en_cpa,
              dut.activation_signed_cpa};
-    incoming = {dut.weight_mode_in, dut.signed_en_in,
+    input_mode = {dut.mode_w8_in, dut.mode_w4_in, dut.mode_w2_in};
+    incoming = {input_mode[2:1], dut.signed_en_in,
                 dut.activation_signed_in};
     if (capture) begin
-      width = 2 << int'(dut.weight_mode_in);
+      if ($isunknown(input_mode) || !$onehot(input_mode))
+        $fatal(1, "Invalid registered weight mode %b", input_mode);
+      width = 2 << int'(input_mode[2:1]);
       pairs = 128/width;
       pair_offset = 15*(1 << width)*int'(dut.signed_en_in) +
                     8*((1 << (width+1))-1)*int'(dut.activation_signed_in) -
@@ -127,10 +134,30 @@ always @(posedge clock) begin : shared_correction_check
   end
 end
 
-for (genvar oc = 0; oc < 4; oc++) begin : g_csa_zero_correction_check
-  always @(posedge clock)
-    if (dut.g_oc[oc].u_compute.u_main_tree.u_csa.correction !== 18'b0)
-      $fatal(1, "Fixed CSA correction must be tied to zero OC=%0d", oc);
+// Check the precision and weight sign independently of the RTL decode.
+always @(posedge clock) begin : mode_clock_check
+  logic [3:0] previous_mode, expected_mode;
+  logic [3:0] expected_consume;
+  bit update_mode;
+  if (reset_n && !negative_mode) begin
+    previous_mode = {dut.mode_w8_in, dut.mode_w4_in, dut.mode_w2_in, dut.signed_en_in};
+    expected_consume = cim_ren ? cim_oc_mask & cim_result_mask : 4'b0;
+    if (cim_ren && (|(cim_oc_mask & cim_result_mask))) begin
+      case (cim_precision)
+        3'd0, 3'd1: expected_mode = {3'b001, cim_signed_en};
+        3'd2, 3'd3, 3'd4: expected_mode = {3'b010, cim_signed_en};
+        default: expected_mode = {3'b100, cim_signed_en};
+      endcase
+    end else expected_mode = previous_mode;
+    update_mode = expected_mode != previous_mode;
+    #0.002;
+    if (reset_n && dut.consume_in !== expected_consume)
+      $fatal(1, "Registered OC consumers mismatch expected=%b got=%b", expected_consume, dut.consume_in);
+    if (reset_n && dut.mode_clock !== (CLOCK_GATING ? update_mode : 1'b1))
+      $fatal(1, "Mode clock mismatch expected=%b previous=%b", expected_mode, previous_mode);
+    if (reset_n && {dut.mode_w8_in, dut.mode_w4_in, dut.mode_w2_in, dut.signed_en_in} !== expected_mode)
+      $fatal(1, "Mode capture/hold mismatch expected=%b", expected_mode);
+  end
 end
 
 // Incoming W precision controls ACT capture on this edge. Check real clocks,
@@ -146,7 +173,7 @@ for (genvar bank = 0; bank < 3; bank++) begin : g_act_capture_check
       if (dut.activation_in[FIRST +: WIDTH] !== '0)
         $fatal(1, "ACT bank asynchronous reset_n failed bank=%0d", bank);
     end else if (!negative_mode) begin
-      want = cim_ren && (|cim_oc_mask) &&
+      want = cim_ren && (|(cim_oc_mask & cim_result_mask)) &&
              (bank == 0 || (bank == 1 ? cim_precision <= 4 : cim_precision <= 1));
       saved = dut.activation_in[FIRST +: WIDTH];
       expected_act = cim_idata[FIRST +: WIDTH];

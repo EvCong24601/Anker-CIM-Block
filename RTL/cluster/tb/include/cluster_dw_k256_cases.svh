@@ -12,7 +12,7 @@ for (genvar m = 0; m < 8; m++) begin : g_dw_route_probe
       saved_act = dut.g_macro[m].u_macro.activation_in;
       expected_act = saved_act;
       expected_clocks = 0;
-      if (dut.ren[m]) begin
+      if (dut.ren[m] && expected_macro_act_demand(dut.command, m)) begin
         expected_clocks = width == 2 ? 3'b111 : width == 4 ? 3'b011 : 3'b001;
         case (width)
           2: expected_act = routed_act[m];

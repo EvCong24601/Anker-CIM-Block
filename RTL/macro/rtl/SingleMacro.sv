@@ -43,14 +43,14 @@ module SingleMacro #(
 
   logic         in_valid;  // Valid request at the input boundary.
   logic [511:0] activation_in;  // Registered ACT digits shared by all OCs.
-  logic [  1:0] weight_mode_in;  // Decoded W2/W4/W8 weight mode.
+  logic         mode_w2_in, mode_w4_in, mode_w8_in;
   logic         signed_en_in;  // Signed interpretation of weight digits.
   logic         activation_signed_in;  // Signed interpretation of this ACT digit.
   logic [  3:0] mask_in;  // Enabled OCs for this request.
-  logic [  3:0] result_mask_in;
+  logic [  3:0] consume_in;  // Accepted OCs with a result consumer.
   logic [  1:0] phase_in;  // ACT digit phase returned with the result.
   logic csa_valid;
-  logic [3:0] mask_csa,result_mask_csa;
+  logic [3:0] mask_csa,consume_csa;
   logic [1:0] phase_csa;
 
   wire          issue;
@@ -101,14 +101,35 @@ module SingleMacro #(
   endgenerate
 
   // ACT is an input boundary, separate from control/output drain clocks.
-  // Decode the incoming request, not weight_mode_in from the previous issue.
+  // Use the incoming mode for the ACT gates and register its one-hot selects
+  // alongside ACT so the ACT mux, LUT and entry compressor see decoded bits.
   // Cluster supplies this request from its registered packet/scheduler state;
   // the ICG captures the enable during the low phase before the input edge.
   wire [1:0] input_weight_mode;
-  wire [2:0] act_capture_en;
   assign input_weight_mode = decode_weight_mode(cim_precision);
-  assign act_capture_en = {issue && input_weight_mode == W_MODE_2,
-                           issue && input_weight_mode != W_MODE_8, issue};
+  wire input_w2 = input_weight_mode == W_MODE_2;
+  wire input_w4 = input_weight_mode == W_MODE_4;
+  wire input_w8 = input_weight_mode == W_MODE_8;
+  // Keep ACT and its mode stable when this issue has no result consumer.
+  wire [3:0] result_request = {4{cim_ren}} & cim_oc_mask & cim_result_mask;
+  wire compute_demand = |result_request;
+  wire mode_clock;
+  wire mode_update = compute_demand && ({input_w8, input_w4, input_w2, cim_signed_en} !=
+                               {mode_w8_in, mode_w4_in, mode_w2_in, signed_en_in});
+  MacroClockGate #(.ENABLE_GATING(USE_CLOCK_GATING)) u_mode_clock_gate (
+    .clock(clock), .enable(mode_update), .gated_clock(mode_clock)
+  );
+  always_ff @(posedge mode_clock or negedge reset_n) begin
+    if (!reset_n) begin
+      {mode_w8_in, mode_w4_in, mode_w2_in} <= 3'b001;
+      signed_en_in <= 1'b0;
+    end else if (mode_update) begin
+      {mode_w8_in, mode_w4_in, mode_w2_in} <= {input_w8, input_w4, input_w2};
+      signed_en_in <= cim_signed_en;
+    end
+  end
+
+  wire [2:0] act_capture_en = {compute_demand && input_w2, compute_demand && !input_w8, compute_demand};
   wire [2:0] act_clock;
   for (genvar bank = 0; bank < 3; bank++) begin : g_act_bank
     localparam int FIRST = bank == 0 ? 0 : bank == 1 ? 128 : 256;
@@ -135,8 +156,8 @@ module SingleMacro #(
   wire [3:0] sram_read_oc_mask = sram_ren ? 4'hf : cim_station ? cim_oc_mask : missing_ocs;
   // Both refresh and reuse consume the SRAM's retained read output.
   // There is no second 1024-bit weight data register after the SRAM.
-  // Keep precompute inputs stable across bubbles. Query outputs are isolated
-  // after the highest-plane XOR; pooled correction joins after the CSA register.
+  // Keep weight precompute inputs stable across bubbles. Each OC qualifies
+  // the shared ACT selections before lookup; correction joins after the CSA.
   MacroWeightSRAM u_weight_sram (
     .clock(memory_clock), .reset_n(reset_n),
     .timing_config(timing_config), .waen(waen), .raen(raen),
@@ -185,11 +206,12 @@ module SingleMacro #(
   // cycle instead of storing an 18-bit correction payload for that cycle.
   logic [1:0] weight_mode_cpa;
   logic signed_en_cpa, activation_signed_cpa;
-  wire cpa_mode_capture_en = in_valid && (|(mask_in & result_mask_in));
+  wire cpa_mode_capture_en = |consume_in;
   // No payload reset: valid/masks cancel pending work across reset_n.
   always_ff @(posedge macro_clock) begin
     if (cpa_mode_capture_en) begin
-      weight_mode_cpa <= weight_mode_in;
+      // W2=00, W4=01, W8=10 for the shared correction table.
+      weight_mode_cpa <= {mode_w8_in, mode_w4_in};
       signed_en_cpa <= signed_en_in;
       activation_signed_cpa <= activation_signed_in;
     end
@@ -199,16 +221,35 @@ module SingleMacro #(
     .activation_signed(activation_signed_cpa),
     .correction(correction_cpa)
   );
+  wire [3:0] lane_end = {1'b1, mode_w2_in, ~mode_w8_in, mode_w2_in};
+  // One ACT address decoder per physical pair, shared by all four OCs.
+  // Each slice/plane slot is {11, 10, 01, 00} in LUT candidate order.
+  wire [63:0] act_select [0:15];
+  for (genvar k = 0; k < 16; k++) begin : g_act_pair
+    localparam int X = 2*k, Y = 2*k+1;
+    for (genvar t = 0; t < 4; t++) begin : g_slice
+      wire [3:0] act_x = ({4{mode_w2_in}} & activation_in[4*(4*X+t)+:4]) |
+                         ({4{mode_w4_in}} & activation_in[4*(2*X+t/2)+:4]) |
+                         ({4{mode_w8_in}} & activation_in[4*X+:4]);
+      wire [3:0] act_y = ({4{mode_w2_in}} & activation_in[4*(4*Y+t)+:4]) |
+                         ({4{mode_w4_in}} & activation_in[4*(2*Y+t/2)+:4]) |
+                         ({4{mode_w8_in}} & activation_in[4*Y+:4]);
+      for (genvar j = 0; j < 4; j++) begin : g_plane
+        wire x = act_x[j], y = act_y[j];
+        assign act_select[k][16*t+4*j+:4] = {x & y, ~x & y, x & ~y, ~x & ~y};
+      end
+    end
+  end
   generate
     for (genvar c = 0; c < 4; c++) begin : g_oc
       wire csa_clock;
-      wire csa_capture_en = in_valid && mask_in[c] && result_mask_in[c];
+      wire csa_capture_en = consume_in[c];
       MacroClockGate #(.ENABLE_GATING(USE_CLOCK_GATING)) u_csa_clock_gate (
         .clock(clock), .enable(csa_capture_en), .gated_clock(csa_clock)
       );
       wire result_clock;
       wire result_enable;
-      assign result_enable = csa_valid && mask_csa[c] && result_mask_csa[c];
+      assign result_enable = consume_csa[c];
       if (USE_CLOCK_GATING) begin : g_result_icg
         MacroClockGate u_clock_gate (
           .clock(clock),
@@ -225,15 +266,15 @@ module SingleMacro #(
       always_ff @(posedge result_clock or negedge reset_n)
         if (!reset_n) cim_odata[18*c+:18] <= '0;
         else if (result_enable) cim_odata[18*c+:18] <= phase_sum[c];
-      wire enabled_oc = in_valid && mask_in[c];
       // Shared CPA-stage correction follows the registered result masks,
       // not the next request's input-stage controls. Closed consumers see zero.
       wire [17:0] oc_correction = correction_cpa & {18{result_enable}};
       MacroW8MainOC u_compute (
         .csa_clock(csa_clock), .csa_capture_en(csa_capture_en),
-        .weights(sram_read_data[256*c +: 256]), .activations(activation_in),
-        .weight_mode(weight_mode_in), .weight_signed(signed_en_in),
-        .activation_signed(activation_signed_in), .enable(enabled_oc),
+        .weights(sram_read_data[256*c +: 256]), .act_select(act_select), .lane_end(lane_end),
+        .mode_w2(mode_w2_in), .mode_w4(mode_w4_in), .mode_w8(mode_w8_in),
+        .weight_signed(signed_en_in),
+        .activation_signed(activation_signed_in),
         .correction(oc_correction), .result(phase_sum[c])
       );
     end
@@ -245,32 +286,29 @@ module SingleMacro #(
       in_valid <= 1'b0;
       csa_valid <= 1'b0;
       mask_csa <= '0;
-      result_mask_csa <= '0;
+      consume_csa <= '0;
       phase_csa <= '0;
-      weight_mode_in <= W_MODE_2;
-      signed_en_in <= 1'b0;
       activation_signed_in <= 1'b0;
       mask_in <= '0;
-      result_mask_in <= '0;
+      consume_in <= '0;
       phase_in <= '0;
       cim_odata_valid <= 1'b0;
       cim_odata_oc_mask <= '0;
       cim_odata_phase <= '0;
     end else begin
       in_valid <= issue;
+      // A bubble clears the prequalified consumer bits on the draining clock.
+      consume_in <= result_request;
       csa_valid <= in_valid;
+      consume_csa <= consume_in;
       cim_odata_valid <= csa_valid;
       if (issue) begin
-        weight_mode_in <= decode_weight_mode(cim_precision);
-        signed_en_in <= cim_signed_en;
         activation_signed_in <= digit_is_signed(cim_precision, cim_phase, cim_signed_en);
         mask_in <= cim_oc_mask;
-        result_mask_in <= cim_result_mask;
         phase_in <= cim_phase;
       end
       if (in_valid) begin
         mask_csa <= mask_in;
-        result_mask_csa <= result_mask_in;
         phase_csa <= phase_in;
       end
       if (csa_valid) begin
