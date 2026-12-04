@@ -1,0 +1,346 @@
+Information: Updating design information... (UID-85)
+Warning: Design 'SingleMacro' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -nets
+        -max_paths 10
+        -transition_time
+        -capacitance
+Design : SingleMacro
+Version: U-2022.12
+Date   : Fri Dec  4 09:18:08 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v85c   Library: tcbn22ullbwp30p140hvttt0p8v85c
+Wire Load Model Mode: segmented
+
+  Startpoint: cim_result_mask[3]
+              (input port clocked by clock)
+  Endpoint: g_act_bank[2].u_clock_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_6 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_4 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  input external delay                                                     2.24000    2.44000 r
+  cim_result_mask[3] (in)                                        0.00000   0.00000    2.44000 r
+  cim_result_mask[3] (net)                      1      0.00033             0.00000    2.44000 r
+  U4190/A3 (AN3D0BWP30P140HVT)                                   0.00000   0.00000    2.44000 r
+  U4190/Z (AN3D0BWP30P140HVT)                                    0.02134   0.04434    2.48434 r
+  result_request[3] (net)                       2      0.00084             0.00000    2.48434 r
+  U4170/A1 (OR4D1BWP30P140HVT)                                   0.02134   0.00000    2.48434 r
+  U4170/Z (OR4D1BWP30P140HVT)                                    0.33096   0.21112    2.69546 r
+  n2060 (net)                                 131      0.04683             0.00000    2.69546 r
+  U4183/A2 (ND2OPTIBD1BWP30P140HVT)                              0.33096   0.00000    2.69546 r
+  U4183/ZN (ND2OPTIBD1BWP30P140HVT)                              0.39255   0.33524    3.03070 f
+  n2058 (net)                                  84      0.02955             0.00000    3.03070 f
+  U4169/I (INVD1BWP30P140HVT)                                    0.39255   0.00000    3.03070 f
+  U4169/ZN (INVD1BWP30P140HVT)                                   0.37758   0.35434    3.38505 r
+  n2059 (net)                                 128      0.04530             0.00000    3.38505 r
+  U4160/I (INVD1BWP30P140HVT)                                    0.37758   0.00000    3.38505 r
+  U4160/ZN (INVD1BWP30P140HVT)                                   0.27585   0.28725    3.67230 f
+  n2045 (net)                                  86      0.03046             0.00000    3.67230 f
+  U4173/I (CKBD1BWP30P140HVT)                                    0.27585   0.00000    3.67230 f
+  U4173/Z (CKBD1BWP30P140HVT)                                    0.23209   0.19988    3.87218 f
+  n2050 (net)                                  91      0.03201             0.00000    3.87218 f
+  g_act_bank[2].u_clock_gate/enable_BAR (MacroClockGate_1_4)               0.00000    3.87218 f
+  g_act_bank[2].u_clock_gate/enable (net)              0.03201             0.00000    3.87218 f
+  g_act_bank[2].u_clock_gate/U2/I (INVD1BWP30P140HVT)            0.23209   0.00000    3.87218 f
+  g_act_bank[2].u_clock_gate/U2/ZN (INVD1BWP30P140HVT)           0.05426   0.04378    3.91595 r
+  g_act_bank[2].u_clock_gate/n1 (net)           1      0.00045             0.00000    3.91595 r
+  g_act_bank[2].u_clock_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)    0.05426   0.00000    3.91595 r
+  data arrival time                                                                   3.91595
+
+  clock clock (rise edge)                                                  3.20000    3.20000
+  clock network delay (ideal)                                              0.20000    3.40000
+  clock uncertainty                                                       -0.12500    3.27500
+  g_act_bank[2].u_clock_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)             0.00000    3.27500 r
+  clock gating setup time                                                 -0.03478    3.24022
+  data required time                                                                  3.24022
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  3.24022
+  data arrival time                                                                  -3.91595
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.67573
+
+
+  Startpoint: cim_result_mask[3]
+              (input port clocked by clock)
+  Endpoint: u_mode_clock_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_6 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_5 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_7 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  input external delay                                                     2.24000    2.44000 r
+  cim_result_mask[3] (in)                                        0.00000   0.00000    2.44000 r
+  cim_result_mask[3] (net)                      1      0.00033             0.00000    2.44000 r
+  U4190/A3 (AN3D0BWP30P140HVT)                                   0.00000   0.00000    2.44000 r
+  U4190/Z (AN3D0BWP30P140HVT)                                    0.02134   0.04434    2.48434 r
+  result_request[3] (net)                       2      0.00084             0.00000    2.48434 r
+  U4170/A1 (OR4D1BWP30P140HVT)                                   0.02134   0.00000    2.48434 r
+  U4170/Z (OR4D1BWP30P140HVT)                                    0.33096   0.21112    2.69546 r
+  n2060 (net)                                 131      0.04683             0.00000    2.69546 r
+  U4175/I (INVD1BWP30P140HVT)                                    0.33096   0.00000    2.69546 r
+  U4175/ZN (INVD1BWP30P140HVT)                                   0.37118   0.33727    3.03273 f
+  n2061 (net)                                 130      0.04559             0.00000    3.03273 f
+  U4174/A1 (OR2D1BWP30P140HVT)                                   0.37118   0.00000    3.03273 f
+  U4174/Z (OR2D1BWP30P140HVT)                                    0.33473   0.28084    3.31357 f
+  n3392 (net)                                 130      0.04577             0.00000    3.31357 f
+  U4163/I (INVD1BWP30P140HVT)                                    0.33473   0.00000    3.31357 f
+  U4163/ZN (INVD1BWP30P140HVT)                                   0.37194   0.33363    3.64720 r
+  n2047 (net)                                 130      0.04609             0.00000    3.64720 r
+  U5438/A2 (AOI21D1BWP30P140HVT)                                 0.37194   0.00000    3.64720 r
+  U5438/ZN (AOI21D1BWP30P140HVT)                                 0.08574   0.08966    3.73686 f
+  n54 (net)                                     3      0.00134             0.00000    3.73686 f
+  u_mode_clock_gate/enable_BAR (MacroClockGate_1_7)                        0.00000    3.73686 f
+  u_mode_clock_gate/enable (net)                       0.00134             0.00000    3.73686 f
+  u_mode_clock_gate/U3/I (INVD1BWP30P140HVT)                     0.08574   0.00000    3.73686 f
+  u_mode_clock_gate/U3/ZN (INVD1BWP30P140HVT)                    0.02639   0.02670    3.76356 r
+  u_mode_clock_gate/n1 (net)                    1      0.00045             0.00000    3.76356 r
+  u_mode_clock_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)             0.02639   0.00000    3.76356 r
+  data arrival time                                                                   3.76356
+
+  clock clock (rise edge)                                                  3.20000    3.20000
+  clock network delay (ideal)                                              0.20000    3.40000
+  clock uncertainty                                                       -0.12500    3.27500
+  u_mode_clock_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)                      0.00000    3.27500 r
+  clock gating setup time                                                 -0.02976    3.24524
+  data required time                                                                  3.24524
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  3.24524
+  data arrival time                                                                  -3.76356
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.51832
+
+
+  Startpoint: cim_result_mask[3]
+              (input port clocked by clock)
+  Endpoint: g_act_bank[1].u_clock_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_6 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_5 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  input external delay                                                     2.24000    2.44000 r
+  cim_result_mask[3] (in)                                        0.00000   0.00000    2.44000 r
+  cim_result_mask[3] (net)                      1      0.00033             0.00000    2.44000 r
+  U4190/A3 (AN3D0BWP30P140HVT)                                   0.00000   0.00000    2.44000 r
+  U4190/Z (AN3D0BWP30P140HVT)                                    0.02134   0.04434    2.48434 r
+  result_request[3] (net)                       2      0.00084             0.00000    2.48434 r
+  U4170/A1 (OR4D1BWP30P140HVT)                                   0.02134   0.00000    2.48434 r
+  U4170/Z (OR4D1BWP30P140HVT)                                    0.33096   0.21112    2.69546 r
+  n2060 (net)                                 131      0.04683             0.00000    2.69546 r
+  U4175/I (INVD1BWP30P140HVT)                                    0.33096   0.00000    2.69546 r
+  U4175/ZN (INVD1BWP30P140HVT)                                   0.37118   0.33727    3.03273 f
+  n2061 (net)                                 130      0.04559             0.00000    3.03273 f
+  U4174/A1 (OR2D1BWP30P140HVT)                                   0.37118   0.00000    3.03273 f
+  U4174/Z (OR2D1BWP30P140HVT)                                    0.33473   0.28084    3.31357 f
+  n3392 (net)                                 130      0.04577             0.00000    3.31357 f
+  U4163/I (INVD1BWP30P140HVT)                                    0.33473   0.00000    3.31357 f
+  U4163/ZN (INVD1BWP30P140HVT)                                   0.37194   0.33363    3.64720 r
+  n2047 (net)                                 130      0.04609             0.00000    3.64720 r
+  g_act_bank[1].u_clock_gate/enable (MacroClockGate_1_5)                   0.00000    3.64720 r
+  g_act_bank[1].u_clock_gate/enable (net)              0.04609             0.00000    3.64720 r
+  g_act_bank[1].u_clock_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)    0.37194   0.00000    3.64720 r
+  data arrival time                                                                   3.64720
+
+  clock clock (rise edge)                                                  3.20000    3.20000
+  clock network delay (ideal)                                              0.20000    3.40000
+  clock uncertainty                                                       -0.12500    3.27500
+  g_act_bank[1].u_clock_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)             0.00000    3.27500 r
+  clock gating setup time                                                 -0.04844    3.22656
+  data required time                                                                  3.22656
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  3.22656
+  data arrival time                                                                  -3.64720
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.42064
+
+
+  Startpoint: cim_result_mask[3]
+              (input port clocked by clock)
+  Endpoint: g_act_bank[0].u_clock_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_6 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  input external delay                                                     2.24000    2.44000 f
+  cim_result_mask[3] (in)                                        0.00000   0.00000    2.44000 f
+  cim_result_mask[3] (net)                      1      0.00033             0.00000    2.44000 f
+  U4190/A3 (AN3D0BWP30P140HVT)                                   0.00000   0.00000    2.44000 f
+  U4190/Z (AN3D0BWP30P140HVT)                                    0.01431   0.02251    2.46251 f
+  result_request[3] (net)                       2      0.00082             0.00000    2.46251 f
+  U4170/A1 (OR4D1BWP30P140HVT)                                   0.01431   0.00000    2.46251 f
+  U4170/Z (OR4D1BWP30P140HVT)                                    0.32483   0.23606    2.69858 f
+  n2060 (net)                                 131      0.04620             0.00000    2.69858 f
+  g_act_bank[0].u_clock_gate/enable (MacroClockGate_1_6)                   0.00000    2.69858 f
+  g_act_bank[0].u_clock_gate/enable (net)              0.04620             0.00000    2.69858 f
+  g_act_bank[0].u_clock_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)    0.32483   0.00000    2.69858 f
+  data arrival time                                                                   2.69858
+
+  clock clock (rise edge)                                                  3.20000    3.20000
+  clock network delay (ideal)                                              0.20000    3.40000
+  clock uncertainty                                                       -0.12500    3.27500
+  g_act_bank[0].u_clock_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)             0.00000    3.27500 r
+  clock gating setup time                                                 -0.05182    3.22318
+  data required time                                                                  3.22318
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  3.22318
+  data arrival time                                                                  -2.69858
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.52460
+
+
+  Startpoint: cim_raddr[5]
+              (input port clocked by clock)
+  Endpoint: g_icg.u_memory_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroWeightSRAM    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_5   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  input external delay                                                     2.24000    2.44000 f
+  cim_raddr[5] (in)                                              0.00000   0.00000    2.44000 f
+  cim_raddr[5] (net)                            1      0.00045             0.00000    2.44000 f
+  U5355/I (INVD1BWP30P140HVT)                                    0.00000   0.00000    2.44000 f
+  U5355/ZN (INVD1BWP30P140HVT)                                   0.01268   0.00847    2.44847 r
+  n2077 (net)                                   3      0.00137             0.00000    2.44847 r
+  U5356/B1 (OAI22D1BWP30P140HVT)                                 0.01268   0.00000    2.44847 r
+  U5356/ZN (OAI22D1BWP30P140HVT)                                 0.02252   0.02471    2.47318 f
+  n2066 (net)                                   1      0.00044             0.00000    2.47318 f
+  U5357/C (AOI221D1BWP30P140HVT)                                 0.02252   0.00000    2.47318 f
+  U5357/ZN (AOI221D1BWP30P140HVT)                                0.03110   0.03748    2.51066 r
+  n2067 (net)                                   1      0.00032             0.00000    2.51066 r
+  U5358/A4 (ND4D1BWP30P140HVT)                                   0.03110   0.00000    2.51066 r
+  U5358/ZN (ND4D1BWP30P140HVT)                                   0.02942   0.03490    2.54556 f
+  n2070 (net)                                   1      0.00045             0.00000    2.54556 f
+  U5359/A2 (NR2D1BWP30P140HVT)                                   0.02942   0.00000    2.54556 f
+  U5359/ZN (NR2D1BWP30P140HVT)                                   0.02821   0.03006    2.57561 r
+  n2080 (net)                                   3      0.00126             0.00000    2.57561 r
+  U5363/B2 (AOI221D1BWP30P140HVT)                                0.02821   0.00000    2.57561 r
+  U5363/ZN (AOI221D1BWP30P140HVT)                                0.04150   0.04102    2.61663 f
+  n2074 (net)                                   1      0.00041             0.00000    2.61663 f
+  U5365/A1 (OAI21D1BWP30P140HVT)                                 0.04150   0.00000    2.61663 f
+  U5365/ZN (OAI21D1BWP30P140HVT)                                 0.03714   0.03630    2.65293 r
+  _0_net_ (net)                                 4      0.00144             0.00000    2.65293 r
+  U7791/A4 (OR4D1BWP30P140HVT)                                   0.03714   0.00000    2.65293 r
+  U7791/Z (OR4D1BWP30P140HVT)                                    0.01040   0.03364    2.68657 r
+  memory_active (net)                           1      0.00045             0.00000    2.68657 r
+  g_icg.u_memory_gate/enable (MacroClockGate_5)                            0.00000    2.68657 r
+  g_icg.u_memory_gate/enable (net)                     0.00045             0.00000    2.68657 r
+  g_icg.u_memory_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)           0.01040   0.00000    2.68657 r
+  data arrival time                                                                   2.68657
+
+  clock clock (rise edge)                                                  3.20000    3.20000
+  clock network delay (ideal)                                              0.20000    3.40000
+  clock uncertainty                                                       -0.12500    3.27500
+  g_icg.u_memory_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)                    0.00000    3.27500 r
+  clock gating setup time                                                 -0.02688    3.24812
+  data required time                                                                  3.24812
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  3.24812
+  data arrival time                                                                  -2.68657
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.56154
+
+
+  Startpoint: cim_oc_mask[0]
+              (input port clocked by clock)
+  Endpoint: g_icg.u_clock_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  input external delay                                                     2.24000    2.44000 r
+  cim_oc_mask[0] (in)                                            0.00000   0.00000    2.44000 r
+  cim_oc_mask[0] (net)                          3      0.00110             0.00000    2.44000 r
+  U4729/I (INVD1BWP30P140HVT)                                    0.00000   0.00000    2.44000 r
+  U4729/ZN (INVD1BWP30P140HVT)                                   0.01200   0.00842    2.44842 f
+  n2084 (net)                                   3      0.00124             0.00000    2.44842 f
+  U4730/A2 (IOA21D1BWP30P140HVT)                                 0.01200   0.00000    2.44842 f
+  U4730/ZN (IOA21D1BWP30P140HVT)                                 0.06956   0.06212    2.51054 f
+  n3408 (net)                                  12      0.00459             0.00000    2.51054 f
+  U7792/B1 (IND4D2BWP30P140HVT)                                  0.06956   0.00000    2.51054 f
+  U7792/ZN (IND4D2BWP30P140HVT)                                  0.03030   0.04155    2.55209 r
+  clock_active (net)                            1      0.00045             0.00000    2.55209 r
+  g_icg.u_clock_gate/enable (MacroClockGate_6)                             0.00000    2.55209 r
+  g_icg.u_clock_gate/enable (net)                      0.00045             0.00000    2.55209 r
+  g_icg.u_clock_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)            0.03030   0.00000    2.55209 r
+  data arrival time                                                                   2.55209
+
+  clock clock (rise edge)                                                  3.20000    3.20000
+  clock network delay (ideal)                                              0.20000    3.40000
+  clock uncertainty                                                       -0.12500    3.27500
+  g_icg.u_clock_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)                     0.00000    3.27500 r
+  clock gating setup time                                                 -0.03047    3.24453
+  data required time                                                                  3.24453
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  3.24453
+  data arrival time                                                                  -2.55209
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.69244
+
+
+1

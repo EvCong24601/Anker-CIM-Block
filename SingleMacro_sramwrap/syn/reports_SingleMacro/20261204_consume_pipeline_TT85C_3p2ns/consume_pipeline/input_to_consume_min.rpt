@@ -1,0 +1,169 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -input_pins
+        -nets
+        -max_paths 10
+        -transition_time
+        -capacitance
+Design : SingleMacro
+Version: U-2022.12
+Date   : Fri Dec  4 09:18:08 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v85c   Library: tcbn22ullbwp30p140hvttt0p8v85c
+Wire Load Model Mode: segmented
+
+  Startpoint: cim_oc_mask[1]
+              (input port clocked by clock)
+  Endpoint: consume_in_reg[1]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  input external delay                                                     0.00000    0.20000 f
+  cim_oc_mask[1] (in)                                            0.00000   0.00000    0.20000 f
+  cim_oc_mask[1] (net)                          4      0.00150             0.00000    0.20000 f
+  U4191/A1 (AN3D0BWP30P140HVT)                                   0.00000   0.00000    0.20000 f
+  U4191/Z (AN3D0BWP30P140HVT)                                    0.01385   0.02091    0.22091 f
+  result_request[1] (net)                       2      0.00081             0.00000    0.22091 f
+  consume_in_reg[1]/D (DFCNQD1BWP30P140HVT)                      0.01385   0.00000    0.22091 f
+  data arrival time                                                                   0.22091
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  consume_in_reg[1]/CP (DFCNQD1BWP30P140HVT)                               0.00000    0.25000 r
+  library hold time                                                        0.03974    0.28974
+  data required time                                                                  0.28974
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.28974
+  data arrival time                                                                  -0.22091
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.06883
+
+
+  Startpoint: cim_oc_mask[0]
+              (input port clocked by clock)
+  Endpoint: consume_in_reg[0]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  input external delay                                                     0.00000    0.20000 f
+  cim_oc_mask[0] (in)                                            0.00000   0.00000    0.20000 f
+  cim_oc_mask[0] (net)                          3      0.00109             0.00000    0.20000 f
+  U4192/A1 (AN3D0BWP30P140HVT)                                   0.00000   0.00000    0.20000 f
+  U4192/Z (AN3D0BWP30P140HVT)                                    0.01389   0.02094    0.22094 f
+  result_request[0] (net)                       2      0.00081             0.00000    0.22094 f
+  consume_in_reg[0]/D (DFCNQD1BWP30P140HVT)                      0.01389   0.00000    0.22094 f
+  data arrival time                                                                   0.22094
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  consume_in_reg[0]/CP (DFCNQD1BWP30P140HVT)                               0.00000    0.25000 r
+  library hold time                                                        0.03972    0.28972
+  data required time                                                                  0.28972
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.28972
+  data arrival time                                                                  -0.22094
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.06878
+
+
+  Startpoint: cim_oc_mask[2]
+              (input port clocked by clock)
+  Endpoint: consume_in_reg[2]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  input external delay                                                     0.00000    0.20000 f
+  cim_oc_mask[2] (in)                                            0.00000   0.00000    0.20000 f
+  cim_oc_mask[2] (net)                          4      0.00149             0.00000    0.20000 f
+  U4189/A1 (AN3D0BWP30P140HVT)                                   0.00000   0.00000    0.20000 f
+  U4189/Z (AN3D0BWP30P140HVT)                                    0.01396   0.02099    0.22099 f
+  result_request[2] (net)                       2      0.00082             0.00000    0.22099 f
+  consume_in_reg[2]/D (DFCNQD1BWP30P140HVT)                      0.01396   0.00000    0.22099 f
+  data arrival time                                                                   0.22099
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  consume_in_reg[2]/CP (DFCNQD1BWP30P140HVT)                               0.00000    0.25000 r
+  library hold time                                                        0.03970    0.28970
+  data required time                                                                  0.28970
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.28970
+  data arrival time                                                                  -0.22099
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.06872
+
+
+  Startpoint: cim_oc_mask[3]
+              (input port clocked by clock)
+  Endpoint: consume_in_reg[3]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  input external delay                                                     0.00000    0.20000 f
+  cim_oc_mask[3] (in)                                            0.00000   0.00000    0.20000 f
+  cim_oc_mask[3] (net)                          4      0.00148             0.00000    0.20000 f
+  U4190/A1 (AN3D0BWP30P140HVT)                                   0.00000   0.00000    0.20000 f
+  U4190/Z (AN3D0BWP30P140HVT)                                    0.01396   0.02099    0.22099 f
+  result_request[3] (net)                       2      0.00082             0.00000    0.22099 f
+  consume_in_reg[3]/D (DFCNQD1BWP30P140HVT)                      0.01396   0.00000    0.22099 f
+  data arrival time                                                                   0.22099
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  consume_in_reg[3]/CP (DFCNQD1BWP30P140HVT)                               0.00000    0.25000 r
+  library hold time                                                        0.03970    0.28970
+  data required time                                                                  0.28970
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.28970
+  data arrival time                                                                  -0.22099
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.06871
+
+
+1

@@ -1,0 +1,198 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : SingleMacro
+Version: U-2022.12
+Date   : Fri Dec  4 09:17:45 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v85c   Library: tcbn22ullbwp30p140hvttt0p8v85c
+Wire Load Model Mode: segmented
+
+  Startpoint: consume_in_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: g_oc[1].u_compute/u_main_tree/carry_row_q_reg[11]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroW8MainTree_2  ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroFullWeightPairLUT_45
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroFullWeightPairLUT_36
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_2 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroW8MainOC_2    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroFullWeightPairLUT_32
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroFullWeightPairLUT_42
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroFullWeightPairLUT_34
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroFullWeightPairLUT_33
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroFullWeightPairLUT_35
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroFullWeightPairLUT_37
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroFullWeightPairLUT_39
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroFullWeightPairLUT_41
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroFullWeightPairLUT_43
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroFullWeightPairTable_34
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroW8MainEntry_65
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroCompress42Bit_721
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroCompress4to2_INPUT_WIDTH3_OUTPUT_WIDTH4_130
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroCompress42Bit_718
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroCompress4to2_INPUT_WIDTH5_OUTPUT_WIDTH7_65
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroW8MainTreeCSA ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  consume_in_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  consume_in_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.24955    0.44955 f
+  g_oc[1].u_compute/csa_capture_en (MacroW8MainOC_2)   0.00000    0.44955 f
+  g_oc[1].u_compute/U3/ZN (INVD1BWP30P140HVT)          0.06937    0.51892 r
+  g_oc[1].u_compute/U7/ZN (INVD2BWP30P140HVT)          0.25120    0.77012 f
+  g_oc[1].u_compute/g_pair[13].u_lut/enable (MacroFullWeightPairLUT_34)
+                                                       0.00000    0.77012 f
+  g_oc[1].u_compute/g_pair[13].u_lut/U22/Z (CKAN2D1BWP30P140HVT)
+                                                       0.12688    0.89700 f
+  g_oc[1].u_compute/g_pair[13].u_lut/u_precompute/weight1[0] (MacroFullWeightPairTable_34)
+                                                       0.00000    0.89700 f
+  g_oc[1].u_compute/g_pair[13].u_lut/u_precompute/U7/ZN (ND2D1BWP30P140HVT)
+                                                       0.02177    0.91878 r
+  g_oc[1].u_compute/g_pair[13].u_lut/u_precompute/U25/ZN (INVD1BWP30P140HVT)
+                                                       0.01722    0.93600 f
+  g_oc[1].u_compute/g_pair[13].u_lut/u_precompute/U61/CO (FA1D1BWP30P140HVT)
+                                                       0.04693    0.98293 f
+  g_oc[1].u_compute/g_pair[13].u_lut/u_precompute/U26/ZN (IND2D1BWP30P140HVT)
+                                                       0.01482    0.99775 r
+  g_oc[1].u_compute/g_pair[13].u_lut/u_precompute/U27/ZN (MAOI22D1BWP30P140HVT)
+                                                       0.04292    1.04067 r
+  g_oc[1].u_compute/g_pair[13].u_lut/u_precompute/U29/ZN (NR2D1BWP30P140HVT)
+                                                       0.02245    1.06312 f
+  g_oc[1].u_compute/g_pair[13].u_lut/u_precompute/U30/ZN (INVD1BWP30P140HVT)
+                                                       0.01195    1.07507 r
+  g_oc[1].u_compute/g_pair[13].u_lut/u_precompute/U31/Z (AO21D1BWP30P140HVT)
+                                                       0.02953    1.10459 r
+  g_oc[1].u_compute/g_pair[13].u_lut/u_precompute/U32/ZN (NR2D1BWP30P140HVT)
+                                                       0.01610    1.12069 f
+  g_oc[1].u_compute/g_pair[13].u_lut/u_precompute/U33/ZN (AOI21D1BWP30P140HVT)
+                                                       0.03428    1.15497 r
+  g_oc[1].u_compute/g_pair[13].u_lut/u_precompute/U34/ZN (INVD1BWP30P140HVT)
+                                                       0.01701    1.17199 f
+  g_oc[1].u_compute/g_pair[13].u_lut/u_precompute/U36/Z (MUX2D0BWP30P140HVT)
+                                                       0.03612    1.20811 f
+  g_oc[1].u_compute/g_pair[13].u_lut/u_precompute/sum_body[5] (MacroFullWeightPairTable_34)
+                                                       0.00000    1.20811 f
+  g_oc[1].u_compute/g_pair[13].u_lut/U62/Z (CKAN2D1BWP30P140HVT)
+                                                       0.02952    1.23763 f
+  g_oc[1].u_compute/g_pair[13].u_lut/U127/ZN (AOI222D1BWP30P140HVT)
+                                                       0.04979    1.28742 r
+  g_oc[1].u_compute/g_pair[13].u_lut/U128/Z (MUX2D0BWP30P140HVT)
+                                                       0.05854    1.34596 f
+  g_oc[1].u_compute/g_pair[13].u_lut/body_planes[29] (MacroFullWeightPairLUT_34)
+                                                       0.00000    1.34596 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/body[13] (MacroW8MainEntry_65)
+                                                       0.00000    1.34596 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/U38/Z (CKAN2D1BWP30P140HVT)
+                                                       0.03325    1.37921 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/g_w2_first[1].u_42/operands[7] (MacroCompress4to2_INPUT_WIDTH3_OUTPUT_WIDTH4_130)
+                                                       0.00000    1.37921 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/g_w2_first[1].u_42/g_column[1].u_42/c (MacroCompress42Bit_721)
+                                                       0.00000    1.37921 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/g_w2_first[1].u_42/g_column[1].u_42/U1/S (FA1D1BWP30P140HVT)
+                                                       0.10011    1.47932 r
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/g_w2_first[1].u_42/g_column[1].u_42/U2/S (FA1D1BWP30P140HVT)
+                                                       0.07933    1.55865 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/g_w2_first[1].u_42/g_column[1].u_42/sum (MacroCompress42Bit_721)
+                                                       0.00000    1.55865 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/g_w2_first[1].u_42/sum_row[1] (MacroCompress4to2_INPUT_WIDTH3_OUTPUT_WIDTH4_130)
+                                                       0.00000    1.55865 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/U60/Z (AO21D1BWP30P140HVT)
+                                                       0.04456    1.60321 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/u_shared_42/operands[11] (MacroCompress4to2_INPUT_WIDTH5_OUTPUT_WIDTH7_65)
+                                                       0.00000    1.60321 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/u_shared_42/g_column[1].u_42/c (MacroCompress42Bit_718)
+                                                       0.00000    1.60321 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/u_shared_42/g_column[1].u_42/U1/S (FA1D1BWP30P140HVT)
+                                                       0.09539    1.69859 r
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/u_shared_42/g_column[1].u_42/U2/S (FA1D1BWP30P140HVT)
+                                                       0.07926    1.77786 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/u_shared_42/g_column[1].u_42/sum (MacroCompress42Bit_718)
+                                                       0.00000    1.77786 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/u_shared_42/sum_row[1] (MacroCompress4to2_INPUT_WIDTH5_OUTPUT_WIDTH7_65)
+                                                       0.00000    1.77786 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/U69/Z (AO21D1BWP30P140HVT)
+                                                       0.04478    1.82263 f
+  g_oc[1].u_compute/g_plane[3].g_group[6].u_entry/row0[1] (MacroW8MainEntry_65)
+                                                       0.00000    1.82263 f
+  g_oc[1].u_compute/u_main_tree/query_rows[541] (MacroW8MainTree_2)
+                                                       0.00000    1.82263 f
+  g_oc[1].u_compute/u_main_tree/u_csa/query_rows[541] (MacroW8MainTreeCSA)
+                                                       0.00000    1.82263 f
+  g_oc[1].u_compute/u_main_tree/u_csa/U127/CO (FA1D1BWP30P140HVT)
+                                                       0.05988    1.88251 f
+  g_oc[1].u_compute/u_main_tree/u_csa/U123/CO (FA1D1BWP30P140HVT)
+                                                       0.05241    1.93492 f
+  g_oc[1].u_compute/u_main_tree/u_csa/intadd_36/U2/CO (FA1D1BWP30P140HVT)
+                                                       0.06366    1.99857 f
+  g_oc[1].u_compute/u_main_tree/u_csa/intadd_33/U2/CO (FA1D1BWP30P140HVT)
+                                                       0.06395    2.06252 f
+  g_oc[1].u_compute/u_main_tree/u_csa/intadd_3/U8/CO (FA1D1BWP30P140HVT)
+                                                       0.06138    2.12390 f
+  g_oc[1].u_compute/u_main_tree/u_csa/intadd_3/U7/CO (FA1D1BWP30P140HVT)
+                                                       0.04988    2.17378 f
+  g_oc[1].u_compute/u_main_tree/u_csa/intadd_3/U6/CO (FA1D1BWP30P140HVT)
+                                                       0.04988    2.22365 f
+  g_oc[1].u_compute/u_main_tree/u_csa/intadd_3/U5/S (FA1D1BWP30P140HVT)
+                                                       0.08336    2.30701 f
+  g_oc[1].u_compute/u_main_tree/u_csa/intadd_2/U4/S (FA1D1BWP30P140HVT)
+                                                       0.10203    2.40904 r
+  g_oc[1].u_compute/u_main_tree/u_csa/intadd_0/U3/S (FA1D1BWP30P140HVT)
+                                                       0.08963    2.49867 f
+  g_oc[1].u_compute/u_main_tree/u_csa/intadd_1/U2/S (FA1D1BWP30P140HVT)
+                                                       0.09609    2.59476 r
+  g_oc[1].u_compute/u_main_tree/u_csa/carry_row[11] (MacroW8MainTreeCSA)
+                                                       0.00000    2.59476 r
+  g_oc[1].u_compute/u_main_tree/U38/Z (AO22D0BWP30P140HVT)
+                                                       0.03787    2.63264 r
+  g_oc[1].u_compute/u_main_tree/carry_row_q_reg[11]/D (DFQD1BWP30P140HVT)
+                                                       0.00000    2.63264 r
+  data arrival time                                               2.63264
+
+  clock clock (rise edge)                              3.20000    3.20000
+  clock network delay (ideal)                          0.20000    3.40000
+  clock uncertainty                                   -0.12500    3.27500
+  g_oc[1].u_compute/u_main_tree/carry_row_q_reg[11]/CP (DFQD1BWP30P140HVT)
+                                                       0.00000    3.27500 r
+  library setup time                                  -0.01424    3.26076
+  data required time                                              3.26076
+  --------------------------------------------------------------------------
+  data required time                                              3.26076
+  data arrival time                                              -2.63264
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.62812
+
+
+1

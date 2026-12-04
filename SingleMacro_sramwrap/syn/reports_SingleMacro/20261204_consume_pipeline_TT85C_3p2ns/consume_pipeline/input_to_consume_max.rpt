@@ -1,0 +1,169 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -nets
+        -max_paths 10
+        -transition_time
+        -capacitance
+Design : SingleMacro
+Version: U-2022.12
+Date   : Fri Dec  4 09:18:08 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v85c   Library: tcbn22ullbwp30p140hvttt0p8v85c
+Wire Load Model Mode: segmented
+
+  Startpoint: cim_result_mask[3]
+              (input port clocked by clock)
+  Endpoint: consume_in_reg[3]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  input external delay                                                     2.24000    2.44000 r
+  cim_result_mask[3] (in)                                        0.00000   0.00000    2.44000 r
+  cim_result_mask[3] (net)                      1      0.00033             0.00000    2.44000 r
+  U4190/A3 (AN3D0BWP30P140HVT)                                   0.00000   0.00000    2.44000 r
+  U4190/Z (AN3D0BWP30P140HVT)                                    0.02134   0.04434    2.48434 r
+  result_request[3] (net)                       2      0.00084             0.00000    2.48434 r
+  consume_in_reg[3]/D (DFCNQD1BWP30P140HVT)                      0.02134   0.00000    2.48434 r
+  data arrival time                                                                   2.48434
+
+  clock clock (rise edge)                                                  3.20000    3.20000
+  clock network delay (ideal)                                              0.20000    3.40000
+  clock uncertainty                                                       -0.12500    3.27500
+  consume_in_reg[3]/CP (DFCNQD1BWP30P140HVT)                               0.00000    3.27500 r
+  library setup time                                                      -0.01772    3.25728
+  data required time                                                                  3.25728
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  3.25728
+  data arrival time                                                                  -2.48434
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.77293
+
+
+  Startpoint: cim_result_mask[2]
+              (input port clocked by clock)
+  Endpoint: consume_in_reg[2]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  input external delay                                                     2.24000    2.44000 r
+  cim_result_mask[2] (in)                                        0.00000   0.00000    2.44000 r
+  cim_result_mask[2] (net)                      1      0.00033             0.00000    2.44000 r
+  U4189/A3 (AN3D0BWP30P140HVT)                                   0.00000   0.00000    2.44000 r
+  U4189/Z (AN3D0BWP30P140HVT)                                    0.02126   0.04427    2.48427 r
+  result_request[2] (net)                       2      0.00084             0.00000    2.48427 r
+  consume_in_reg[2]/D (DFCNQD1BWP30P140HVT)                      0.02126   0.00000    2.48427 r
+  data arrival time                                                                   2.48427
+
+  clock clock (rise edge)                                                  3.20000    3.20000
+  clock network delay (ideal)                                              0.20000    3.40000
+  clock uncertainty                                                       -0.12500    3.27500
+  consume_in_reg[2]/CP (DFCNQD1BWP30P140HVT)                               0.00000    3.27500 r
+  library setup time                                                      -0.01770    3.25730
+  data required time                                                                  3.25730
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  3.25730
+  data arrival time                                                                  -2.48427
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.77303
+
+
+  Startpoint: cim_result_mask[1]
+              (input port clocked by clock)
+  Endpoint: consume_in_reg[1]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  input external delay                                                     2.24000    2.44000 r
+  cim_result_mask[1] (in)                                        0.00000   0.00000    2.44000 r
+  cim_result_mask[1] (net)                      1      0.00033             0.00000    2.44000 r
+  U4191/A3 (AN3D0BWP30P140HVT)                                   0.00000   0.00000    2.44000 r
+  U4191/Z (AN3D0BWP30P140HVT)                                    0.02103   0.04407    2.48407 r
+  result_request[1] (net)                       2      0.00082             0.00000    2.48407 r
+  consume_in_reg[1]/D (DFCNQD1BWP30P140HVT)                      0.02103   0.00000    2.48407 r
+  data arrival time                                                                   2.48407
+
+  clock clock (rise edge)                                                  3.20000    3.20000
+  clock network delay (ideal)                                              0.20000    3.40000
+  clock uncertainty                                                       -0.12500    3.27500
+  consume_in_reg[1]/CP (DFCNQD1BWP30P140HVT)                               0.00000    3.27500 r
+  library setup time                                                      -0.01762    3.25738
+  data required time                                                                  3.25738
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  3.25738
+  data arrival time                                                                  -2.48407
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.77331
+
+
+  Startpoint: cim_result_mask[0]
+              (input port clocked by clock)
+  Endpoint: consume_in_reg[0]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  input external delay                                                     2.24000    2.44000 r
+  cim_result_mask[0] (in)                                        0.00000   0.00000    2.44000 r
+  cim_result_mask[0] (net)                      1      0.00033             0.00000    2.44000 r
+  U4192/A3 (AN3D0BWP30P140HVT)                                   0.00000   0.00000    2.44000 r
+  U4192/Z (AN3D0BWP30P140HVT)                                    0.02097   0.04402    2.48402 r
+  result_request[0] (net)                       2      0.00081             0.00000    2.48402 r
+  consume_in_reg[0]/D (DFCNQD1BWP30P140HVT)                      0.02097   0.00000    2.48402 r
+  data arrival time                                                                   2.48402
+
+  clock clock (rise edge)                                                  3.20000    3.20000
+  clock network delay (ideal)                                              0.20000    3.40000
+  clock uncertainty                                                       -0.12500    3.27500
+  consume_in_reg[0]/CP (DFCNQD1BWP30P140HVT)                               0.00000    3.27500 r
+  library setup time                                                      -0.01761    3.25739
+  data required time                                                                  3.25739
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  3.25739
+  data arrival time                                                                  -2.48402
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.77338
+
+
+1

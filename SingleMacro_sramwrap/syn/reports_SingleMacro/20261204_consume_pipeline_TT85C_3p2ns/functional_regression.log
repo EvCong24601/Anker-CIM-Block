@@ -1,0 +1,12 @@
+CSA=arithmetic golden (fixed PDK CSA not simulated)
+PASS macro_gate0
+PASS macro_gate1
+PASS macro_negative_precision
+PASS macro_negative_unknown_activation
+PASS cluster_mbist
+PASS cluster_mbist_serial
+PASS mask_pipeline
+PASS w8a8_os128_to_w4a8_os64
+PASS dw_k256_w2
+PASS dw_k256_w4
+PASS dw_k256_w8

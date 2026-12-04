@@ -1,0 +1,609 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -input_pins
+        -nets
+        -max_paths 10
+        -transition_time
+        -capacitance
+Design : SingleMacro
+Version: U-2022.12
+Date   : Fri Dec  4 08:31:46 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v85c   Library: tcbn22ullbwp30p140hvttt0p8v85c
+Wire Load Model Mode: segmented
+
+  Startpoint: repair_config_reg[7]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: u_weight_sram/g_bank[0].u_wrapper/u_sram
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_0   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_0 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_2   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_1 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_3   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_2 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_3 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_4 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_5 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_6 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_7 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_5   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  hdsram256w512b_mbist_top_1
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroWeightSRAM    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  repair_config_reg[7]/CP (DFCNQD1BWP30P140HVT)                  0.10000   0.00000    0.20000 r
+  repair_config_reg[7]/Q (DFCNQD1BWP30P140HVT)                   0.03712   0.11367    0.31367 r
+  repair_config[7] (net)                        7      0.00436             0.00000    0.31367 r
+  u_weight_sram/repair_config[7] (MacroWeightSRAM)                         0.00000    0.31367 r
+  u_weight_sram/repair_config[7] (net)                 0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[0].u_wrapper/test_red_sbk0[7] (hdsram256w512b_mbist_top_1)
+                                                                           0.00000    0.31367 r
+  u_weight_sram/g_bank[0].u_wrapper/test_red_sbk0[7] (net)
+                                                       0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[0].u_wrapper/u_sram/repair0[127] (hdsram256w512btop)
+                                                                 0.01856   0.00000    0.31367 r
+  data arrival time                                                                   0.31367
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  u_weight_sram/g_bank[0].u_wrapper/u_sram/CK (hdsram256w512btop)          0.00000    0.25000 r
+  library hold time                                                        0.18000    0.43000
+  data required time                                                                  0.43000
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.43000
+  data arrival time                                                                  -0.31367
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.11633
+
+
+  Startpoint: repair_config_reg[15]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: u_weight_sram/g_bank[0].u_wrapper/u_sram
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_0   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_0 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_2   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_1 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_3   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_2 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_3 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_4 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_5 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_6 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_7 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_5   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  hdsram256w512b_mbist_top_1
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroWeightSRAM    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  repair_config_reg[15]/CP (DFCNQD1BWP30P140HVT)                 0.10000   0.00000    0.20000 r
+  repair_config_reg[15]/Q (DFCNQD1BWP30P140HVT)                  0.03712   0.11367    0.31367 r
+  repair_config[15] (net)                       7      0.00436             0.00000    0.31367 r
+  u_weight_sram/repair_config[15] (MacroWeightSRAM)                        0.00000    0.31367 r
+  u_weight_sram/repair_config[15] (net)                0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[0].u_wrapper/test_red_sbk1[7] (hdsram256w512b_mbist_top_1)
+                                                                           0.00000    0.31367 r
+  u_weight_sram/g_bank[0].u_wrapper/test_red_sbk1[7] (net)
+                                                       0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[0].u_wrapper/u_sram/repair1[127] (hdsram256w512btop)
+                                                                 0.01856   0.00000    0.31367 r
+  data arrival time                                                                   0.31367
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  u_weight_sram/g_bank[0].u_wrapper/u_sram/CK (hdsram256w512btop)          0.00000    0.25000 r
+  library hold time                                                        0.18000    0.43000
+  data required time                                                                  0.43000
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.43000
+  data arrival time                                                                  -0.31367
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.11633
+
+
+  Startpoint: repair_config_reg[23]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: u_weight_sram/g_bank[0].u_wrapper/u_sram
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_0   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_0 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_2   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_1 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_3   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_2 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_3 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_4 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_5 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_6 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_7 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_5   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  hdsram256w512b_mbist_top_1
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroWeightSRAM    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  repair_config_reg[23]/CP (DFCNQD1BWP30P140HVT)                 0.10000   0.00000    0.20000 r
+  repair_config_reg[23]/Q (DFCNQD1BWP30P140HVT)                  0.03712   0.11367    0.31367 r
+  repair_config[23] (net)                       7      0.00436             0.00000    0.31367 r
+  u_weight_sram/repair_config[23] (MacroWeightSRAM)                        0.00000    0.31367 r
+  u_weight_sram/repair_config[23] (net)                0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[0].u_wrapper/test_red_sbk2[7] (hdsram256w512b_mbist_top_1)
+                                                                           0.00000    0.31367 r
+  u_weight_sram/g_bank[0].u_wrapper/test_red_sbk2[7] (net)
+                                                       0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[0].u_wrapper/u_sram/repair2[127] (hdsram256w512btop)
+                                                                 0.01856   0.00000    0.31367 r
+  data arrival time                                                                   0.31367
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  u_weight_sram/g_bank[0].u_wrapper/u_sram/CK (hdsram256w512btop)          0.00000    0.25000 r
+  library hold time                                                        0.18000    0.43000
+  data required time                                                                  0.43000
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.43000
+  data arrival time                                                                  -0.31367
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.11633
+
+
+  Startpoint: repair_config_reg[31]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: u_weight_sram/g_bank[0].u_wrapper/u_sram
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_0   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_0 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_2   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_1 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_3   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_2 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_3 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_4 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_5 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_6 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_7 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_5   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  hdsram256w512b_mbist_top_1
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroWeightSRAM    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  repair_config_reg[31]/CP (DFCNQD1BWP30P140HVT)                 0.10000   0.00000    0.20000 r
+  repair_config_reg[31]/Q (DFCNQD1BWP30P140HVT)                  0.03712   0.11367    0.31367 r
+  repair_config[31] (net)                       7      0.00436             0.00000    0.31367 r
+  u_weight_sram/repair_config[31] (MacroWeightSRAM)                        0.00000    0.31367 r
+  u_weight_sram/repair_config[31] (net)                0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[0].u_wrapper/test_red_sbk3[7] (hdsram256w512b_mbist_top_1)
+                                                                           0.00000    0.31367 r
+  u_weight_sram/g_bank[0].u_wrapper/test_red_sbk3[7] (net)
+                                                       0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[0].u_wrapper/u_sram/repair3[127] (hdsram256w512btop)
+                                                                 0.01856   0.00000    0.31367 r
+  data arrival time                                                                   0.31367
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  u_weight_sram/g_bank[0].u_wrapper/u_sram/CK (hdsram256w512btop)          0.00000    0.25000 r
+  library hold time                                                        0.18000    0.43000
+  data required time                                                                  0.43000
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.43000
+  data arrival time                                                                  -0.31367
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.11633
+
+
+  Startpoint: repair_config_reg[39]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: u_weight_sram/g_bank[1].u_wrapper/u_sram
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_0   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_0 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_2   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_1 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_3   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_2 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_3 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_4 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_5 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_6 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_7 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_5   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  hdsram256w512b_mbist_top_0
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroWeightSRAM    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  repair_config_reg[39]/CP (DFCNQD1BWP30P140HVT)                 0.10000   0.00000    0.20000 r
+  repair_config_reg[39]/Q (DFCNQD1BWP30P140HVT)                  0.03712   0.11367    0.31367 r
+  repair_config[39] (net)                       7      0.00436             0.00000    0.31367 r
+  u_weight_sram/repair_config[39] (MacroWeightSRAM)                        0.00000    0.31367 r
+  u_weight_sram/repair_config[39] (net)                0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[1].u_wrapper/test_red_sbk0[7] (hdsram256w512b_mbist_top_0)
+                                                                           0.00000    0.31367 r
+  u_weight_sram/g_bank[1].u_wrapper/test_red_sbk0[7] (net)
+                                                       0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[1].u_wrapper/u_sram/repair0[127] (hdsram256w512btop)
+                                                                 0.01856   0.00000    0.31367 r
+  data arrival time                                                                   0.31367
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  u_weight_sram/g_bank[1].u_wrapper/u_sram/CK (hdsram256w512btop)          0.00000    0.25000 r
+  library hold time                                                        0.18000    0.43000
+  data required time                                                                  0.43000
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.43000
+  data arrival time                                                                  -0.31367
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.11633
+
+
+  Startpoint: repair_config_reg[47]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: u_weight_sram/g_bank[1].u_wrapper/u_sram
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_0   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_0 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_2   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_1 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_3   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_2 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_3 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_4 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_5 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_6 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_7 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_5   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  hdsram256w512b_mbist_top_0
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroWeightSRAM    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  repair_config_reg[47]/CP (DFCNQD1BWP30P140HVT)                 0.10000   0.00000    0.20000 r
+  repair_config_reg[47]/Q (DFCNQD1BWP30P140HVT)                  0.03712   0.11367    0.31367 r
+  repair_config[47] (net)                       7      0.00436             0.00000    0.31367 r
+  u_weight_sram/repair_config[47] (MacroWeightSRAM)                        0.00000    0.31367 r
+  u_weight_sram/repair_config[47] (net)                0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[1].u_wrapper/test_red_sbk1[7] (hdsram256w512b_mbist_top_0)
+                                                                           0.00000    0.31367 r
+  u_weight_sram/g_bank[1].u_wrapper/test_red_sbk1[7] (net)
+                                                       0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[1].u_wrapper/u_sram/repair1[127] (hdsram256w512btop)
+                                                                 0.01856   0.00000    0.31367 r
+  data arrival time                                                                   0.31367
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  u_weight_sram/g_bank[1].u_wrapper/u_sram/CK (hdsram256w512btop)          0.00000    0.25000 r
+  library hold time                                                        0.18000    0.43000
+  data required time                                                                  0.43000
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.43000
+  data arrival time                                                                  -0.31367
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.11633
+
+
+  Startpoint: repair_config_reg[55]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: u_weight_sram/g_bank[1].u_wrapper/u_sram
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_0   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_0 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_2   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_1 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_3   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_2 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_3 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_4 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_5 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_6 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_7 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_5   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  hdsram256w512b_mbist_top_0
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroWeightSRAM    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  repair_config_reg[55]/CP (DFCNQD1BWP30P140HVT)                 0.10000   0.00000    0.20000 r
+  repair_config_reg[55]/Q (DFCNQD1BWP30P140HVT)                  0.03712   0.11367    0.31367 r
+  repair_config[55] (net)                       7      0.00436             0.00000    0.31367 r
+  u_weight_sram/repair_config[55] (MacroWeightSRAM)                        0.00000    0.31367 r
+  u_weight_sram/repair_config[55] (net)                0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[1].u_wrapper/test_red_sbk2[7] (hdsram256w512b_mbist_top_0)
+                                                                           0.00000    0.31367 r
+  u_weight_sram/g_bank[1].u_wrapper/test_red_sbk2[7] (net)
+                                                       0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[1].u_wrapper/u_sram/repair2[127] (hdsram256w512btop)
+                                                                 0.01856   0.00000    0.31367 r
+  data arrival time                                                                   0.31367
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  u_weight_sram/g_bank[1].u_wrapper/u_sram/CK (hdsram256w512btop)          0.00000    0.25000 r
+  library hold time                                                        0.18000    0.43000
+  data required time                                                                  0.43000
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.43000
+  data arrival time                                                                  -0.31367
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.11633
+
+
+  Startpoint: repair_config_reg[63]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: u_weight_sram/g_bank[1].u_wrapper/u_sram
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_0   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_0 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_2   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_1 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_3   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_2 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_3 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_4 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_5 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_6 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_7 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_5   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  hdsram256w512b_mbist_top_0
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroWeightSRAM    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  repair_config_reg[63]/CP (DFCNQD1BWP30P140HVT)                 0.10000   0.00000    0.20000 r
+  repair_config_reg[63]/Q (DFCNQD1BWP30P140HVT)                  0.03712   0.11367    0.31367 r
+  repair_config[63] (net)                       7      0.00436             0.00000    0.31367 r
+  u_weight_sram/repair_config[63] (MacroWeightSRAM)                        0.00000    0.31367 r
+  u_weight_sram/repair_config[63] (net)                0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[1].u_wrapper/test_red_sbk3[7] (hdsram256w512b_mbist_top_0)
+                                                                           0.00000    0.31367 r
+  u_weight_sram/g_bank[1].u_wrapper/test_red_sbk3[7] (net)
+                                                       0.00436             0.00000    0.31367 r
+  u_weight_sram/g_bank[1].u_wrapper/u_sram/repair3[127] (hdsram256w512btop)
+                                                                 0.01856   0.00000    0.31367 r
+  data arrival time                                                                   0.31367
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  u_weight_sram/g_bank[1].u_wrapper/u_sram/CK (hdsram256w512btop)          0.00000    0.25000 r
+  library hold time                                                        0.18000    0.43000
+  data required time                                                                  0.43000
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.43000
+  data arrival time                                                                  -0.31367
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.11633
+
+
+  Startpoint: repair_config_reg[4]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: u_weight_sram/g_bank[0].u_wrapper/u_sram
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_0   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_0 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_2   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_1 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_3   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_2 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_3 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_4 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_5 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_6 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_7 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_5   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  hdsram256w512b_mbist_top_1
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroWeightSRAM    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  repair_config_reg[4]/CP (DFCNQD1BWP30P140HVT)                  0.10000   0.00000    0.20000 r
+  repair_config_reg[4]/Q (DFCNQD1BWP30P140HVT)                   0.03030   0.10941    0.30941 r
+  repair_config[4] (net)                        8      0.00331             0.00000    0.30941 r
+  u_weight_sram/repair_config[4] (MacroWeightSRAM)                         0.00000    0.30941 r
+  u_weight_sram/repair_config[4] (net)                 0.00331             0.00000    0.30941 r
+  u_weight_sram/g_bank[0].u_wrapper/test_red_sbk0[4] (hdsram256w512b_mbist_top_1)
+                                                                           0.00000    0.30941 r
+  u_weight_sram/g_bank[0].u_wrapper/test_red_sbk0[4] (net)
+                                                       0.00331             0.00000    0.30941 r
+  u_weight_sram/g_bank[0].u_wrapper/U650/A1 (NR2D1BWP30P140HVT)  0.03030   0.00000    0.30941 r
+  u_weight_sram/g_bank[0].u_wrapper/U650/ZN (NR2D1BWP30P140HVT)  0.02429   0.02593    0.33533 f
+  u_weight_sram/g_bank[0].u_wrapper/repair0[15] (net)
+                                                2      0.00227             0.00000    0.33533 f
+  u_weight_sram/g_bank[0].u_wrapper/u_sram/repair0[15] (hdsram256w512btop)
+                                                                 0.01214   0.00000    0.33533 f
+  data arrival time                                                                   0.33533
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  u_weight_sram/g_bank[0].u_wrapper/u_sram/CK (hdsram256w512btop)          0.00000    0.25000 r
+  library hold time                                                        0.18000    0.43000
+  data required time                                                                  0.43000
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.43000
+  data arrival time                                                                  -0.33533
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.09467
+
+
+  Startpoint: repair_config_reg[12]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: u_weight_sram/g_bank[0].u_wrapper/u_sram
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_0   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_0 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_2   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_1 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_3   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_2 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_3 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_4 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_5 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_6 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_7 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_5   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  hdsram256w512b_mbist_top_1
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroWeightSRAM    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  repair_config_reg[12]/CP (DFCNQD1BWP30P140HVT)                 0.10000   0.00000    0.20000 r
+  repair_config_reg[12]/Q (DFCNQD1BWP30P140HVT)                  0.03030   0.10941    0.30941 r
+  repair_config[12] (net)                       8      0.00331             0.00000    0.30941 r
+  u_weight_sram/repair_config[12] (MacroWeightSRAM)                        0.00000    0.30941 r
+  u_weight_sram/repair_config[12] (net)                0.00331             0.00000    0.30941 r
+  u_weight_sram/g_bank[0].u_wrapper/test_red_sbk1[4] (hdsram256w512b_mbist_top_1)
+                                                                           0.00000    0.30941 r
+  u_weight_sram/g_bank[0].u_wrapper/test_red_sbk1[4] (net)
+                                                       0.00331             0.00000    0.30941 r
+  u_weight_sram/g_bank[0].u_wrapper/U644/A1 (NR2D1BWP30P140HVT)  0.03030   0.00000    0.30941 r
+  u_weight_sram/g_bank[0].u_wrapper/U644/ZN (NR2D1BWP30P140HVT)  0.02429   0.02593    0.33533 f
+  u_weight_sram/g_bank[0].u_wrapper/repair1[15] (net)
+                                                2      0.00227             0.00000    0.33533 f
+  u_weight_sram/g_bank[0].u_wrapper/u_sram/repair1[15] (hdsram256w512btop)
+                                                                 0.01214   0.00000    0.33533 f
+  data arrival time                                                                   0.33533
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  u_weight_sram/g_bank[0].u_wrapper/u_sram/CK (hdsram256w512btop)          0.00000    0.25000 r
+  library hold time                                                        0.18000    0.43000
+  data required time                                                                  0.43000
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.43000
+  data arrival time                                                                  -0.33533
+  ----------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                   -0.09467
+
+
+1

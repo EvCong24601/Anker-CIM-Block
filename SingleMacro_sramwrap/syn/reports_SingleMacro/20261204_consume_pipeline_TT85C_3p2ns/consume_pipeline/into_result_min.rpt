@@ -1,0 +1,401 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -input_pins
+        -nets
+        -max_paths 10
+        -transition_time
+        -capacitance
+Design : SingleMacro
+Version: U-2022.12
+Date   : Fri Dec  4 09:18:08 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v85c   Library: tcbn22ullbwp30p140hvttt0p8v85c
+Wire Load Model Mode: segmented
+
+  Startpoint: cim_odata_reg[17]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: cim_odata_reg[17]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  cim_odata_reg[17]/CP (DFCNQD1BWP30P140HVT)                     0.10000   0.00000    0.20000 r
+  cim_odata_reg[17]/Q (DFCNQD1BWP30P140HVT)                      0.00855   0.10168    0.30168 f
+  cim_odata[17] (net)                           2      0.00035             0.00000    0.30168 f
+  U5484/B2 (AO22D0BWP30P140HVT)                                  0.00855   0.00000    0.30168 f
+  U5484/Z (AO22D0BWP30P140HVT)                                   0.01206   0.03405    0.33574 f
+  n1419 (net)                                   1      0.00044             0.00000    0.33574 f
+  cim_odata_reg[17]/D (DFCNQD1BWP30P140HVT)                      0.01206   0.00000    0.33574 f
+  data arrival time                                                                   0.33574
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  cim_odata_reg[17]/CP (DFCNQD1BWP30P140HVT)                               0.00000    0.25000 r
+  library hold time                                                        0.04035    0.29035
+  data required time                                                                  0.29035
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.29035
+  data arrival time                                                                  -0.33574
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.04539
+
+
+  Startpoint: cim_odata_reg[35]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: cim_odata_reg[35]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_3   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  cim_odata_reg[35]/CP (DFCNQD1BWP30P140HVT)                     0.10000   0.00000    0.20000 r
+  cim_odata_reg[35]/Q (DFCNQD1BWP30P140HVT)                      0.00855   0.10168    0.30168 f
+  cim_odata[35] (net)                           2      0.00035             0.00000    0.30168 f
+  U5457/B2 (AO22D0BWP30P140HVT)                                  0.00855   0.00000    0.30168 f
+  U5457/Z (AO22D0BWP30P140HVT)                                   0.01206   0.03405    0.33574 f
+  n1401 (net)                                   1      0.00044             0.00000    0.33574 f
+  cim_odata_reg[35]/D (DFCNQD1BWP30P140HVT)                      0.01206   0.00000    0.33574 f
+  data arrival time                                                                   0.33574
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  cim_odata_reg[35]/CP (DFCNQD1BWP30P140HVT)                               0.00000    0.25000 r
+  library hold time                                                        0.04035    0.29035
+  data required time                                                                  0.29035
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.29035
+  data arrival time                                                                  -0.33574
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.04539
+
+
+  Startpoint: cim_odata_reg[53]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: cim_odata_reg[53]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_2   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  cim_odata_reg[53]/CP (DFCNQD1BWP30P140HVT)                     0.10000   0.00000    0.20000 r
+  cim_odata_reg[53]/Q (DFCNQD1BWP30P140HVT)                      0.00855   0.10168    0.30168 f
+  cim_odata[53] (net)                           2      0.00035             0.00000    0.30168 f
+  U5470/B2 (AO22D0BWP30P140HVT)                                  0.00855   0.00000    0.30168 f
+  U5470/Z (AO22D0BWP30P140HVT)                                   0.01206   0.03405    0.33574 f
+  n1383 (net)                                   1      0.00044             0.00000    0.33574 f
+  cim_odata_reg[53]/D (DFCNQD1BWP30P140HVT)                      0.01206   0.00000    0.33574 f
+  data arrival time                                                                   0.33574
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  cim_odata_reg[53]/CP (DFCNQD1BWP30P140HVT)                               0.00000    0.25000 r
+  library hold time                                                        0.04035    0.29035
+  data required time                                                                  0.29035
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.29035
+  data arrival time                                                                  -0.33574
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.04539
+
+
+  Startpoint: cim_odata_reg[71]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: cim_odata_reg[71]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_0   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  cim_odata_reg[71]/CP (DFCNQD1BWP30P140HVT)                     0.10000   0.00000    0.20000 r
+  cim_odata_reg[71]/Q (DFCNQD1BWP30P140HVT)                      0.00855   0.10168    0.30168 f
+  cim_odata[71] (net)                           2      0.00035             0.00000    0.30168 f
+  U5477/B2 (AO22D0BWP30P140HVT)                                  0.00855   0.00000    0.30168 f
+  U5477/Z (AO22D0BWP30P140HVT)                                   0.01206   0.03405    0.33574 f
+  n1365 (net)                                   1      0.00044             0.00000    0.33574 f
+  cim_odata_reg[71]/D (DFCNQD1BWP30P140HVT)                      0.01206   0.00000    0.33574 f
+  data arrival time                                                                   0.33574
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  cim_odata_reg[71]/CP (DFCNQD1BWP30P140HVT)                               0.00000    0.25000 r
+  library hold time                                                        0.04035    0.29035
+  data required time                                                                  0.29035
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.29035
+  data arrival time                                                                  -0.33574
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.04539
+
+
+  Startpoint: cim_odata_reg[0]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: cim_odata_reg[0]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  cim_odata_reg[0]/CP (DFCNQD1BWP30P140HVT)                      0.10000   0.00000    0.20000 r
+  cim_odata_reg[0]/Q (DFCNQD1BWP30P140HVT)                       0.00855   0.10168    0.30168 f
+  cim_odata[0] (net)                            2      0.00035             0.00000    0.30168 f
+  U5331/B2 (AO22D0BWP30P140HVT)                                  0.00855   0.00000    0.30168 f
+  U5331/Z (AO22D0BWP30P140HVT)                                   0.01216   0.03405    0.33574 f
+  n1436 (net)                                   1      0.00044             0.00000    0.33574 f
+  cim_odata_reg[0]/D (DFCNQD1BWP30P140HVT)                       0.01216   0.00000    0.33574 f
+  data arrival time                                                                   0.33574
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  cim_odata_reg[0]/CP (DFCNQD1BWP30P140HVT)                                0.00000    0.25000 r
+  library hold time                                                        0.04032    0.29032
+  data required time                                                                  0.29032
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.29032
+  data arrival time                                                                  -0.33574
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.04542
+
+
+  Startpoint: cim_odata_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: cim_odata_reg[1]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  cim_odata_reg[1]/CP (DFCNQD1BWP30P140HVT)                      0.10000   0.00000    0.20000 r
+  cim_odata_reg[1]/Q (DFCNQD1BWP30P140HVT)                       0.00855   0.10168    0.30168 f
+  cim_odata[1] (net)                            2      0.00035             0.00000    0.30168 f
+  U5335/B2 (AO22D0BWP30P140HVT)                                  0.00855   0.00000    0.30168 f
+  U5335/Z (AO22D0BWP30P140HVT)                                   0.01216   0.03405    0.33574 f
+  n1435 (net)                                   1      0.00044             0.00000    0.33574 f
+  cim_odata_reg[1]/D (DFCNQD1BWP30P140HVT)                       0.01216   0.00000    0.33574 f
+  data arrival time                                                                   0.33574
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  cim_odata_reg[1]/CP (DFCNQD1BWP30P140HVT)                                0.00000    0.25000 r
+  library hold time                                                        0.04032    0.29032
+  data required time                                                                  0.29032
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.29032
+  data arrival time                                                                  -0.33574
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.04542
+
+
+  Startpoint: cim_odata_reg[2]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: cim_odata_reg[2]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  cim_odata_reg[2]/CP (DFCNQD1BWP30P140HVT)                      0.10000   0.00000    0.20000 r
+  cim_odata_reg[2]/Q (DFCNQD1BWP30P140HVT)                       0.00855   0.10168    0.30168 f
+  cim_odata[2] (net)                            2      0.00035             0.00000    0.30168 f
+  U5336/B2 (AO22D0BWP30P140HVT)                                  0.00855   0.00000    0.30168 f
+  U5336/Z (AO22D0BWP30P140HVT)                                   0.01216   0.03405    0.33574 f
+  n1434 (net)                                   1      0.00044             0.00000    0.33574 f
+  cim_odata_reg[2]/D (DFCNQD1BWP30P140HVT)                       0.01216   0.00000    0.33574 f
+  data arrival time                                                                   0.33574
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  cim_odata_reg[2]/CP (DFCNQD1BWP30P140HVT)                                0.00000    0.25000 r
+  library hold time                                                        0.04032    0.29032
+  data required time                                                                  0.29032
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.29032
+  data arrival time                                                                  -0.33574
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.04542
+
+
+  Startpoint: cim_odata_reg[3]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: cim_odata_reg[3]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  cim_odata_reg[3]/CP (DFCNQD1BWP30P140HVT)                      0.10000   0.00000    0.20000 r
+  cim_odata_reg[3]/Q (DFCNQD1BWP30P140HVT)                       0.00855   0.10168    0.30168 f
+  cim_odata[3] (net)                            2      0.00035             0.00000    0.30168 f
+  U5372/B2 (AO22D0BWP30P140HVT)                                  0.00855   0.00000    0.30168 f
+  U5372/Z (AO22D0BWP30P140HVT)                                   0.01216   0.03405    0.33574 f
+  n1433 (net)                                   1      0.00044             0.00000    0.33574 f
+  cim_odata_reg[3]/D (DFCNQD1BWP30P140HVT)                       0.01216   0.00000    0.33574 f
+  data arrival time                                                                   0.33574
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  cim_odata_reg[3]/CP (DFCNQD1BWP30P140HVT)                                0.00000    0.25000 r
+  library hold time                                                        0.04032    0.29032
+  data required time                                                                  0.29032
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.29032
+  data arrival time                                                                  -0.33574
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.04542
+
+
+  Startpoint: cim_odata_reg[4]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: cim_odata_reg[4]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  cim_odata_reg[4]/CP (DFCNQD1BWP30P140HVT)                      0.10000   0.00000    0.20000 r
+  cim_odata_reg[4]/Q (DFCNQD1BWP30P140HVT)                       0.00855   0.10168    0.30168 f
+  cim_odata[4] (net)                            2      0.00035             0.00000    0.30168 f
+  U5382/B2 (AO22D0BWP30P140HVT)                                  0.00855   0.00000    0.30168 f
+  U5382/Z (AO22D0BWP30P140HVT)                                   0.01216   0.03405    0.33574 f
+  n1432 (net)                                   1      0.00044             0.00000    0.33574 f
+  cim_odata_reg[4]/D (DFCNQD1BWP30P140HVT)                       0.01216   0.00000    0.33574 f
+  data arrival time                                                                   0.33574
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  cim_odata_reg[4]/CP (DFCNQD1BWP30P140HVT)                                0.00000    0.25000 r
+  library hold time                                                        0.04032    0.29032
+  data required time                                                                  0.29032
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.29032
+  data arrival time                                                                  -0.33574
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.04542
+
+
+  Startpoint: cim_odata_reg[5]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: cim_odata_reg[5]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  cim_odata_reg[5]/CP (DFCNQD1BWP30P140HVT)                      0.10000   0.00000    0.20000 r
+  cim_odata_reg[5]/Q (DFCNQD1BWP30P140HVT)                       0.00855   0.10168    0.30168 f
+  cim_odata[5] (net)                            2      0.00035             0.00000    0.30168 f
+  U5397/B2 (AO22D0BWP30P140HVT)                                  0.00855   0.00000    0.30168 f
+  U5397/Z (AO22D0BWP30P140HVT)                                   0.01216   0.03405    0.33574 f
+  n1431 (net)                                   1      0.00044             0.00000    0.33574 f
+  cim_odata_reg[5]/D (DFCNQD1BWP30P140HVT)                       0.01216   0.00000    0.33574 f
+  data arrival time                                                                   0.33574
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  cim_odata_reg[5]/CP (DFCNQD1BWP30P140HVT)                                0.00000    0.25000 r
+  library hold time                                                        0.04032    0.29032
+  data required time                                                                  0.29032
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.29032
+  data arrival time                                                                  -0.33574
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.04542
+
+
+1

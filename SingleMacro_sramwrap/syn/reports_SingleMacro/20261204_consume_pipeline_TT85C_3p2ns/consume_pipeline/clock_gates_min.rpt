@@ -1,0 +1,447 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -input_pins
+        -nets
+        -max_paths 10
+        -transition_time
+        -capacitance
+Design : SingleMacro
+Version: U-2022.12
+Date   : Fri Dec  4 09:18:08 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v85c   Library: tcbn22ullbwp30p140hvttt0p8v85c
+Wire Load Model Mode: segmented
+
+  Startpoint: consume_in_reg[0]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: g_oc[0].u_csa_clock_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroW8MainOC_3    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_3 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  consume_in_reg[0]/CP (DFCNQD1BWP30P140HVT)                     0.10000   0.00000    0.20000 r
+  consume_in_reg[0]/Q (DFCNQD1BWP30P140HVT)                      0.01724   0.10801    0.30801 f
+  consume_in[0] (net)                           4      0.00172             0.00000    0.30801 f
+  g_oc[0].u_csa_clock_gate/enable (MacroClockGate_1_3)                     0.00000    0.30801 f
+  g_oc[0].u_csa_clock_gate/enable (net)                0.00172             0.00000    0.30801 f
+  g_oc[0].u_csa_clock_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)      0.01724   0.00000    0.30801 f
+  data arrival time                                                                   0.30801
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  g_oc[0].u_csa_clock_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)               0.00000    0.25000 r
+  clock gating hold time                                                   0.00202    0.25202
+  data required time                                                                  0.25202
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.25202
+  data arrival time                                                                  -0.30801
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.05599
+
+
+  Startpoint: cim_odata_valid_reg
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: g_icg.u_clock_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  cim_odata_valid_reg/CP (DFCNQD1BWP30P140HVT)                   0.10000   0.00000    0.20000 r
+  cim_odata_valid_reg/Q (DFCNQD1BWP30P140HVT)                    0.01191   0.09547    0.29547 r
+  cim_odata_valid (net)                         2      0.00036             0.00000    0.29547 r
+  U7792/A1 (IND4D2BWP30P140HVT)                                  0.01191   0.00000    0.29547 r
+  U7792/ZN (IND4D2BWP30P140HVT)                                  0.01914   0.02903    0.32450 r
+  clock_active (net)                            1      0.00045             0.00000    0.32450 r
+  g_icg.u_clock_gate/enable (MacroClockGate_6)                             0.00000    0.32450 r
+  g_icg.u_clock_gate/enable (net)                      0.00045             0.00000    0.32450 r
+  g_icg.u_clock_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)            0.01914   0.00000    0.32450 r
+  data arrival time                                                                   0.32450
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  g_icg.u_clock_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)                     0.00000    0.25000 r
+  clock gating hold time                                                  -0.01196    0.23804
+  data required time                                                                  0.23804
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.23804
+  data arrival time                                                                  -0.32450
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.08646
+
+
+  Startpoint: consume_csa_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: g_oc[1].g_result_icg.u_clock_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_3   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  consume_csa_reg[1]/CP (DFCNQD1BWP30P140HVT)                    0.10000   0.00000    0.20000 r
+  consume_csa_reg[1]/Q (DFCNQD1BWP30P140HVT)                     0.05539   0.12986    0.32986 f
+  consume_csa[1] (net)                         20      0.00721             0.00000    0.32986 f
+  g_oc[1].g_result_icg.u_clock_gate/enable (MacroClockGate_3)              0.00000    0.32986 f
+  g_oc[1].g_result_icg.u_clock_gate/enable (net)       0.00721             0.00000    0.32986 f
+  g_oc[1].g_result_icg.u_clock_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)
+                                                                 0.05539   0.00000    0.32986 f
+  data arrival time                                                                   0.32986
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  g_oc[1].g_result_icg.u_clock_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)      0.00000    0.25000 r
+  clock gating hold time                                                  -0.00671    0.24329
+  data required time                                                                  0.24329
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.24329
+  data arrival time                                                                  -0.32986
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.08657
+
+
+  Startpoint: consume_csa_reg[2]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: g_oc[2].g_result_icg.u_clock_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_2   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  consume_csa_reg[2]/CP (DFCNQD1BWP30P140HVT)                    0.10000   0.00000    0.20000 r
+  consume_csa_reg[2]/Q (DFCNQD1BWP30P140HVT)                     0.05539   0.12986    0.32986 f
+  consume_csa[2] (net)                         20      0.00721             0.00000    0.32986 f
+  g_oc[2].g_result_icg.u_clock_gate/enable (MacroClockGate_2)              0.00000    0.32986 f
+  g_oc[2].g_result_icg.u_clock_gate/enable (net)       0.00721             0.00000    0.32986 f
+  g_oc[2].g_result_icg.u_clock_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)
+                                                                 0.05539   0.00000    0.32986 f
+  data arrival time                                                                   0.32986
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  g_oc[2].g_result_icg.u_clock_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)      0.00000    0.25000 r
+  clock gating hold time                                                  -0.00671    0.24329
+  data required time                                                                  0.24329
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.24329
+  data arrival time                                                                  -0.32986
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.08657
+
+
+  Startpoint: consume_csa_reg[3]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: g_oc[3].g_result_icg.u_clock_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_0   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  consume_csa_reg[3]/CP (DFCNQD1BWP30P140HVT)                    0.10000   0.00000    0.20000 r
+  consume_csa_reg[3]/Q (DFCNQD1BWP30P140HVT)                     0.05539   0.12986    0.32986 f
+  consume_csa[3] (net)                         20      0.00721             0.00000    0.32986 f
+  g_oc[3].g_result_icg.u_clock_gate/enable (MacroClockGate_0)              0.00000    0.32986 f
+  g_oc[3].g_result_icg.u_clock_gate/enable (net)       0.00721             0.00000    0.32986 f
+  g_oc[3].g_result_icg.u_clock_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)
+                                                                 0.05539   0.00000    0.32986 f
+  data arrival time                                                                   0.32986
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  g_oc[3].g_result_icg.u_clock_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)      0.00000    0.25000 r
+  clock gating hold time                                                  -0.00671    0.24329
+  data required time                                                                  0.24329
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.24329
+  data arrival time                                                                  -0.32986
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.08657
+
+
+  Startpoint: consume_csa_reg[0]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: g_oc[0].g_result_icg.u_clock_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_4   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  consume_csa_reg[0]/CP (DFCND1BWP30P140HVT)                     0.10000   0.00000    0.20000 r
+  consume_csa_reg[0]/Q (DFCND1BWP30P140HVT)                      0.05312   0.13315    0.33315 f
+  consume_csa[0] (net)                         19      0.00676             0.00000    0.33315 f
+  g_oc[0].g_result_icg.u_clock_gate/enable (MacroClockGate_4)              0.00000    0.33315 f
+  g_oc[0].g_result_icg.u_clock_gate/enable (net)       0.00676             0.00000    0.33315 f
+  g_oc[0].g_result_icg.u_clock_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)
+                                                                 0.05312   0.00000    0.33315 f
+  data arrival time                                                                   0.33315
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  g_oc[0].g_result_icg.u_clock_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)      0.00000    0.25000 r
+  clock gating hold time                                                  -0.00619    0.24381
+  data required time                                                                  0.24381
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.24381
+  data arrival time                                                                  -0.33315
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.08934
+
+
+  Startpoint: u_weight_sram/g_bank[1].u_wrapper/u_mbist/test_busy_reg
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: g_icg.u_memory_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SRAM_MBIST_0       ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SRAM_MBIST_1       ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  hdsram256w512b_mbist_top_0
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  hdsram256w512b_mbist_top_1
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroWeightSRAM    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_5   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  u_weight_sram/g_bank[1].u_wrapper/u_mbist/test_busy_reg/CP (DFCNQD1BWP30P140HVT)
+                                                                 0.10000   0.00000 #  0.20000 r
+  u_weight_sram/g_bank[1].u_wrapper/u_mbist/test_busy_reg/Q (DFCNQD1BWP30P140HVT)
+                                                                 0.01848   0.10129    0.30129 r
+  u_weight_sram/g_bank[1].u_wrapper/u_mbist/test_busy (net)
+                                                4      0.00143             0.00000    0.30129 r
+  u_weight_sram/g_bank[1].u_wrapper/u_mbist/test_busy (SRAM_MBIST_0)       0.00000    0.30129 r
+  u_weight_sram/g_bank[1].u_wrapper/test_busy (net)    0.00143             0.00000    0.30129 r
+  u_weight_sram/g_bank[1].u_wrapper/test_busy (hdsram256w512b_mbist_top_0)
+                                                                           0.00000    0.30129 r
+  u_weight_sram/busy[1] (net)                          0.00143             0.00000    0.30129 r
+  u_weight_sram/U19/A1 (OR2D1BWP30P140HVT)                       0.01848   0.00000    0.30129 r
+  u_weight_sram/U19/Z (OR2D1BWP30P140HVT)                        0.00916   0.02448    0.32577 r
+  u_weight_sram/mbist_busy (net)                2      0.00039             0.00000    0.32577 r
+  u_weight_sram/mbist_busy (MacroWeightSRAM)                               0.00000    0.32577 r
+  mbist_busy (net)                                     0.00039             0.00000    0.32577 r
+  U7791/A2 (OR4D1BWP30P140HVT)                                   0.00916   0.00000    0.32577 r
+  U7791/Z (OR4D1BWP30P140HVT)                                    0.00991   0.02653    0.35231 r
+  memory_active (net)                           1      0.00045             0.00000    0.35231 r
+  g_icg.u_memory_gate/enable (MacroClockGate_5)                            0.00000    0.35231 r
+  g_icg.u_memory_gate/enable (net)                     0.00045             0.00000    0.35231 r
+  g_icg.u_memory_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)           0.00991   0.00000    0.35231 r
+  data arrival time                                                                   0.35231
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  g_icg.u_memory_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)                    0.00000    0.25000 r
+  clock gating hold time                                                  -0.01047    0.23953
+  data required time                                                                  0.23953
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.23953
+  data arrival time                                                                  -0.35231
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.11277
+
+
+  Startpoint: consume_in_reg[2]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: g_oc[2].u_csa_clock_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroFullWeightPairLUT_29
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroW8MainOC_1    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_1 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  consume_in_reg[2]/CP (DFCNQD1BWP30P140HVT)                     0.10000   0.00000    0.20000 r
+  consume_in_reg[2]/Q (DFCNQD1BWP30P140HVT)                      0.09612   0.14691    0.34691 r
+  consume_in[2] (net)                          34      0.01307             0.00000    0.34691 r
+  g_oc[2].u_csa_clock_gate/enable (MacroClockGate_1_1)                     0.00000    0.34691 r
+  g_oc[2].u_csa_clock_gate/enable (net)                0.01307             0.00000    0.34691 r
+  g_oc[2].u_csa_clock_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)      0.09612   0.00000    0.34691 r
+  data arrival time                                                                   0.34691
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  g_oc[2].u_csa_clock_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)               0.00000    0.25000 r
+  clock gating hold time                                                  -0.02022    0.22978
+  data required time                                                                  0.22978
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.22978
+  data arrival time                                                                  -0.34691
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.11714
+
+
+  Startpoint: consume_in_reg[3]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: g_oc[3].u_csa_clock_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_6   ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroFullWeightPairLUT_6
+                     ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroW8MainOC_0    ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  MacroClockGate_1_0 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  consume_in_reg[3]/CP (DFCNQD1BWP30P140HVT)                     0.10000   0.00000    0.20000 r
+  consume_in_reg[3]/Q (DFCNQD1BWP30P140HVT)                      0.09617   0.14694    0.34694 r
+  consume_in[3] (net)                          34      0.01308             0.00000    0.34694 r
+  g_oc[3].u_csa_clock_gate/enable (MacroClockGate_1_0)                     0.00000    0.34694 r
+  g_oc[3].u_csa_clock_gate/enable (net)                0.01308             0.00000    0.34694 r
+  g_oc[3].u_csa_clock_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)      0.09617   0.00000    0.34694 r
+  data arrival time                                                                   0.34694
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  g_oc[3].u_csa_clock_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)               0.00000    0.25000 r
+  clock gating hold time                                                  -0.02023    0.22977
+  data required time                                                                  0.22977
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.22977
+  data arrival time                                                                  -0.34694
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.11717
+
+
+  Startpoint: mode_w2_in_reg
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: u_mode_clock_gate/g_icg.u_icg
+            (gating element for clock clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_7 ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+  SingleMacro        ZeroWireload          tcbn22ullbwp30p140hvttt0p8v85c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  mode_w2_in_reg/CP (DFSND1BWP30P140HVT)                         0.10000   0.00000    0.20000 r
+  mode_w2_in_reg/QN (DFSND1BWP30P140HVT)                         0.06508   0.13698    0.33698 f
+  n3417 (net)                                   6      0.00848             0.00000    0.33698 f
+  U5436/B1 (IND2D1BWP30P140HVT)                                  0.06508   0.00000    0.33698 f
+  U5436/ZN (IND2D1BWP30P140HVT)                                  0.02051   0.03712    0.37411 r
+  n3222 (net)                                   5      0.00215             0.00000    0.37411 r
+  U5437/A2 (AOI21D1BWP30P140HVT)                                 0.02051   0.00000    0.37411 r
+  U5437/ZN (AOI21D1BWP30P140HVT)                                 0.02374   0.02479    0.39890 f
+  n3393 (net)                                   2      0.00085             0.00000    0.39890 f
+  U5438/B (AOI21D1BWP30P140HVT)                                  0.02374   0.00000    0.39890 f
+  U5438/ZN (AOI21D1BWP30P140HVT)                                 0.02453   0.02913    0.42803 r
+  n54 (net)                                     3      0.00130             0.00000    0.42803 r
+  u_mode_clock_gate/enable_BAR (MacroClockGate_1_7)                        0.00000    0.42803 r
+  u_mode_clock_gate/enable (net)                       0.00130             0.00000    0.42803 r
+  u_mode_clock_gate/U3/I (INVD1BWP30P140HVT)                     0.02453   0.00000    0.42803 r
+  u_mode_clock_gate/U3/ZN (INVD1BWP30P140HVT)                    0.01086   0.01439    0.44242 f
+  u_mode_clock_gate/n1 (net)                    1      0.00046             0.00000    0.44242 f
+  u_mode_clock_gate/g_icg.u_icg/E (CKLNQD8BWP30P140)             0.01086   0.00000    0.44242 f
+  data arrival time                                                                   0.44242
+
+  clock clock (rise edge)                                                  0.00000    0.00000
+  clock network delay (ideal)                                              0.20000    0.20000
+  clock uncertainty                                                        0.05000    0.25000
+  u_mode_clock_gate/g_icg.u_icg/CP (CKLNQD8BWP30P140)                      0.00000    0.25000 r
+  clock gating hold time                                                   0.00348    0.25348
+  data required time                                                                  0.25348
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                  0.25348
+  data arrival time                                                                  -0.44242
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                         0.18895
+
+
+1
