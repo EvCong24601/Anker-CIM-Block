@@ -99,7 +99,7 @@ module tb_hdsram256w512b_mbist_top #(
         if (dut.u_mbist.testMemory && dut.u_mbist.test_ren)
             $display("READ t=%0t case=%0d addr=%0d step=%0d dout=%h exp=%h err=%h", $time,
                      dut.u_mbist.case_id, dut.u_mbist.address, dut.u_mbist.step,
-                     dut.u_sram.DOUT, dut.u_mbist.expected_data, dut.u_mbist.compare_error);
+                     dut.u_sram.DOUT, dut.u_mbist.compare_expected_data, dut.u_mbist.compare_error);
         if (dut.u_mbist.testMemory && dut.u_mbist.test_wen)
             $display("WRITE t=%0t case=%0d addr=%0d step=%0d din=%h", $time,
                      dut.u_mbist.case_id, dut.u_mbist.address, dut.u_mbist.step,
