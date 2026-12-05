@@ -6,9 +6,9 @@
 module tb_ClusterMbistSerial #(parameter bit USE_CLOCK_GATING = 1);
   import cluster_pkg::*;
 
-  // The v3 controller waits for DOUT before each read comparison.
-  localparam int MBIST_MIN_CYCLES = 14000;
-  localparam int MBIST_TIMEOUT_CYCLES = 16000;
+  // The pipelined comparisons overlap the next SRAM operation.
+  localparam int MBIST_MIN_CYCLES = 9400;
+  localparam int MBIST_TIMEOUT_CYCLES = 9600;
 
   logic clock = 0, reset_n = 0;
   always #5 clock = !clock;

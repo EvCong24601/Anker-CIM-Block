@@ -220,7 +220,9 @@ initial begin : stimulus
   #1;
   if (sram_rdata !== reference_memory[254]) $fatal(1, "TB: SRAM read changed before its sampling edge");
   @(posedge clock);
-  #(0.8ns - 1ps);
+  #0.4ns;
+  sram_raddr = 8'd254;  // Change live pins after sampling and before DOUT updates.
+  #(0.4ns - 1ps);
   if (sram_rdata !== reference_memory[254]) $fatal(1, "TB: SRAM read changed before its clock-to-output delay");
   #2ps;
   if (sram_rdata !== reference_memory[255]) $fatal(1, "TB: synchronous back-to-back read mismatch");
