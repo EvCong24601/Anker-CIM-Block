@@ -30,8 +30,12 @@ if {[info exists ::env(CLUSTER_SINGLE_MACRO_NETLIST)]} {
         error "CLUSTER_SINGLE_MACRO_NETLIST must be an absolute path"
     }
 } else {
-    set single_macro_netlist [file join $SINGLE_MACRO_PATH syn syn_files_SingleMacro \
-        20261202_134919_312p5MHz_22nmHVT_TT85C_sramwrap SingleMacro.syn.v]
+    set single_macro_netlist [file join $SYN_ROOT_PATH work_0 defaults SingleMacro.syn.v]
+    # FICS maintains this default outside Git. Fresh checkouts use the archived TT85 netlist.
+    if {![file exists $single_macro_netlist]} {
+        set single_macro_netlist [file join $SINGLE_MACRO_PATH syn syn_files_SingleMacro \
+            20261202_134919_312p5MHz_22nmHVT_TT85C_sramwrap SingleMacro.syn.v]
+    }
 }
 
 foreach path [concat $cluster_target_dbs $cluster_link_dbs [list $single_macro_netlist]] {
