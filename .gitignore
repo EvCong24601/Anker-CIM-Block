@@ -13,9 +13,11 @@
 
 **/__pycache__/
 
-# Cluster synthesis keeps source scripts, SDC and logs. Generated run data stays local.
+# Keep scripts, logs, and selected mapped releases. Other DC run data stays local.
 /syn/*
 !/syn/synopsys_dc.setup
+!/syn/mixed_vt_dc.setup
+!/syn/artifacts/
 !/syn/script/
 !/syn/log/
 /syn/script/*

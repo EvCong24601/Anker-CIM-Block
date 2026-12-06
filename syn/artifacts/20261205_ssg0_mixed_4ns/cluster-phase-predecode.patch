@@ -1,0 +1,111 @@
+diff --git a/RTL/cluster/rtl/cluster_top.sv b/RTL/cluster/rtl/cluster_top.sv
+index 3fe2a67..71beb24 100644
+--- a/RTL/cluster/rtl/cluster_top.sv
++++ b/RTL/cluster/rtl/cluster_top.sv
+@@ -375,6 +375,8 @@ module cluster_top #(
+   wire [671:0] tap_data[0:2];
+   wire [2:0] tap_writes_psum;
+   logic [2:0] tap_ws_fuse_q;
++  logic [3:0] tap_shift_q[0:2], tmp_shift_q[0:2];
++  logic [3:0] capture_shift_sel[0:31], tmp_shift_sel[0:31];
+   always_comb begin
+     tap_tag[0] = macro_tag;
+     tap_tag[1] = red1_tag;
+@@ -556,10 +558,12 @@ module cluster_top #(
+     red2_tag = expand_meta(pipe_meta[4]);
+     for (int l = 0; l < 32; l++) begin
+       tmp_tag[l] = '0;
++      tmp_shift_sel[l] = 4'b0001;
+       raw_context[l] = 0;
+       for (int path = 0; path < 3; path++) begin
+         if (tmp_path_valid[path] && tmp_path_lanes[path][l]) begin
+           tmp_tag[l] = expand_meta(tmp_path_meta[path]);
++          tmp_shift_sel[l] = tmp_shift_q[path];
+           raw_context[l] = int'(tmp_path_meta[path].ctx);
+         end
+         if (psum_path_valid[path] && raw_path_lanes[path][l])
+@@ -787,6 +791,7 @@ module cluster_top #(
+     capture_ws_fuse = '0;
+     for (int l = 0; l < 32; l++) begin
+       capture_tag[l]  = '0;
++      capture_shift_sel[l] = 4'b0001;
+       capture_data[l] = 0;
+     end
+     for (int path = 0; path < 3; path++)
+@@ -796,6 +801,7 @@ module cluster_top #(
+         capture_valid[l] = 1;
+         capture_ws_fuse[l] = tap_ws_fuse_q[path];
+         capture_tag[l]   = tap_tag[path];
++        capture_shift_sel[l] = tap_shift_q[path];
+         capture_data[l]  = longint'($signed(tap_data[path][21*l+:21]));
+       end
+   end
+@@ -840,9 +846,24 @@ module cluster_top #(
+     wire tap_last_phase = tap_tag[path].ph == int'(tap_tag[path].cfg.last_phase);
+     // The tag advances into this tap on the same edge as its route mask.
+     always_ff @(posedge clock or negedge reset_n)
+-      if (!reset_n) tap_ws_fuse_q[path] <= 1'b0;
+-      else tap_ws_fuse_q[path] <= pipe_meta[path+1].cfg.accum_mode != 2 &&
+-                                  pipe_meta[path+1].ph != 0;
++      if (!reset_n) begin
++        tap_ws_fuse_q[path] <= 1'b0;
++        tap_shift_q[path] <= 4'b0001;
++      end else begin
++        tap_ws_fuse_q[path] <= pipe_meta[path+1].cfg.accum_mode != 2 &&
++                              pipe_meta[path+1].ph != 0;
++        tap_shift_q[path] <= 4'b0001 << pipe_meta[path+1].ph;
++      end
++`ifndef SYNTHESIS
++    always @(posedge clock) begin
++      if (reset_n && tap_valid[path] &&
++          tap_shift_q[path] !== (4'b0001 << tap_tag[path].ph))
++        $fatal(1, "tap shift phase misaligned path=%0d", path);
++      if (reset_n && tmp_path_valid[path] &&
++          tmp_shift_q[path] !== (4'b0001 << tmp_path_meta[path].ph))
++        $fatal(1, "tmp shift phase misaligned path=%0d", path);
++    end
++`endif
+     assign tap_writes_psum[path] = tap_is_as || (tap_tag[path].cfg.accum_mode == 1 && tap_last_phase);
+     assign tmp_meta_req = tap_valid[path] && (|tap_mask[path]);
+     assign raw_meta_req = tmp_path_valid[path] && tmp_write_q[path] && tmp_done_q[path];
+@@ -875,6 +896,7 @@ module cluster_top #(
+       if (!reset_n) begin
+         tmp_path_meta[path] <= '0;
+         tmp_path_lanes[path] <= '0;
++        tmp_shift_q[path] <= 4'b0001;
+         tmp_as_q[path] <= 0;
+         tmp_fuse_q[path] <= 0;
+         tmp_acc_q[path] <= 0;
+@@ -883,6 +905,7 @@ module cluster_top #(
+       end else if (tmp_meta_req) begin
+         tmp_path_meta[path] <= compact_tag(tap_tag[path]);
+         tmp_path_lanes[path] <= tap_mask[path];
++        tmp_shift_q[path] <= tap_shift_q[path];
+         tmp_as_q[path] <= tap_is_as;
+         tmp_fuse_q[path] <= tap_is_as && !tap_first_phase;
+         tmp_acc_q[path] <= tap_writes_psum[path] && !tap_tag[path].first_tile &&
+@@ -974,7 +997,7 @@ module cluster_top #(
+     for (int l = 0; l < 32; l++) begin
+       longint signed shift_data;
+       longint signed tmp_operand;
+-      logic [1:0] shift_phase;
++      logic [3:0] shift_sel;
+       logic signed [31:0] psum_history;
+       logic select_tmp_a, select_shift;
+       psum_history = '0;
+@@ -986,10 +1009,13 @@ module cluster_top #(
+       tmp_operand = longint'($signed(tmp_result[l]));
+       shift_data = (tmp_operand & {64{select_shift && tmp_as_lane[l]}}) |
+                    (capture_data[l] & {64{select_shift && !tmp_as_lane[l]}});
+-      shift_phase = tmp_as_lane[l] ? 2'(tmp_tag[l].ph) : 2'(capture_tag[l].ph);
++      shift_sel = tmp_as_lane[l] ? tmp_shift_sel[l] : capture_shift_sel[l];
+       shared_add_a[l] = longint'($signed(psum_history)) | (tmp_operand & {64{select_tmp_a}});
+       shared_add_b[l] = (tmp_operand & {64{acc_enable[l]}}) |
+-                        (shift_data <<< {shift_phase, 2'b00});
++                        (shift_data & {64{shift_sel[0]}}) |
++                        ((shift_data <<< 4) & {64{shift_sel[1]}}) |
++                        ((shift_data <<< 8) & {64{shift_sel[2]}}) |
++                        ((shift_data <<< 12) & {64{shift_sel[3]}});
+     end
+   end
+   // ===== 11. Main pipeline state machine =====

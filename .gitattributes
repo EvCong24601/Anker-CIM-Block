@@ -1,3 +1,13 @@
 # Preserve the exact bytes of the supplied v2 models on Windows checkouts.
 /RTL/macro/rtl/hdsram256w512btop.sv -text
 /RTL/macro/rtl/hdsram256w512b_mbist_top.sv -text
+
+# Preserve DC output bytes for the release SHA-256 checks.
+/syn/artifacts/**/* text eol=lf
+/syn/artifacts/**/*.syn.v -text -diff
+/syn/artifacts/**/*.sdc -text
+/syn/mixed_vt_dc.setup text eol=lf
+/syn/script/*_ssg0_* text eol=lf
+/syn/script/run_mixed_vt.sh text eol=lf
+/pt/script/cluster_mixed_vt_*.tcl text eol=lf
+/ptpx/cluster_mixed_vt_power.tcl text eol=lf

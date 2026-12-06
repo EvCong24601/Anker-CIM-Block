@@ -52,3 +52,7 @@ Command 为 102 bit，最低位为 `cim_signed_en`，每个任务握手一次。
 [文档入口](docs/README.md) · [VCS 仿真](vcs-rtl/README.md) · [Macro 规格](RTL/macro/README.md)
 
 [总体控制切换 README](docs/Cluster_Control_Switching_README.md) · [case 切换与 bubble 详细表](docs/Cluster_Control_Switching_README.md#switch-cases)
+
+## Cluster 混合 VT 综合与分析
+
+2026 年 12 月 5 日的 250 MHz 混合 VT 版本包含 Cluster、SingleMacro 的 DC 网表和对应 SDC，以及 DC、PrimeTime、PTPX 运行入口。[网表、校验值与复跑说明](syn/artifacts/20261205_ssg0_mixed_4ns/README.md)
