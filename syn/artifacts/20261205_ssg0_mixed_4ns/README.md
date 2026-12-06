@@ -21,6 +21,8 @@ bash "$repo/syn/script/run_mixed_vt.sh" /scratch/wcwu/anker/mixed_vt_4ns_new
 
 ## PrimeTime 和 PTPX
 
+双角 W8A8 的 [DC、STA、PTPX 报告和最终功耗表](reports/README.md) 与[带 SDF 的门级 testbench 和 Makefile](../../../vcs-syn/w8a8_sdf/README.md) 均随此网表归档。
+
 在加载 PrimeTime 2022.12 后，从各自独立的输出目录运行。先在 Git checkout 内设置 `repo=$(git rev-parse --show-toplevel)`。以下入口接受 `POWER_CORNER=tt0p8v85c` 或 `POWER_CORNER=ssg0p72v0c`，默认读取本目录的归档产物。设置 `CLUSTER_MAPPED_DIR` 可改用复跑产生的配套网表和 SDC。
 
 ```bash

@@ -1,0 +1,85 @@
+Information: Updating design information... (UID-85)
+Warning: Design 'SingleMacro' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : qor
+Design : SingleMacro
+Version: U-2022.12
+Date   : Sat Dec  5 18:34:11 2026
+****************************************
+
+
+  Timing Path Group 'clock'
+  -----------------------------------
+  Levels of Logic:              39.00
+  Critical Path Length:          3.84
+  Critical Path Slack:           0.00
+  Critical Path Clk Period:      4.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:         -0.02
+  Total Hold Violation:         -0.13
+  No. of Hold Violations:        8.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:       2080
+  Hierarchical Port Count:      58317
+  Leaf Cell Count:              54075
+  Buf/Inv Cell Count:            9450
+  Buf Cell Count:                 198
+  Inv Cell Count:                9252
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:     52002
+  Sequential Cell Count:         2073
+  Macro Count:                      2
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    33765.479880
+  Noncombinational Area:  4658.597781
+  Buf/Inv Area:           2429.784035
+  Total Buffer Area:            79.13
+  Total Inverter Area:        2350.66
+  Macro/Black Box Area:  70000.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:            108424.077661
+  Design Area:          108424.077661
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:         59510
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: boltzmann01.fics.internal
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    4.72
+  Logic Optimization:                302.90
+  Mapping Optimization:              435.20
+  -----------------------------------------
+  Overall Compile Time:             1166.99
+  Overall Compile Wall Clock Time:   437.67
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.02  TNS: 0.13  Number of Violating Paths: 8
+
+  --------------------------------------------------------------------
+
+
+1

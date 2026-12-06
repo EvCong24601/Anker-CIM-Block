@@ -1,0 +1,23 @@
+Warning: The trip points for the library named hdsram256w512btop_tt_scalar differ from those in the library named tcbn22ullbwp30p140hvtssg0p72v0c. (TIM-164)
+Information: Updating graph... (UID-83)
+Warning: Design 'cluster_top' contains 23 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : clocks
+Design : cluster_top
+Version: U-2022.12
+Date   : Sat Dec  5 18:43:44 2026
+****************************************
+
+Attributes:
+    d - dont_touch_network
+    f - fix_hold
+    p - propagated_clock
+    G - generated_clock
+    g - lib_generated_clock
+
+Clock          Period   Waveform            Attrs     Sources
+--------------------------------------------------------------------------------
+clock            4.00   {0 2}                         {clock}
+--------------------------------------------------------------------------------
+1

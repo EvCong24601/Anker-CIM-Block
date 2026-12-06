@@ -1,0 +1,83 @@
+ 
+****************************************
+Report : qor
+Design : cluster_top
+Version: U-2022.12
+Date   : Sat Dec  5 19:18:13 2026
+****************************************
+
+
+  Timing Path Group 'clock'
+  -----------------------------------
+  Levels of Logic:              39.00
+  Critical Path Length:          3.84
+  Critical Path Slack:           0.00
+  Critical Path Clk Period:      4.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:         -0.47
+  Total Hold Violation:        -73.24
+  No. of Hold Violations:      224.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:      16877
+  Hierarchical Port Count:     495641
+  Leaf Cell Count:             552236
+  Buf/Inv Cell Count:           83227
+  Buf Cell Count:                1957
+  Inv Cell Count:               81270
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:    511568
+  Sequential Cell Count:        40668
+  Macro Count:                     16
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:   328873.355283
+  Noncombinational Area: 92019.433557
+  Buf/Inv Area:          21440.412306
+  Total Buffer Area:           794.30
+  Total Inverter Area:       20646.11
+  Macro/Black Box Area: 560000.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:            980892.788840
+  Design Area:          980892.788840
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:        594636
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: boltzmann01.fics.internal
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                   98.33
+  Logic Optimization:                524.36
+  Mapping Optimization:              790.21
+  -----------------------------------------
+  Overall Compile Time:             3148.82
+  Overall Compile Wall Clock Time:  1789.43
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.47  TNS: 73.24  Number of Violating Paths: 224
+
+  --------------------------------------------------------------------
+
+
+1

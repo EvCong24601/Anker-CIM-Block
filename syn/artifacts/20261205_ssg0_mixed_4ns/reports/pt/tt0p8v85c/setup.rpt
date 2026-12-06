@@ -1,0 +1,1271 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-input_pins
+	-nets
+	-slack_lesser_than 100.00000
+	-max_paths 20
+	-sort_by slack
+Design : cluster_top
+Version: U-2022.12
+Date   : Sun Dec  6 00:53:52 2026
+****************************************
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: act_tiles_left_reg[7]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                            Fanout       Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clock (rise edge)                                    0.00000    0.00000
+  clock network delay (ideal)                                0.20000    0.20000
+  input external delay                                       2.80000    3.00000 r
+  cmd_valid_i (in)                                           0.00000    3.00000 r
+  cmd_valid_i (net)                                   3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                            0.00000    3.00000 r
+  U80369/ZN (ND2OPTIBD1BWP30P140)                            0.07536    3.07536 f
+  n122338 (net)                                      40 
+  U80630/I (INVD4BWP30P140)                                  0.00000    3.07536 f
+  U80630/ZN (INVD4BWP30P140)                                 0.08571    3.16106 r
+  n111214 (net)                                     141 
+  U80543/I (INVD1BWP30P140)                                  0.00000    3.16106 r
+  U80543/ZN (INVD1BWP30P140)                                 0.16433    3.32539 f
+  n110931 (net)                                      87 
+  U148996/A2 (ND2D0P7BWP30P140HVT)                           0.00000    3.32539 f
+  U148996/ZN (ND2D0P7BWP30P140HVT)                           0.07209    3.39748 r
+  n111187 (net)                                       3 
+  U84829/A1 (NR2OPTIBD1BWP30P140HVT)                         0.00000    3.39748 r
+  U84829/ZN (NR2OPTIBD1BWP30P140HVT)                         0.03007    3.42755 f
+  n111166 (net)                                       3 
+  U84816/A1 (ND2D0P7BWP30P140HVT)                            0.00000    3.42755 f
+  U84816/ZN (ND2D0P7BWP30P140HVT)                            0.01945    3.44700 r
+  n111169 (net)                                       2 
+  U149002/A1 (ND3D1BWP30P140HVT)                             0.00000    3.44700 r
+  U149002/ZN (ND3D1BWP30P140HVT)                             0.02061    3.46762 f
+  n111171 (net)                                       1 
+  U149003/B (OAI211D1BWP30P140HVT)                           0.00000    3.46762 f
+  U149003/ZN (OAI211D1BWP30P140HVT)                          0.03365    3.50127 r
+  n71696 (net)                                        1 
+  act_tiles_left_reg[7]/D (DFCNQD1BWP30P140HVT)              0.00000    3.50127 r
+  data arrival time                                                     3.50127
+
+  clock clock (rise edge)                                    4.00000    4.00000
+  clock network delay (ideal)                                0.20000    4.20000
+  clock reconvergence pessimism                              0.00000    4.20000
+  clock uncertainty                                         -0.12500    4.07500
+  act_tiles_left_reg[7]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                        -0.02147    4.05353
+  data required time                                                    4.05353
+  ------------------------------------------------------------------------------------
+  data required time                                                    4.05353
+  data arrival time                                                    -3.50127
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                           0.55226
+
+
+  Startpoint: sram_cs_en (input port clocked by clock)
+  Endpoint: g_macro[2].u_macro/u_weight_sram/g_bank[0].u_wrapper/u_sram
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                                                  Fanout       Incr       Path
+  --------------------------------------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                                          0.00000    0.00000
+  clock network delay (ideal)                                                                      0.20000    0.20000
+  input external delay                                                                             2.80000    3.00000 r
+  sram_cs_en (in)                                                                                  0.00000    3.00000 r
+  sram_cs_en (net)                                                                          3 
+  U80367/I (CKND1BWP30P140HVT)                                                                     0.00000    3.00000 r
+  U80367/ZN (CKND1BWP30P140HVT)                                                                    0.00798    3.00798 f
+  n91873 (net)                                                                              3 
+  U80559/A3 (NR3D0P7BWP30P140)                                                                     0.00000    3.00798 f
+  U80559/ZN (NR3D0P7BWP30P140)                                                                     0.02917    3.03715 r
+  regular_read (net)                                                                        5 
+  U90545/I (CKND1BWP30P140HVT)                                                                     0.00000    3.03715 r
+  U90545/ZN (CKND1BWP30P140HVT)                                                                    0.02393    3.06108 f
+  n91231 (net)                                                                              4 
+  U80771/A1 (NR2D1BWP30P140)                                                                       0.00000    3.06108 f
+  U80771/ZN (NR2D1BWP30P140)                                                                       0.02245    3.08353 r
+  n78629 (net)                                                                              5 
+  U80717/I (CKND1BWP30P140HVT)                                                                     0.00000    3.08353 r
+  U80717/ZN (CKND1BWP30P140HVT)                                                                    0.01417    3.09770 f
+  n75259 (net)                                                                              1 
+  U99657/A1 (NR2OPTIBD1BWP30P140HVT)                                                               0.00000    3.09770 f
+  U99657/ZN (NR2OPTIBD1BWP30P140HVT)                                                               0.05439    3.15209 r
+  n122805 (net)                                                                            16 
+  g_macro[2].u_macro/U5310/I (CKND1BWP30P140HVT)                                                   0.00000    3.15209 r
+  g_macro[2].u_macro/U5310/ZN (CKND1BWP30P140HVT)                                                  0.05971    3.21180 f
+  g_macro[2].u_macro/n2092 (net)                                                           15 
+  g_macro[2].u_macro/U5311/B (OAI21D0P7BWP30P140HVT)                                               0.00000    3.21180 f
+  g_macro[2].u_macro/U5311/ZN (OAI21D0P7BWP30P140HVT)                                              0.03907    3.25087 r
+  g_macro[2].u_macro/_0_net_ (net)                                                          4 
+  g_macro[2].u_macro/u_weight_sram/U24/A1 (INR2D1BWP30P140HVT)                                     0.00000    3.25087 r
+  g_macro[2].u_macro/u_weight_sram/U24/ZN (INR2D1BWP30P140HVT)                                     0.04699    3.29786 r
+  g_macro[2].u_macro/u_weight_sram/n14 (net)                                                4 
+  g_macro[2].u_macro/u_weight_sram/U3/B2 (AOI221D1BWP30P140HVT)                                    0.00000    3.29786 r
+  g_macro[2].u_macro/u_weight_sram/U3/ZN (AOI221D1BWP30P140HVT)                                    0.04296    3.34082 f
+  g_macro[2].u_macro/u_weight_sram/n5 (net)                                                 1 
+  g_macro[2].u_macro/u_weight_sram/g_bank[0].u_wrapper/U9/A2 (ND2D0P7BWP30P140HVT)                 0.00000    3.34082 f
+  g_macro[2].u_macro/u_weight_sram/g_bank[0].u_wrapper/U9/ZN (ND2D0P7BWP30P140HVT)                 0.02313    3.36395 r
+  g_macro[2].u_macro/u_weight_sram/g_bank[0].u_wrapper/n147 (net)                           1 
+  g_macro[2].u_macro/u_weight_sram/g_bank[0].u_wrapper/U8/B (OAI21D0P7BWP30P140HVT)                0.00000    3.36395 r
+  g_macro[2].u_macro/u_weight_sram/g_bank[0].u_wrapper/U8/ZN (OAI21D0P7BWP30P140HVT)               0.04567    3.40962 f
+  g_macro[2].u_macro/u_weight_sram/g_bank[0].u_wrapper/macro_cen (net)                      1 
+  g_macro[2].u_macro/u_weight_sram/g_bank[0].u_wrapper/u_sram/CEN (hdsram256w512btop)              0.00000    3.40962 f
+  data arrival time                                                                                           3.40962
+
+  clock clock (rise edge)                                                                          4.00000    4.00000
+  clock network delay (ideal)                                                                      0.20000    4.20000
+  clock reconvergence pessimism                                                                    0.00000    4.20000
+  clock uncertainty                                                                               -0.12500    4.07500
+  g_macro[2].u_macro/u_weight_sram/g_bank[0].u_wrapper/u_sram/CK (hdsram256w512btop)                          4.07500 r
+  library setup time                                                                              -0.10000    3.97500
+  data required time                                                                                          3.97500
+  --------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          3.97500
+  data arrival time                                                                                          -3.40962
+  --------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 0.56538
+
+
+  Startpoint: sram_cs_en (input port clocked by clock)
+  Endpoint: g_macro[2].u_macro/u_weight_sram/g_bank[1].u_wrapper/u_sram
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                                                  Fanout       Incr       Path
+  --------------------------------------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                                          0.00000    0.00000
+  clock network delay (ideal)                                                                      0.20000    0.20000
+  input external delay                                                                             2.80000    3.00000 r
+  sram_cs_en (in)                                                                                  0.00000    3.00000 r
+  sram_cs_en (net)                                                                          3 
+  U80367/I (CKND1BWP30P140HVT)                                                                     0.00000    3.00000 r
+  U80367/ZN (CKND1BWP30P140HVT)                                                                    0.00798    3.00798 f
+  n91873 (net)                                                                              3 
+  U80559/A3 (NR3D0P7BWP30P140)                                                                     0.00000    3.00798 f
+  U80559/ZN (NR3D0P7BWP30P140)                                                                     0.02917    3.03715 r
+  regular_read (net)                                                                        5 
+  U90545/I (CKND1BWP30P140HVT)                                                                     0.00000    3.03715 r
+  U90545/ZN (CKND1BWP30P140HVT)                                                                    0.02393    3.06108 f
+  n91231 (net)                                                                              4 
+  U80771/A1 (NR2D1BWP30P140)                                                                       0.00000    3.06108 f
+  U80771/ZN (NR2D1BWP30P140)                                                                       0.02245    3.08353 r
+  n78629 (net)                                                                              5 
+  U80717/I (CKND1BWP30P140HVT)                                                                     0.00000    3.08353 r
+  U80717/ZN (CKND1BWP30P140HVT)                                                                    0.01417    3.09770 f
+  n75259 (net)                                                                              1 
+  U99657/A1 (NR2OPTIBD1BWP30P140HVT)                                                               0.00000    3.09770 f
+  U99657/ZN (NR2OPTIBD1BWP30P140HVT)                                                               0.05439    3.15209 r
+  n122805 (net)                                                                            16 
+  g_macro[2].u_macro/U5310/I (CKND1BWP30P140HVT)                                                   0.00000    3.15209 r
+  g_macro[2].u_macro/U5310/ZN (CKND1BWP30P140HVT)                                                  0.05971    3.21180 f
+  g_macro[2].u_macro/n2092 (net)                                                           15 
+  g_macro[2].u_macro/U5311/B (OAI21D0P7BWP30P140HVT)                                               0.00000    3.21180 f
+  g_macro[2].u_macro/U5311/ZN (OAI21D0P7BWP30P140HVT)                                              0.03907    3.25087 r
+  g_macro[2].u_macro/_0_net_ (net)                                                          4 
+  g_macro[2].u_macro/u_weight_sram/U24/A1 (INR2D1BWP30P140HVT)                                     0.00000    3.25087 r
+  g_macro[2].u_macro/u_weight_sram/U24/ZN (INR2D1BWP30P140HVT)                                     0.04699    3.29786 r
+  g_macro[2].u_macro/u_weight_sram/n14 (net)                                                4 
+  g_macro[2].u_macro/u_weight_sram/U2/B2 (AOI221D1BWP30P140HVT)                                    0.00000    3.29786 r
+  g_macro[2].u_macro/u_weight_sram/U2/ZN (AOI221D1BWP30P140HVT)                                    0.04296    3.34082 f
+  g_macro[2].u_macro/u_weight_sram/n6 (net)                                                 1 
+  g_macro[2].u_macro/u_weight_sram/g_bank[1].u_wrapper/U9/A2 (ND2D0P7BWP30P140HVT)                 0.00000    3.34082 f
+  g_macro[2].u_macro/u_weight_sram/g_bank[1].u_wrapper/U9/ZN (ND2D0P7BWP30P140HVT)                 0.02313    3.36395 r
+  g_macro[2].u_macro/u_weight_sram/g_bank[1].u_wrapper/n148 (net)                           1 
+  g_macro[2].u_macro/u_weight_sram/g_bank[1].u_wrapper/U8/B (OAI21D0P7BWP30P140HVT)                0.00000    3.36395 r
+  g_macro[2].u_macro/u_weight_sram/g_bank[1].u_wrapper/U8/ZN (OAI21D0P7BWP30P140HVT)               0.04557    3.40951 f
+  g_macro[2].u_macro/u_weight_sram/g_bank[1].u_wrapper/macro_cen (net)                      1 
+  g_macro[2].u_macro/u_weight_sram/g_bank[1].u_wrapper/u_sram/CEN (hdsram256w512btop)              0.00000    3.40951 f
+  data arrival time                                                                                           3.40951
+
+  clock clock (rise edge)                                                                          4.00000    4.00000
+  clock network delay (ideal)                                                                      0.20000    4.20000
+  clock reconvergence pessimism                                                                    0.00000    4.20000
+  clock uncertainty                                                                               -0.12500    4.07500
+  g_macro[2].u_macro/u_weight_sram/g_bank[1].u_wrapper/u_sram/CK (hdsram256w512btop)                          4.07500 r
+  library setup time                                                                              -0.10000    3.97500
+  data required time                                                                                          3.97500
+  --------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          3.97500
+  data arrival time                                                                                          -3.40951
+  --------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 0.56549
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: reuse_left_reg[4]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                        Fanout       Incr       Path
+  --------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.00000    0.00000
+  clock network delay (ideal)                            0.20000    0.20000
+  input external delay                                   2.80000    3.00000 r
+  cmd_valid_i (in)                                       0.00000    3.00000 r
+  cmd_valid_i (net)                               3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                        0.00000    3.00000 r
+  U80369/ZN (ND2OPTIBD1BWP30P140)                        0.07536    3.07536 f
+  n122338 (net)                                  40 
+  U80630/I (INVD4BWP30P140)                              0.00000    3.07536 f
+  U80630/ZN (INVD4BWP30P140)                             0.08571    3.16106 r
+  n111214 (net)                                 141 
+  U80543/I (INVD1BWP30P140)                              0.00000    3.16106 r
+  U80543/ZN (INVD1BWP30P140)                             0.16433    3.32539 f
+  n110931 (net)                                  87 
+  U115231/A3 (ND3D1BWP30P140HVT)                         0.00000    3.32539 f
+  U115231/ZN (ND3D1BWP30P140HVT)                         0.09486    3.42025 r
+  n122359 (net)                                   6 
+  U84819/A2 (OAI21D0P7BWP30P140HVT)                      0.00000    3.42025 r
+  U84819/ZN (OAI21D0P7BWP30P140HVT)                      0.03476    3.45500 f
+  n111147 (net)                                   1 
+  U80570/B (AOI21D0P7BWP30P140HVT)                       0.00000    3.45500 f
+  U80570/ZN (AOI21D0P7BWP30P140HVT)                      0.03312    3.48813 r
+  n111150 (net)                                   1 
+  U148993/B (OAI211D1BWP30P140HVT)                       0.00000    3.48813 r
+  U148993/ZN (OAI211D1BWP30P140HVT)                      0.03206    3.52019 f
+  n71577 (net)                                    1 
+  reuse_left_reg[4]/D (DFCNQD1BWP30P140HVT)              0.00000    3.52019 f
+  data arrival time                                                 3.52019
+
+  clock clock (rise edge)                                4.00000    4.00000
+  clock network delay (ideal)                            0.20000    4.20000
+  clock reconvergence pessimism                          0.00000    4.20000
+  clock uncertainty                                     -0.12500    4.07500
+  reuse_left_reg[4]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                     0.01518    4.09018
+  data required time                                                4.09018
+  --------------------------------------------------------------------------------
+  data required time                                                4.09018
+  data arrival time                                                -3.52019
+  --------------------------------------------------------------------------------
+  slack (MET)                                                       0.56999
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: reuse_left_reg[5]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                        Fanout       Incr       Path
+  --------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.00000    0.00000
+  clock network delay (ideal)                            0.20000    0.20000
+  input external delay                                   2.80000    3.00000 f
+  cmd_valid_i (in)                                       0.00000    3.00000 f
+  cmd_valid_i (net)                               3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                        0.00000    3.00000 f
+  U80369/ZN (ND2OPTIBD1BWP30P140)                        0.05862    3.05862 r
+  n122338 (net)                                  40 
+  U80630/I (INVD4BWP30P140)                              0.00000    3.05862 r
+  U80630/ZN (INVD4BWP30P140)                             0.07495    3.13358 f
+  n111214 (net)                                 141 
+  U80543/I (INVD1BWP30P140)                              0.00000    3.13358 f
+  U80543/ZN (INVD1BWP30P140)                             0.16735    3.30093 r
+  n110931 (net)                                  87 
+  U115231/A3 (ND3D1BWP30P140HVT)                         0.00000    3.30093 r
+  U115231/ZN (ND3D1BWP30P140HVT)                         0.09142    3.39235 f
+  n122359 (net)                                   6 
+  U84955/A1 (NR2D0BWP30P140HVT)                          0.00000    3.39235 f
+  U84955/ZN (NR2D0BWP30P140HVT)                          0.03799    3.43034 r
+  n111189 (net)                                   1 
+  U149014/C (AOI211D1BWP30P140HVT)                       0.00000    3.43034 r
+  U149014/ZN (AOI211D1BWP30P140HVT)                      0.02764    3.45798 f
+  n111192 (net)                                   1 
+  U149016/B (OAI211D1BWP30P140HVT)                       0.00000    3.45798 f
+  U149016/ZN (OAI211D1BWP30P140HVT)                      0.02439    3.48237 r
+  n71576 (net)                                    1 
+  reuse_left_reg[5]/D (DFCNQD1BWP30P140HVT)              0.00000    3.48237 r
+  data arrival time                                                 3.48237
+
+  clock clock (rise edge)                                4.00000    4.00000
+  clock network delay (ideal)                            0.20000    4.20000
+  clock reconvergence pessimism                          0.00000    4.20000
+  clock uncertainty                                     -0.12500    4.07500
+  reuse_left_reg[5]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                    -0.01987    4.05513
+  data required time                                                4.05513
+  --------------------------------------------------------------------------------
+  data required time                                                4.05513
+  data arrival time                                                -3.48237
+  --------------------------------------------------------------------------------
+  slack (MET)                                                       0.57276
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: reuse_left_reg[1]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                        Fanout       Incr       Path
+  --------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.00000    0.00000
+  clock network delay (ideal)                            0.20000    0.20000
+  input external delay                                   2.80000    3.00000 r
+  cmd_valid_i (in)                                       0.00000    3.00000 r
+  cmd_valid_i (net)                               3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                        0.00000    3.00000 r
+  U80369/ZN (ND2OPTIBD1BWP30P140)                        0.07536    3.07536 f
+  n122338 (net)                                  40 
+  U80630/I (INVD4BWP30P140)                              0.00000    3.07536 f
+  U80630/ZN (INVD4BWP30P140)                             0.08571    3.16106 r
+  n111214 (net)                                 141 
+  U80543/I (INVD1BWP30P140)                              0.00000    3.16106 r
+  U80543/ZN (INVD1BWP30P140)                             0.16433    3.32539 f
+  n110931 (net)                                  87 
+  U115231/A3 (ND3D1BWP30P140HVT)                         0.00000    3.32539 f
+  U115231/ZN (ND3D1BWP30P140HVT)                         0.09486    3.42025 r
+  n122359 (net)                                   6 
+  U115234/A2 (OAI211D1BWP30P140HVT)                      0.00000    3.42025 r
+  U115234/ZN (OAI211D1BWP30P140HVT)                      0.03624    3.45649 f
+  n91278 (net)                                    1 
+  U80573/B (AOI21D0P7BWP30P140HVT)                       0.00000    3.45649 f
+  U80573/ZN (AOI21D0P7BWP30P140HVT)                      0.03309    3.48958 r
+  n91279 (net)                                    1 
+  U84768/B (IOA21D0BWP30P140HVT)                         0.00000    3.48958 r
+  U84768/ZN (IOA21D0BWP30P140HVT)                        0.01945    3.50903 f
+  n71581 (net)                                    1 
+  reuse_left_reg[1]/D (DFCNQD1BWP30P140HVT)              0.00000    3.50903 f
+  data arrival time                                                 3.50903
+
+  clock clock (rise edge)                                4.00000    4.00000
+  clock network delay (ideal)                            0.20000    4.20000
+  clock reconvergence pessimism                          0.00000    4.20000
+  clock uncertainty                                     -0.12500    4.07500
+  reuse_left_reg[1]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                     0.01932    4.09432
+  data required time                                                4.09432
+  --------------------------------------------------------------------------------
+  data required time                                                4.09432
+  data arrival time                                                -3.50903
+  --------------------------------------------------------------------------------
+  slack (MET)                                                       0.58529
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: context_address_reg[15][0]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                 Fanout       Incr       Path
+  -----------------------------------------------------------------------------------------
+  clock clock (rise edge)                                         0.00000    0.00000
+  clock network delay (ideal)                                     0.20000    0.20000
+  input external delay                                            2.80000    3.00000 r
+  cmd_valid_i (in)                                                0.00000    3.00000 r
+  cmd_valid_i (net)                                        3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                                 0.00000    3.00000 r
+  U80369/ZN (ND2OPTIBD1BWP30P140)                                 0.07536    3.07536 f
+  n122338 (net)                                           40 
+  U80630/I (INVD4BWP30P140)                                       0.00000    3.07536 f
+  U80630/ZN (INVD4BWP30P140)                                      0.08571    3.16106 r
+  n111214 (net)                                          141 
+  U80629/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.16106 r
+  U80629/ZN (ND2D0P7BWP30P140HVT)                                 0.03555    3.19661 f
+  n74230 (net)                                             2 
+  U80623/A1 (OAI22D0P7BWP30P140HVT)                               0.00000    3.19661 f
+  U80623/ZN (OAI22D0P7BWP30P140HVT)                               0.03066    3.22727 r
+  n75118 (net)                                             2 
+  U80619/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.22727 r
+  U80619/ZN (ND2D0P7BWP30P140HVT)                                 0.03313    3.26040 f
+  n78733 (net)                                             3 
+  U85175/A1 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.26040 f
+  U85175/ZN (NR2OPTIBD1BWP30P140HVT)                              0.02675    3.28715 r
+  n122365 (net)                                            3 
+  U80602/A2 (ND2D0P7BWP30P140HVT)                                 0.00000    3.28715 r
+  U80602/ZN (ND2D0P7BWP30P140HVT)                                 0.02703    3.31417 f
+  n122367 (net)                                            3 
+  U84994/A2 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.31417 f
+  U84994/ZN (NR2OPTIBD1BWP30P140HVT)                              0.03122    3.34539 r
+  n122366 (net)                                            4 
+  U84961/B1 (IND2D1BWP30P140HVT)                                  0.00000    3.34539 r
+  U84961/ZN (IND2D1BWP30P140HVT)                                  0.04439    3.38978 f
+  n78763 (net)                                             9 
+  U84898/I (CKND1BWP30P140HVT)                                    0.00000    3.38978 f
+  U84898/ZN (CKND1BWP30P140HVT)                                   0.03726    3.42704 r
+  n78764 (net)                                             8 
+  U104100/A1 (AO22D0BWP30P140HVT)                                 0.00000    3.42704 r
+  U104100/Z (AO22D0BWP30P140HVT)                                  0.04033    3.46737 r
+  n71558 (net)                                             1 
+  context_address_reg[15][0]/D (DFCNQD1BWP30P140HVT)              0.00000    3.46737 r
+  data arrival time                                                          3.46737
+
+  clock clock (rise edge)                                         4.00000    4.00000
+  clock network delay (ideal)                                     0.20000    4.20000
+  clock reconvergence pessimism                                   0.00000    4.20000
+  clock uncertainty                                              -0.12500    4.07500
+  context_address_reg[15][0]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                             -0.01610    4.05890
+  data required time                                                         4.05890
+  -----------------------------------------------------------------------------------------
+  data required time                                                         4.05890
+  data arrival time                                                         -3.46737
+  -----------------------------------------------------------------------------------------
+  slack (MET)                                                                0.59154
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: context_address_reg[15][7]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                 Fanout       Incr       Path
+  -----------------------------------------------------------------------------------------
+  clock clock (rise edge)                                         0.00000    0.00000
+  clock network delay (ideal)                                     0.20000    0.20000
+  input external delay                                            2.80000    3.00000 r
+  cmd_valid_i (in)                                                0.00000    3.00000 r
+  cmd_valid_i (net)                                        3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                                 0.00000    3.00000 r
+  U80369/ZN (ND2OPTIBD1BWP30P140)                                 0.07536    3.07536 f
+  n122338 (net)                                           40 
+  U80630/I (INVD4BWP30P140)                                       0.00000    3.07536 f
+  U80630/ZN (INVD4BWP30P140)                                      0.08571    3.16106 r
+  n111214 (net)                                          141 
+  U80629/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.16106 r
+  U80629/ZN (ND2D0P7BWP30P140HVT)                                 0.03555    3.19661 f
+  n74230 (net)                                             2 
+  U80623/A1 (OAI22D0P7BWP30P140HVT)                               0.00000    3.19661 f
+  U80623/ZN (OAI22D0P7BWP30P140HVT)                               0.03066    3.22727 r
+  n75118 (net)                                             2 
+  U80619/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.22727 r
+  U80619/ZN (ND2D0P7BWP30P140HVT)                                 0.03313    3.26040 f
+  n78733 (net)                                             3 
+  U85175/A1 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.26040 f
+  U85175/ZN (NR2OPTIBD1BWP30P140HVT)                              0.02675    3.28715 r
+  n122365 (net)                                            3 
+  U80602/A2 (ND2D0P7BWP30P140HVT)                                 0.00000    3.28715 r
+  U80602/ZN (ND2D0P7BWP30P140HVT)                                 0.02703    3.31417 f
+  n122367 (net)                                            3 
+  U84994/A2 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.31417 f
+  U84994/ZN (NR2OPTIBD1BWP30P140HVT)                              0.03122    3.34539 r
+  n122366 (net)                                            4 
+  U84961/B1 (IND2D1BWP30P140HVT)                                  0.00000    3.34539 r
+  U84961/ZN (IND2D1BWP30P140HVT)                                  0.04439    3.38978 f
+  n78763 (net)                                             9 
+  U84898/I (CKND1BWP30P140HVT)                                    0.00000    3.38978 f
+  U84898/ZN (CKND1BWP30P140HVT)                                   0.03726    3.42704 r
+  n78764 (net)                                             8 
+  U104102/A1 (AO22D0BWP30P140HVT)                                 0.00000    3.42704 r
+  U104102/Z (AO22D0BWP30P140HVT)                                  0.04033    3.46737 r
+  n71557 (net)                                             1 
+  context_address_reg[15][7]/D (DFCNQD1BWP30P140HVT)              0.00000    3.46737 r
+  data arrival time                                                          3.46737
+
+  clock clock (rise edge)                                         4.00000    4.00000
+  clock network delay (ideal)                                     0.20000    4.20000
+  clock reconvergence pessimism                                   0.00000    4.20000
+  clock uncertainty                                              -0.12500    4.07500
+  context_address_reg[15][7]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                             -0.01610    4.05890
+  data required time                                                         4.05890
+  -----------------------------------------------------------------------------------------
+  data required time                                                         4.05890
+  data arrival time                                                         -3.46737
+  -----------------------------------------------------------------------------------------
+  slack (MET)                                                                0.59154
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: context_address_reg[15][6]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                 Fanout       Incr       Path
+  -----------------------------------------------------------------------------------------
+  clock clock (rise edge)                                         0.00000    0.00000
+  clock network delay (ideal)                                     0.20000    0.20000
+  input external delay                                            2.80000    3.00000 r
+  cmd_valid_i (in)                                                0.00000    3.00000 r
+  cmd_valid_i (net)                                        3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                                 0.00000    3.00000 r
+  U80369/ZN (ND2OPTIBD1BWP30P140)                                 0.07536    3.07536 f
+  n122338 (net)                                           40 
+  U80630/I (INVD4BWP30P140)                                       0.00000    3.07536 f
+  U80630/ZN (INVD4BWP30P140)                                      0.08571    3.16106 r
+  n111214 (net)                                          141 
+  U80629/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.16106 r
+  U80629/ZN (ND2D0P7BWP30P140HVT)                                 0.03555    3.19661 f
+  n74230 (net)                                             2 
+  U80623/A1 (OAI22D0P7BWP30P140HVT)                               0.00000    3.19661 f
+  U80623/ZN (OAI22D0P7BWP30P140HVT)                               0.03066    3.22727 r
+  n75118 (net)                                             2 
+  U80619/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.22727 r
+  U80619/ZN (ND2D0P7BWP30P140HVT)                                 0.03313    3.26040 f
+  n78733 (net)                                             3 
+  U85175/A1 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.26040 f
+  U85175/ZN (NR2OPTIBD1BWP30P140HVT)                              0.02675    3.28715 r
+  n122365 (net)                                            3 
+  U80602/A2 (ND2D0P7BWP30P140HVT)                                 0.00000    3.28715 r
+  U80602/ZN (ND2D0P7BWP30P140HVT)                                 0.02703    3.31417 f
+  n122367 (net)                                            3 
+  U84994/A2 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.31417 f
+  U84994/ZN (NR2OPTIBD1BWP30P140HVT)                              0.03122    3.34539 r
+  n122366 (net)                                            4 
+  U84961/B1 (IND2D1BWP30P140HVT)                                  0.00000    3.34539 r
+  U84961/ZN (IND2D1BWP30P140HVT)                                  0.04439    3.38978 f
+  n78763 (net)                                             9 
+  U84898/I (CKND1BWP30P140HVT)                                    0.00000    3.38978 f
+  U84898/ZN (CKND1BWP30P140HVT)                                   0.03726    3.42704 r
+  n78764 (net)                                             8 
+  U104096/A1 (AO22D0BWP30P140HVT)                                 0.00000    3.42704 r
+  U104096/Z (AO22D0BWP30P140HVT)                                  0.04033    3.46737 r
+  n71556 (net)                                             1 
+  context_address_reg[15][6]/D (DFCNQD1BWP30P140HVT)              0.00000    3.46737 r
+  data arrival time                                                          3.46737
+
+  clock clock (rise edge)                                         4.00000    4.00000
+  clock network delay (ideal)                                     0.20000    4.20000
+  clock reconvergence pessimism                                   0.00000    4.20000
+  clock uncertainty                                              -0.12500    4.07500
+  context_address_reg[15][6]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                             -0.01610    4.05890
+  data required time                                                         4.05890
+  -----------------------------------------------------------------------------------------
+  data required time                                                         4.05890
+  data arrival time                                                         -3.46737
+  -----------------------------------------------------------------------------------------
+  slack (MET)                                                                0.59154
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: context_address_reg[15][5]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                 Fanout       Incr       Path
+  -----------------------------------------------------------------------------------------
+  clock clock (rise edge)                                         0.00000    0.00000
+  clock network delay (ideal)                                     0.20000    0.20000
+  input external delay                                            2.80000    3.00000 r
+  cmd_valid_i (in)                                                0.00000    3.00000 r
+  cmd_valid_i (net)                                        3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                                 0.00000    3.00000 r
+  U80369/ZN (ND2OPTIBD1BWP30P140)                                 0.07536    3.07536 f
+  n122338 (net)                                           40 
+  U80630/I (INVD4BWP30P140)                                       0.00000    3.07536 f
+  U80630/ZN (INVD4BWP30P140)                                      0.08571    3.16106 r
+  n111214 (net)                                          141 
+  U80629/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.16106 r
+  U80629/ZN (ND2D0P7BWP30P140HVT)                                 0.03555    3.19661 f
+  n74230 (net)                                             2 
+  U80623/A1 (OAI22D0P7BWP30P140HVT)                               0.00000    3.19661 f
+  U80623/ZN (OAI22D0P7BWP30P140HVT)                               0.03066    3.22727 r
+  n75118 (net)                                             2 
+  U80619/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.22727 r
+  U80619/ZN (ND2D0P7BWP30P140HVT)                                 0.03313    3.26040 f
+  n78733 (net)                                             3 
+  U85175/A1 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.26040 f
+  U85175/ZN (NR2OPTIBD1BWP30P140HVT)                              0.02675    3.28715 r
+  n122365 (net)                                            3 
+  U80602/A2 (ND2D0P7BWP30P140HVT)                                 0.00000    3.28715 r
+  U80602/ZN (ND2D0P7BWP30P140HVT)                                 0.02703    3.31417 f
+  n122367 (net)                                            3 
+  U84994/A2 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.31417 f
+  U84994/ZN (NR2OPTIBD1BWP30P140HVT)                              0.03122    3.34539 r
+  n122366 (net)                                            4 
+  U84961/B1 (IND2D1BWP30P140HVT)                                  0.00000    3.34539 r
+  U84961/ZN (IND2D1BWP30P140HVT)                                  0.04439    3.38978 f
+  n78763 (net)                                             9 
+  U84898/I (CKND1BWP30P140HVT)                                    0.00000    3.38978 f
+  U84898/ZN (CKND1BWP30P140HVT)                                   0.03726    3.42704 r
+  n78764 (net)                                             8 
+  U104101/A1 (AO22D0BWP30P140HVT)                                 0.00000    3.42704 r
+  U104101/Z (AO22D0BWP30P140HVT)                                  0.04033    3.46737 r
+  n71555 (net)                                             1 
+  context_address_reg[15][5]/D (DFCNQD1BWP30P140HVT)              0.00000    3.46737 r
+  data arrival time                                                          3.46737
+
+  clock clock (rise edge)                                         4.00000    4.00000
+  clock network delay (ideal)                                     0.20000    4.20000
+  clock reconvergence pessimism                                   0.00000    4.20000
+  clock uncertainty                                              -0.12500    4.07500
+  context_address_reg[15][5]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                             -0.01610    4.05890
+  data required time                                                         4.05890
+  -----------------------------------------------------------------------------------------
+  data required time                                                         4.05890
+  data arrival time                                                         -3.46737
+  -----------------------------------------------------------------------------------------
+  slack (MET)                                                                0.59154
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: context_address_reg[15][4]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                 Fanout       Incr       Path
+  -----------------------------------------------------------------------------------------
+  clock clock (rise edge)                                         0.00000    0.00000
+  clock network delay (ideal)                                     0.20000    0.20000
+  input external delay                                            2.80000    3.00000 r
+  cmd_valid_i (in)                                                0.00000    3.00000 r
+  cmd_valid_i (net)                                        3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                                 0.00000    3.00000 r
+  U80369/ZN (ND2OPTIBD1BWP30P140)                                 0.07536    3.07536 f
+  n122338 (net)                                           40 
+  U80630/I (INVD4BWP30P140)                                       0.00000    3.07536 f
+  U80630/ZN (INVD4BWP30P140)                                      0.08571    3.16106 r
+  n111214 (net)                                          141 
+  U80629/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.16106 r
+  U80629/ZN (ND2D0P7BWP30P140HVT)                                 0.03555    3.19661 f
+  n74230 (net)                                             2 
+  U80623/A1 (OAI22D0P7BWP30P140HVT)                               0.00000    3.19661 f
+  U80623/ZN (OAI22D0P7BWP30P140HVT)                               0.03066    3.22727 r
+  n75118 (net)                                             2 
+  U80619/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.22727 r
+  U80619/ZN (ND2D0P7BWP30P140HVT)                                 0.03313    3.26040 f
+  n78733 (net)                                             3 
+  U85175/A1 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.26040 f
+  U85175/ZN (NR2OPTIBD1BWP30P140HVT)                              0.02675    3.28715 r
+  n122365 (net)                                            3 
+  U80602/A2 (ND2D0P7BWP30P140HVT)                                 0.00000    3.28715 r
+  U80602/ZN (ND2D0P7BWP30P140HVT)                                 0.02703    3.31417 f
+  n122367 (net)                                            3 
+  U84994/A2 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.31417 f
+  U84994/ZN (NR2OPTIBD1BWP30P140HVT)                              0.03122    3.34539 r
+  n122366 (net)                                            4 
+  U84961/B1 (IND2D1BWP30P140HVT)                                  0.00000    3.34539 r
+  U84961/ZN (IND2D1BWP30P140HVT)                                  0.04439    3.38978 f
+  n78763 (net)                                             9 
+  U84898/I (CKND1BWP30P140HVT)                                    0.00000    3.38978 f
+  U84898/ZN (CKND1BWP30P140HVT)                                   0.03726    3.42704 r
+  n78764 (net)                                             8 
+  U104095/A1 (AO22D0BWP30P140HVT)                                 0.00000    3.42704 r
+  U104095/Z (AO22D0BWP30P140HVT)                                  0.04033    3.46737 r
+  n71554 (net)                                             1 
+  context_address_reg[15][4]/D (DFCNQD1BWP30P140HVT)              0.00000    3.46737 r
+  data arrival time                                                          3.46737
+
+  clock clock (rise edge)                                         4.00000    4.00000
+  clock network delay (ideal)                                     0.20000    4.20000
+  clock reconvergence pessimism                                   0.00000    4.20000
+  clock uncertainty                                              -0.12500    4.07500
+  context_address_reg[15][4]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                             -0.01610    4.05890
+  data required time                                                         4.05890
+  -----------------------------------------------------------------------------------------
+  data required time                                                         4.05890
+  data arrival time                                                         -3.46737
+  -----------------------------------------------------------------------------------------
+  slack (MET)                                                                0.59154
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: context_address_reg[15][3]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                 Fanout       Incr       Path
+  -----------------------------------------------------------------------------------------
+  clock clock (rise edge)                                         0.00000    0.00000
+  clock network delay (ideal)                                     0.20000    0.20000
+  input external delay                                            2.80000    3.00000 r
+  cmd_valid_i (in)                                                0.00000    3.00000 r
+  cmd_valid_i (net)                                        3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                                 0.00000    3.00000 r
+  U80369/ZN (ND2OPTIBD1BWP30P140)                                 0.07536    3.07536 f
+  n122338 (net)                                           40 
+  U80630/I (INVD4BWP30P140)                                       0.00000    3.07536 f
+  U80630/ZN (INVD4BWP30P140)                                      0.08571    3.16106 r
+  n111214 (net)                                          141 
+  U80629/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.16106 r
+  U80629/ZN (ND2D0P7BWP30P140HVT)                                 0.03555    3.19661 f
+  n74230 (net)                                             2 
+  U80623/A1 (OAI22D0P7BWP30P140HVT)                               0.00000    3.19661 f
+  U80623/ZN (OAI22D0P7BWP30P140HVT)                               0.03066    3.22727 r
+  n75118 (net)                                             2 
+  U80619/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.22727 r
+  U80619/ZN (ND2D0P7BWP30P140HVT)                                 0.03313    3.26040 f
+  n78733 (net)                                             3 
+  U85175/A1 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.26040 f
+  U85175/ZN (NR2OPTIBD1BWP30P140HVT)                              0.02675    3.28715 r
+  n122365 (net)                                            3 
+  U80602/A2 (ND2D0P7BWP30P140HVT)                                 0.00000    3.28715 r
+  U80602/ZN (ND2D0P7BWP30P140HVT)                                 0.02703    3.31417 f
+  n122367 (net)                                            3 
+  U84994/A2 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.31417 f
+  U84994/ZN (NR2OPTIBD1BWP30P140HVT)                              0.03122    3.34539 r
+  n122366 (net)                                            4 
+  U84961/B1 (IND2D1BWP30P140HVT)                                  0.00000    3.34539 r
+  U84961/ZN (IND2D1BWP30P140HVT)                                  0.04439    3.38978 f
+  n78763 (net)                                             9 
+  U84898/I (CKND1BWP30P140HVT)                                    0.00000    3.38978 f
+  U84898/ZN (CKND1BWP30P140HVT)                                   0.03726    3.42704 r
+  n78764 (net)                                             8 
+  U104097/A1 (AO22D0BWP30P140HVT)                                 0.00000    3.42704 r
+  U104097/Z (AO22D0BWP30P140HVT)                                  0.04033    3.46737 r
+  n71553 (net)                                             1 
+  context_address_reg[15][3]/D (DFCNQD1BWP30P140HVT)              0.00000    3.46737 r
+  data arrival time                                                          3.46737
+
+  clock clock (rise edge)                                         4.00000    4.00000
+  clock network delay (ideal)                                     0.20000    4.20000
+  clock reconvergence pessimism                                   0.00000    4.20000
+  clock uncertainty                                              -0.12500    4.07500
+  context_address_reg[15][3]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                             -0.01610    4.05890
+  data required time                                                         4.05890
+  -----------------------------------------------------------------------------------------
+  data required time                                                         4.05890
+  data arrival time                                                         -3.46737
+  -----------------------------------------------------------------------------------------
+  slack (MET)                                                                0.59154
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: context_address_reg[15][2]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                 Fanout       Incr       Path
+  -----------------------------------------------------------------------------------------
+  clock clock (rise edge)                                         0.00000    0.00000
+  clock network delay (ideal)                                     0.20000    0.20000
+  input external delay                                            2.80000    3.00000 r
+  cmd_valid_i (in)                                                0.00000    3.00000 r
+  cmd_valid_i (net)                                        3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                                 0.00000    3.00000 r
+  U80369/ZN (ND2OPTIBD1BWP30P140)                                 0.07536    3.07536 f
+  n122338 (net)                                           40 
+  U80630/I (INVD4BWP30P140)                                       0.00000    3.07536 f
+  U80630/ZN (INVD4BWP30P140)                                      0.08571    3.16106 r
+  n111214 (net)                                          141 
+  U80629/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.16106 r
+  U80629/ZN (ND2D0P7BWP30P140HVT)                                 0.03555    3.19661 f
+  n74230 (net)                                             2 
+  U80623/A1 (OAI22D0P7BWP30P140HVT)                               0.00000    3.19661 f
+  U80623/ZN (OAI22D0P7BWP30P140HVT)                               0.03066    3.22727 r
+  n75118 (net)                                             2 
+  U80619/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.22727 r
+  U80619/ZN (ND2D0P7BWP30P140HVT)                                 0.03313    3.26040 f
+  n78733 (net)                                             3 
+  U85175/A1 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.26040 f
+  U85175/ZN (NR2OPTIBD1BWP30P140HVT)                              0.02675    3.28715 r
+  n122365 (net)                                            3 
+  U80602/A2 (ND2D0P7BWP30P140HVT)                                 0.00000    3.28715 r
+  U80602/ZN (ND2D0P7BWP30P140HVT)                                 0.02703    3.31417 f
+  n122367 (net)                                            3 
+  U84994/A2 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.31417 f
+  U84994/ZN (NR2OPTIBD1BWP30P140HVT)                              0.03122    3.34539 r
+  n122366 (net)                                            4 
+  U84961/B1 (IND2D1BWP30P140HVT)                                  0.00000    3.34539 r
+  U84961/ZN (IND2D1BWP30P140HVT)                                  0.04439    3.38978 f
+  n78763 (net)                                             9 
+  U84898/I (CKND1BWP30P140HVT)                                    0.00000    3.38978 f
+  U84898/ZN (CKND1BWP30P140HVT)                                   0.03726    3.42704 r
+  n78764 (net)                                             8 
+  U104098/A1 (AO22D0BWP30P140HVT)                                 0.00000    3.42704 r
+  U104098/Z (AO22D0BWP30P140HVT)                                  0.04033    3.46737 r
+  n71552 (net)                                             1 
+  context_address_reg[15][2]/D (DFCNQD1BWP30P140HVT)              0.00000    3.46737 r
+  data arrival time                                                          3.46737
+
+  clock clock (rise edge)                                         4.00000    4.00000
+  clock network delay (ideal)                                     0.20000    4.20000
+  clock reconvergence pessimism                                   0.00000    4.20000
+  clock uncertainty                                              -0.12500    4.07500
+  context_address_reg[15][2]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                             -0.01610    4.05890
+  data required time                                                         4.05890
+  -----------------------------------------------------------------------------------------
+  data required time                                                         4.05890
+  data arrival time                                                         -3.46737
+  -----------------------------------------------------------------------------------------
+  slack (MET)                                                                0.59154
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: context_address_reg[15][1]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                 Fanout       Incr       Path
+  -----------------------------------------------------------------------------------------
+  clock clock (rise edge)                                         0.00000    0.00000
+  clock network delay (ideal)                                     0.20000    0.20000
+  input external delay                                            2.80000    3.00000 r
+  cmd_valid_i (in)                                                0.00000    3.00000 r
+  cmd_valid_i (net)                                        3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                                 0.00000    3.00000 r
+  U80369/ZN (ND2OPTIBD1BWP30P140)                                 0.07536    3.07536 f
+  n122338 (net)                                           40 
+  U80630/I (INVD4BWP30P140)                                       0.00000    3.07536 f
+  U80630/ZN (INVD4BWP30P140)                                      0.08571    3.16106 r
+  n111214 (net)                                          141 
+  U80629/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.16106 r
+  U80629/ZN (ND2D0P7BWP30P140HVT)                                 0.03555    3.19661 f
+  n74230 (net)                                             2 
+  U80623/A1 (OAI22D0P7BWP30P140HVT)                               0.00000    3.19661 f
+  U80623/ZN (OAI22D0P7BWP30P140HVT)                               0.03066    3.22727 r
+  n75118 (net)                                             2 
+  U80619/A1 (ND2D0P7BWP30P140HVT)                                 0.00000    3.22727 r
+  U80619/ZN (ND2D0P7BWP30P140HVT)                                 0.03313    3.26040 f
+  n78733 (net)                                             3 
+  U85175/A1 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.26040 f
+  U85175/ZN (NR2OPTIBD1BWP30P140HVT)                              0.02675    3.28715 r
+  n122365 (net)                                            3 
+  U80602/A2 (ND2D0P7BWP30P140HVT)                                 0.00000    3.28715 r
+  U80602/ZN (ND2D0P7BWP30P140HVT)                                 0.02703    3.31417 f
+  n122367 (net)                                            3 
+  U84994/A2 (NR2OPTIBD1BWP30P140HVT)                              0.00000    3.31417 f
+  U84994/ZN (NR2OPTIBD1BWP30P140HVT)                              0.03122    3.34539 r
+  n122366 (net)                                            4 
+  U84961/B1 (IND2D1BWP30P140HVT)                                  0.00000    3.34539 r
+  U84961/ZN (IND2D1BWP30P140HVT)                                  0.04439    3.38978 f
+  n78763 (net)                                             9 
+  U84898/I (CKND1BWP30P140HVT)                                    0.00000    3.38978 f
+  U84898/ZN (CKND1BWP30P140HVT)                                   0.03726    3.42704 r
+  n78764 (net)                                             8 
+  U104099/A1 (AO22D0BWP30P140HVT)                                 0.00000    3.42704 r
+  U104099/Z (AO22D0BWP30P140HVT)                                  0.04033    3.46737 r
+  n71551 (net)                                             1 
+  context_address_reg[15][1]/D (DFCNQD1BWP30P140HVT)              0.00000    3.46737 r
+  data arrival time                                                          3.46737
+
+  clock clock (rise edge)                                         4.00000    4.00000
+  clock network delay (ideal)                                     0.20000    4.20000
+  clock reconvergence pessimism                                   0.00000    4.20000
+  clock uncertainty                                              -0.12500    4.07500
+  context_address_reg[15][1]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                             -0.01610    4.05890
+  data required time                                                         4.05890
+  -----------------------------------------------------------------------------------------
+  data required time                                                         4.05890
+  data arrival time                                                         -3.46737
+  -----------------------------------------------------------------------------------------
+  slack (MET)                                                                0.59154
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: reuse_left_reg[3]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                        Fanout       Incr       Path
+  --------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.00000    0.00000
+  clock network delay (ideal)                            0.20000    0.20000
+  input external delay                                   2.80000    3.00000 r
+  cmd_valid_i (in)                                       0.00000    3.00000 r
+  cmd_valid_i (net)                               3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                        0.00000    3.00000 r
+  U80369/ZN (ND2OPTIBD1BWP30P140)                        0.07536    3.07536 f
+  n122338 (net)                                  40 
+  U80630/I (INVD4BWP30P140)                              0.00000    3.07536 f
+  U80630/ZN (INVD4BWP30P140)                             0.08571    3.16106 r
+  n111214 (net)                                 141 
+  U80629/A1 (ND2D0P7BWP30P140HVT)                        0.00000    3.16106 r
+  U80629/ZN (ND2D0P7BWP30P140HVT)                        0.03555    3.19661 f
+  n74230 (net)                                    2 
+  U85495/A1 (ND2D0P7BWP30P140HVT)                        0.00000    3.19661 f
+  U85495/ZN (ND2D0P7BWP30P140HVT)                        0.02285    3.21946 r
+  n78638 (net)                                    2 
+  U80620/A1 (NR2OPTIBD1BWP30P140HVT)                     0.00000    3.21946 r
+  U80620/ZN (NR2OPTIBD1BWP30P140HVT)                     0.01496    3.23442 f
+  n91268 (net)                                    2 
+  U85153/A1 (ND2D0P7BWP30P140HVT)                        0.00000    3.23442 f
+  U85153/ZN (ND2D0P7BWP30P140HVT)                        0.01216    3.24658 r
+  n91271 (net)                                    1 
+  U85116/A1 (ND2D0P7BWP30P140HVT)                        0.00000    3.24658 r
+  U85116/ZN (ND2D0P7BWP30P140HVT)                        0.02186    3.26844 f
+  n111136 (net)                                   3 
+  U84985/A1 (ND2D0P7BWP30P140HVT)                        0.00000    3.26844 f
+  U84985/ZN (ND2D0P7BWP30P140HVT)                        0.01921    3.28765 r
+  n91275 (net)                                    2 
+  U80530/A1 (NR2OPTIBD1BWP30P140HVT)                     0.00000    3.28765 r
+  U80530/ZN (NR2OPTIBD1BWP30P140HVT)                     0.01572    3.30337 f
+  n111144 (net)                                   3 
+  U80580/A1 (ND2D1BWP30P140)                             0.00000    3.30337 f
+  U80580/ZN (ND2D1BWP30P140)                             0.01376    3.31713 r
+  n122347 (net)                                   2 
+  U80574/I (CKND1BWP30P140HVT)                           0.00000    3.31713 r
+  U80574/ZN (CKND1BWP30P140HVT)                          0.01177    3.32891 f
+  n111149 (net)                                   2 
+  U80571/A1 (ND2D0P7BWP30P140HVT)                        0.00000    3.32891 f
+  U80571/ZN (ND2D0P7BWP30P140HVT)                        0.01499    3.34389 r
+  n111190 (net)                                   3 
+  U149013/A1 (NR2OPTIBD1BWP30P140HVT)                    0.00000    3.34389 r
+  U149013/ZN (NR2OPTIBD1BWP30P140HVT)                    0.01462    3.35851 f
+  n122337 (net)                                   2 
+  U158286/I (CKND1BWP30P140HVT)                          0.00000    3.35851 f
+  U158286/ZN (CKND1BWP30P140HVT)                         0.01182    3.37033 r
+  n122356 (net)                                   2 
+  U84761/A2 (ND2D0P7BWP30P140HVT)                        0.00000    3.37033 r
+  U84761/ZN (ND2D0P7BWP30P140HVT)                        0.01904    3.38937 f
+  n122355 (net)                                   2 
+  U158287/I (CKND1BWP30P140HVT)                          0.00000    3.38937 f
+  U158287/ZN (CKND1BWP30P140HVT)                         0.02070    3.41007 r
+  n122348 (net)                                   2 
+  U84760/A2 (AOI31D0BWP30P140HVT)                        0.00000    3.41007 r
+  U84760/ZN (AOI31D0BWP30P140HVT)                        0.02428    3.43434 f
+  n122350 (net)                                   1 
+  U158290/C (OAI211D1BWP30P140HVT)                       0.00000    3.43434 f
+  U158290/ZN (OAI211D1BWP30P140HVT)                      0.02529    3.45963 r
+  n71578 (net)                                    1 
+  reuse_left_reg[3]/D (DFCNQD1BWP30P140HVT)              0.00000    3.45963 r
+  data arrival time                                                 3.45963
+
+  clock clock (rise edge)                                4.00000    4.00000
+  clock network delay (ideal)                            0.20000    4.20000
+  clock reconvergence pessimism                          0.00000    4.20000
+  clock uncertainty                                     -0.12500    4.07500
+  reuse_left_reg[3]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                    -0.02382    4.05118
+  data required time                                                4.05118
+  --------------------------------------------------------------------------------
+  data required time                                                4.05118
+  data arrival time                                                -3.45963
+  --------------------------------------------------------------------------------
+  slack (MET)                                                       0.59155
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: reuse_left_reg[6]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                        Fanout       Incr       Path
+  --------------------------------------------------------------------------------
+  clock clock (rise edge)                                0.00000    0.00000
+  clock network delay (ideal)                            0.20000    0.20000
+  input external delay                                   2.80000    3.00000 r
+  cmd_valid_i (in)                                       0.00000    3.00000 r
+  cmd_valid_i (net)                               3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                        0.00000    3.00000 r
+  U80369/ZN (ND2OPTIBD1BWP30P140)                        0.07536    3.07536 f
+  n122338 (net)                                  40 
+  U80630/I (INVD4BWP30P140)                              0.00000    3.07536 f
+  U80630/ZN (INVD4BWP30P140)                             0.08571    3.16106 r
+  n111214 (net)                                 141 
+  U80629/A1 (ND2D0P7BWP30P140HVT)                        0.00000    3.16106 r
+  U80629/ZN (ND2D0P7BWP30P140HVT)                        0.03555    3.19661 f
+  n74230 (net)                                    2 
+  U85495/A1 (ND2D0P7BWP30P140HVT)                        0.00000    3.19661 f
+  U85495/ZN (ND2D0P7BWP30P140HVT)                        0.02285    3.21946 r
+  n78638 (net)                                    2 
+  U80620/A1 (NR2OPTIBD1BWP30P140HVT)                     0.00000    3.21946 r
+  U80620/ZN (NR2OPTIBD1BWP30P140HVT)                     0.01496    3.23442 f
+  n91268 (net)                                    2 
+  U85153/A1 (ND2D0P7BWP30P140HVT)                        0.00000    3.23442 f
+  U85153/ZN (ND2D0P7BWP30P140HVT)                        0.01216    3.24658 r
+  n91271 (net)                                    1 
+  U85116/A1 (ND2D0P7BWP30P140HVT)                        0.00000    3.24658 r
+  U85116/ZN (ND2D0P7BWP30P140HVT)                        0.02186    3.26844 f
+  n111136 (net)                                   3 
+  U84985/A1 (ND2D0P7BWP30P140HVT)                        0.00000    3.26844 f
+  U84985/ZN (ND2D0P7BWP30P140HVT)                        0.01921    3.28765 r
+  n91275 (net)                                    2 
+  U80530/A1 (NR2OPTIBD1BWP30P140HVT)                     0.00000    3.28765 r
+  U80530/ZN (NR2OPTIBD1BWP30P140HVT)                     0.01572    3.30337 f
+  n111144 (net)                                   3 
+  U80580/A1 (ND2D1BWP30P140)                             0.00000    3.30337 f
+  U80580/ZN (ND2D1BWP30P140)                             0.01376    3.31713 r
+  n122347 (net)                                   2 
+  U80574/I (CKND1BWP30P140HVT)                           0.00000    3.31713 r
+  U80574/ZN (CKND1BWP30P140HVT)                          0.01177    3.32891 f
+  n111149 (net)                                   2 
+  U80571/A1 (ND2D0P7BWP30P140HVT)                        0.00000    3.32891 f
+  U80571/ZN (ND2D0P7BWP30P140HVT)                        0.01499    3.34389 r
+  n111190 (net)                                   3 
+  U149013/A1 (NR2OPTIBD1BWP30P140HVT)                    0.00000    3.34389 r
+  U149013/ZN (NR2OPTIBD1BWP30P140HVT)                    0.01462    3.35851 f
+  n122337 (net)                                   2 
+  U158286/I (CKND1BWP30P140HVT)                          0.00000    3.35851 f
+  U158286/ZN (CKND1BWP30P140HVT)                         0.01182    3.37033 r
+  n122356 (net)                                   2 
+  U84761/A2 (ND2D0P7BWP30P140HVT)                        0.00000    3.37033 r
+  U84761/ZN (ND2D0P7BWP30P140HVT)                        0.01904    3.38937 f
+  n122355 (net)                                   2 
+  U158291/I1 (MUX2D0BWP30P140HVT)                        0.00000    3.38937 f
+  U158291/Z (MUX2D0BWP30P140HVT)                         0.04769    3.43705 f
+  n122357 (net)                                   1 
+  U158292/C (OAI211D1BWP30P140HVT)                       0.00000    3.43705 f
+  U158292/ZN (OAI211D1BWP30P140HVT)                      0.02019    3.45725 r
+  n71575 (net)                                    1 
+  reuse_left_reg[6]/D (DFCNQD1BWP30P140HVT)              0.00000    3.45725 r
+  data arrival time                                                 3.45725
+
+  clock clock (rise edge)                                4.00000    4.00000
+  clock network delay (ideal)                            0.20000    4.20000
+  clock reconvergence pessimism                          0.00000    4.20000
+  clock uncertainty                                     -0.12500    4.07500
+  reuse_left_reg[6]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                    -0.02382    4.05118
+  data required time                                                4.05118
+  --------------------------------------------------------------------------------
+  data required time                                                4.05118
+  data arrival time                                                -3.45725
+  --------------------------------------------------------------------------------
+  slack (MET)                                                       0.59394
+
+
+  Startpoint: cmd_valid_i
+               (input port clocked by clock)
+  Endpoint: act_tiles_left_reg[6]
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                            Fanout       Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clock (rise edge)                                    0.00000    0.00000
+  clock network delay (ideal)                                0.20000    0.20000
+  input external delay                                       2.80000    3.00000 r
+  cmd_valid_i (in)                                           0.00000    3.00000 r
+  cmd_valid_i (net)                                   3 
+  U80369/A1 (ND2OPTIBD1BWP30P140)                            0.00000    3.00000 r
+  U80369/ZN (ND2OPTIBD1BWP30P140)                            0.07536    3.07536 f
+  n122338 (net)                                      40 
+  U80630/I (INVD4BWP30P140)                                  0.00000    3.07536 f
+  U80630/ZN (INVD4BWP30P140)                                 0.08571    3.16106 r
+  n111214 (net)                                     141 
+  U80543/I (INVD1BWP30P140)                                  0.00000    3.16106 r
+  U80543/ZN (INVD1BWP30P140)                                 0.16433    3.32539 f
+  n110931 (net)                                      87 
+  U148996/A2 (ND2D0P7BWP30P140HVT)                           0.00000    3.32539 f
+  U148996/ZN (ND2D0P7BWP30P140HVT)                           0.07209    3.39748 r
+  n111187 (net)                                       3 
+  U84829/A1 (NR2OPTIBD1BWP30P140HVT)                         0.00000    3.39748 r
+  U84829/ZN (NR2OPTIBD1BWP30P140HVT)                         0.03007    3.42755 f
+  n111166 (net)                                       3 
+  U149001/A1 (OAI211D1BWP30P140HVT)                          0.00000    3.42755 f
+  U149001/ZN (OAI211D1BWP30P140HVT)                          0.03185    3.45941 r
+  n71695 (net)                                        1 
+  act_tiles_left_reg[6]/D (DFCNQD1BWP30P140HVT)              0.00000    3.45941 r
+  data arrival time                                                     3.45941
+
+  clock clock (rise edge)                                    4.00000    4.00000
+  clock network delay (ideal)                                0.20000    4.20000
+  clock reconvergence pessimism                              0.00000    4.20000
+  clock uncertainty                                         -0.12500    4.07500
+  act_tiles_left_reg[6]/CP (DFCNQD1BWP30P140HVT)                        4.07500 r
+  library setup time                                        -0.02066    4.05434
+  data required time                                                    4.05434
+  ------------------------------------------------------------------------------------
+  data required time                                                    4.05434
+  data arrival time                                                    -3.45941
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                           0.59494
+
+
+  Startpoint: sram_cs_en (input port clocked by clock)
+  Endpoint: g_macro[7].u_macro/u_weight_sram/g_bank[0].u_wrapper/u_sram
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                                                  Fanout       Incr       Path
+  --------------------------------------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                                          0.00000    0.00000
+  clock network delay (ideal)                                                                      0.20000    0.20000
+  input external delay                                                                             2.80000    3.00000 r
+  sram_cs_en (in)                                                                                  0.00000    3.00000 r
+  sram_cs_en (net)                                                                          3 
+  U80367/I (CKND1BWP30P140HVT)                                                                     0.00000    3.00000 r
+  U80367/ZN (CKND1BWP30P140HVT)                                                                    0.00798    3.00798 f
+  n91873 (net)                                                                              3 
+  U80559/A3 (NR3D0P7BWP30P140)                                                                     0.00000    3.00798 f
+  U80559/ZN (NR3D0P7BWP30P140)                                                                     0.02917    3.03715 r
+  regular_read (net)                                                                        5 
+  U80540/A1 (ND2OPTIBD1BWP30P140)                                                                  0.00000    3.03715 r
+  U80540/ZN (ND2OPTIBD1BWP30P140)                                                                  0.02158    3.05874 f
+  n75245 (net)                                                                              4 
+  U80554/A1 (NR2OPTIBD1BWP30P140HVT)                                                               0.00000    3.05874 f
+  U80554/ZN (NR2OPTIBD1BWP30P140HVT)                                                               0.06109    3.11983 r
+  _31_net_ (net)                                                                           16 
+  g_macro[7].u_macro/U5310/I (CKND1BWP30P140HVT)                                                   0.00000    3.11983 r
+  g_macro[7].u_macro/U5310/ZN (CKND1BWP30P140HVT)                                                  0.06033    3.18015 f
+  g_macro[7].u_macro/n2092 (net)                                                           15 
+  g_macro[7].u_macro/U5311/B (OAI21D0P7BWP30P140HVT)                                               0.00000    3.18015 f
+  g_macro[7].u_macro/U5311/ZN (OAI21D0P7BWP30P140HVT)                                              0.03918    3.21934 r
+  g_macro[7].u_macro/_0_net_ (net)                                                          4 
+  g_macro[7].u_macro/u_weight_sram/U24/A1 (INR2D1BWP30P140HVT)                                     0.00000    3.21934 r
+  g_macro[7].u_macro/u_weight_sram/U24/ZN (INR2D1BWP30P140HVT)                                     0.04698    3.26632 r
+  g_macro[7].u_macro/u_weight_sram/n14 (net)                                                4 
+  g_macro[7].u_macro/u_weight_sram/U3/B2 (AOI221D1BWP30P140HVT)                                    0.00000    3.26632 r
+  g_macro[7].u_macro/u_weight_sram/U3/ZN (AOI221D1BWP30P140HVT)                                    0.04296    3.30928 f
+  g_macro[7].u_macro/u_weight_sram/n5 (net)                                                 1 
+  g_macro[7].u_macro/u_weight_sram/g_bank[0].u_wrapper/U9/A2 (ND2D0P7BWP30P140HVT)                 0.00000    3.30928 f
+  g_macro[7].u_macro/u_weight_sram/g_bank[0].u_wrapper/U9/ZN (ND2D0P7BWP30P140HVT)                 0.02313    3.33241 r
+  g_macro[7].u_macro/u_weight_sram/g_bank[0].u_wrapper/n147 (net)                           1 
+  g_macro[7].u_macro/u_weight_sram/g_bank[0].u_wrapper/U8/B (OAI21D0P7BWP30P140HVT)                0.00000    3.33241 r
+  g_macro[7].u_macro/u_weight_sram/g_bank[0].u_wrapper/U8/ZN (OAI21D0P7BWP30P140HVT)               0.04567    3.37808 f
+  g_macro[7].u_macro/u_weight_sram/g_bank[0].u_wrapper/macro_cen (net)                      1 
+  g_macro[7].u_macro/u_weight_sram/g_bank[0].u_wrapper/u_sram/CEN (hdsram256w512btop)              0.00000    3.37808 f
+  data arrival time                                                                                           3.37808
+
+  clock clock (rise edge)                                                                          4.00000    4.00000
+  clock network delay (ideal)                                                                      0.20000    4.20000
+  clock reconvergence pessimism                                                                    0.00000    4.20000
+  clock uncertainty                                                                               -0.12500    4.07500
+  g_macro[7].u_macro/u_weight_sram/g_bank[0].u_wrapper/u_sram/CK (hdsram256w512btop)                          4.07500 r
+  library setup time                                                                              -0.10000    3.97500
+  data required time                                                                                          3.97500
+  --------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          3.97500
+  data arrival time                                                                                          -3.37808
+  --------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 0.59692
+
+
+  Startpoint: sram_cs_en (input port clocked by clock)
+  Endpoint: g_macro[7].u_macro/u_weight_sram/g_bank[1].u_wrapper/u_sram
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                                                  Fanout       Incr       Path
+  --------------------------------------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                                          0.00000    0.00000
+  clock network delay (ideal)                                                                      0.20000    0.20000
+  input external delay                                                                             2.80000    3.00000 r
+  sram_cs_en (in)                                                                                  0.00000    3.00000 r
+  sram_cs_en (net)                                                                          3 
+  U80367/I (CKND1BWP30P140HVT)                                                                     0.00000    3.00000 r
+  U80367/ZN (CKND1BWP30P140HVT)                                                                    0.00798    3.00798 f
+  n91873 (net)                                                                              3 
+  U80559/A3 (NR3D0P7BWP30P140)                                                                     0.00000    3.00798 f
+  U80559/ZN (NR3D0P7BWP30P140)                                                                     0.02917    3.03715 r
+  regular_read (net)                                                                        5 
+  U80540/A1 (ND2OPTIBD1BWP30P140)                                                                  0.00000    3.03715 r
+  U80540/ZN (ND2OPTIBD1BWP30P140)                                                                  0.02158    3.05874 f
+  n75245 (net)                                                                              4 
+  U80554/A1 (NR2OPTIBD1BWP30P140HVT)                                                               0.00000    3.05874 f
+  U80554/ZN (NR2OPTIBD1BWP30P140HVT)                                                               0.06109    3.11983 r
+  _31_net_ (net)                                                                           16 
+  g_macro[7].u_macro/U5310/I (CKND1BWP30P140HVT)                                                   0.00000    3.11983 r
+  g_macro[7].u_macro/U5310/ZN (CKND1BWP30P140HVT)                                                  0.06033    3.18015 f
+  g_macro[7].u_macro/n2092 (net)                                                           15 
+  g_macro[7].u_macro/U5311/B (OAI21D0P7BWP30P140HVT)                                               0.00000    3.18015 f
+  g_macro[7].u_macro/U5311/ZN (OAI21D0P7BWP30P140HVT)                                              0.03918    3.21934 r
+  g_macro[7].u_macro/_0_net_ (net)                                                          4 
+  g_macro[7].u_macro/u_weight_sram/U24/A1 (INR2D1BWP30P140HVT)                                     0.00000    3.21934 r
+  g_macro[7].u_macro/u_weight_sram/U24/ZN (INR2D1BWP30P140HVT)                                     0.04698    3.26632 r
+  g_macro[7].u_macro/u_weight_sram/n14 (net)                                                4 
+  g_macro[7].u_macro/u_weight_sram/U2/B2 (AOI221D1BWP30P140HVT)                                    0.00000    3.26632 r
+  g_macro[7].u_macro/u_weight_sram/U2/ZN (AOI221D1BWP30P140HVT)                                    0.04296    3.30928 f
+  g_macro[7].u_macro/u_weight_sram/n6 (net)                                                 1 
+  g_macro[7].u_macro/u_weight_sram/g_bank[1].u_wrapper/U9/A2 (ND2D0P7BWP30P140HVT)                 0.00000    3.30928 f
+  g_macro[7].u_macro/u_weight_sram/g_bank[1].u_wrapper/U9/ZN (ND2D0P7BWP30P140HVT)                 0.02313    3.33241 r
+  g_macro[7].u_macro/u_weight_sram/g_bank[1].u_wrapper/n148 (net)                           1 
+  g_macro[7].u_macro/u_weight_sram/g_bank[1].u_wrapper/U8/B (OAI21D0P7BWP30P140HVT)                0.00000    3.33241 r
+  g_macro[7].u_macro/u_weight_sram/g_bank[1].u_wrapper/U8/ZN (OAI21D0P7BWP30P140HVT)               0.04557    3.37798 f
+  g_macro[7].u_macro/u_weight_sram/g_bank[1].u_wrapper/macro_cen (net)                      1 
+  g_macro[7].u_macro/u_weight_sram/g_bank[1].u_wrapper/u_sram/CEN (hdsram256w512btop)              0.00000    3.37798 f
+  data arrival time                                                                                           3.37798
+
+  clock clock (rise edge)                                                                          4.00000    4.00000
+  clock network delay (ideal)                                                                      0.20000    4.20000
+  clock reconvergence pessimism                                                                    0.00000    4.20000
+  clock uncertainty                                                                               -0.12500    4.07500
+  g_macro[7].u_macro/u_weight_sram/g_bank[1].u_wrapper/u_sram/CK (hdsram256w512btop)                          4.07500 r
+  library setup time                                                                              -0.10000    3.97500
+  data required time                                                                                          3.97500
+  --------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          3.97500
+  data arrival time                                                                                          -3.37798
+  --------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 0.59702
+
+
+  Startpoint: sram_cs_en (input port clocked by clock)
+  Endpoint: g_macro[6].u_macro/u_weight_sram/g_bank[0].u_wrapper/u_sram
+               (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Point                                                                                  Fanout       Incr       Path
+  --------------------------------------------------------------------------------------------------------------------------
+  clock clock (rise edge)                                                                          0.00000    0.00000
+  clock network delay (ideal)                                                                      0.20000    0.20000
+  input external delay                                                                             2.80000    3.00000 r
+  sram_cs_en (in)                                                                                  0.00000    3.00000 r
+  sram_cs_en (net)                                                                          3 
+  U80367/I (CKND1BWP30P140HVT)                                                                     0.00000    3.00000 r
+  U80367/ZN (CKND1BWP30P140HVT)                                                                    0.00798    3.00798 f
+  n91873 (net)                                                                              3 
+  U80559/A3 (NR3D0P7BWP30P140)                                                                     0.00000    3.00798 f
+  U80559/ZN (NR3D0P7BWP30P140)                                                                     0.02917    3.03715 r
+  regular_read (net)                                                                        5 
+  U90545/I (CKND1BWP30P140HVT)                                                                     0.00000    3.03715 r
+  U90545/ZN (CKND1BWP30P140HVT)                                                                    0.02393    3.06108 f
+  n91231 (net)                                                                              4 
+  U80771/A1 (NR2D1BWP30P140)                                                                       0.00000    3.06108 f
+  U80771/ZN (NR2D1BWP30P140)                                                                       0.02245    3.08353 r
+  n78629 (net)                                                                              5 
+  U80361/A1 (INR2D1BWP30P140)                                                                      0.00000    3.08353 r
+  U80361/ZN (INR2D1BWP30P140)                                                                      0.04690    3.13043 r
+  _27_net_ (net)                                                                           16 
+  g_macro[6].u_macro/U5310/I (CKND1BWP30P140HVT)                                                   0.00000    3.13043 r
+  g_macro[6].u_macro/U5310/ZN (CKND1BWP30P140HVT)                                                  0.05054    3.18097 f
+  g_macro[6].u_macro/n2092 (net)                                                           15 
+  g_macro[6].u_macro/U5311/B (OAI21D0P7BWP30P140HVT)                                               0.00000    3.18097 f
+  g_macro[6].u_macro/U5311/ZN (OAI21D0P7BWP30P140HVT)                                              0.03735    3.21832 r
+  g_macro[6].u_macro/_0_net_ (net)                                                          4 
+  g_macro[6].u_macro/u_weight_sram/U24/A1 (INR2D1BWP30P140HVT)                                     0.00000    3.21832 r
+  g_macro[6].u_macro/u_weight_sram/U24/ZN (INR2D1BWP30P140HVT)                                     0.04698    3.26531 r
+  g_macro[6].u_macro/u_weight_sram/n14 (net)                                                4 
+  g_macro[6].u_macro/u_weight_sram/U3/B2 (AOI221D1BWP30P140HVT)                                    0.00000    3.26531 r
+  g_macro[6].u_macro/u_weight_sram/U3/ZN (AOI221D1BWP30P140HVT)                                    0.04296    3.30827 f
+  g_macro[6].u_macro/u_weight_sram/n5 (net)                                                 1 
+  g_macro[6].u_macro/u_weight_sram/g_bank[0].u_wrapper/U9/A2 (ND2D0P7BWP30P140HVT)                 0.00000    3.30827 f
+  g_macro[6].u_macro/u_weight_sram/g_bank[0].u_wrapper/U9/ZN (ND2D0P7BWP30P140HVT)                 0.02311    3.33137 r
+  g_macro[6].u_macro/u_weight_sram/g_bank[0].u_wrapper/n147 (net)                           1 
+  g_macro[6].u_macro/u_weight_sram/g_bank[0].u_wrapper/U8/B (OAI21D0P7BWP30P140HVT)                0.00000    3.33137 r
+  g_macro[6].u_macro/u_weight_sram/g_bank[0].u_wrapper/U8/ZN (OAI21D0P7BWP30P140HVT)               0.04567    3.37704 f
+  g_macro[6].u_macro/u_weight_sram/g_bank[0].u_wrapper/macro_cen (net)                      1 
+  g_macro[6].u_macro/u_weight_sram/g_bank[0].u_wrapper/u_sram/CEN (hdsram256w512btop)              0.00000    3.37704 f
+  data arrival time                                                                                           3.37704
+
+  clock clock (rise edge)                                                                          4.00000    4.00000
+  clock network delay (ideal)                                                                      0.20000    4.20000
+  clock reconvergence pessimism                                                                    0.00000    4.20000
+  clock uncertainty                                                                               -0.12500    4.07500
+  g_macro[6].u_macro/u_weight_sram/g_bank[0].u_wrapper/u_sram/CK (hdsram256w512btop)                          4.07500 r
+  library setup time                                                                              -0.10000    3.97500
+  data required time                                                                                          3.97500
+  --------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          3.97500
+  data arrival time                                                                                          -3.37704
+  --------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 0.59796
+
+Warning: report_timing has satisfied the max_paths criteria. There are 98736 further endpoints which have paths of interest with slack less than 100.00000 that were not considered when generating this report. (UITE-502)
+
+1

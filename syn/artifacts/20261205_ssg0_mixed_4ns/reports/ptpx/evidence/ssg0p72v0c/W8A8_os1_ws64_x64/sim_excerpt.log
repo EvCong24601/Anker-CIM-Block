@@ -1,0 +1,2 @@
+SDF end: tb_power.dut MAXIMUM
+PASS gate case=1 precision=5 commands=64 outputs=16384 reads=512

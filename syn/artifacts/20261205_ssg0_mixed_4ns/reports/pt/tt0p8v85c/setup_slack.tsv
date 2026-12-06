@@ -1,0 +1,7 @@
+path_group	slack_ns
+overall	0.552261
+reg_to_reg	1.920192
+in_to_reg	0.552261
+reg_to_out	1.862354
+reg_to_sram	2.738384
+sram_to_reg	1.920192

@@ -6,6 +6,12 @@
 /syn/artifacts/**/* text eol=lf
 /syn/artifacts/**/*.syn.v -text -diff
 /syn/artifacts/**/*.sdc -text
+/syn/artifacts/**/*.tar.gz -text -diff
+/syn/artifacts/**/*.xlsx -text -diff
+/vcs-syn/w8a8_sdf/*.sv -text
+/vcs-syn/w8a8_sdf/include/** -text
+/vcs-syn/w8a8_sdf/normalize_pt_sram.pl -text
+/vcs-syn/w8a8_sdf/Makefile text eol=lf
 /syn/mixed_vt_dc.setup text eol=lf
 /syn/script/*_ssg0_* text eol=lf
 /syn/script/run_mixed_vt.sh text eol=lf

@@ -1,0 +1,2017 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 20
+Design : cluster_top
+Version: U-2022.12
+Date   : Sat Dec  5 19:18:26 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: ssg0p72v0c   Library: tcbn22ullbwp30p140hvtssg0p72v0c
+Wire Load Model Mode: segmented
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[0][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132178/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[0][16][31]/D (DFCNQD1BWP30P140HVT)          0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[0][16][31]/CP (DFCNQD1BWP30P140HVT)         0.00000    4.07500 r
+  library setup time                                  -0.04455    4.03045
+  data required time                                              4.03045
+  --------------------------------------------------------------------------
+  data required time                                              4.03045
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04176
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[5][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132174/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[5][16][31]/D (DFCNQD1BWP30P140HVT)          0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[5][16][31]/CP (DFCNQD1BWP30P140HVT)         0.00000    4.07500 r
+  library setup time                                  -0.04449    4.03051
+  data required time                                              4.03051
+  --------------------------------------------------------------------------
+  data required time                                              4.03051
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04182
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[1][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132170/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[1][16][31]/D (DFCNQD1BWP30P140HVT)          0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[1][16][31]/CP (DFCNQD1BWP30P140HVT)         0.00000    4.07500 r
+  library setup time                                  -0.04449    4.03051
+  data required time                                              4.03051
+  --------------------------------------------------------------------------
+  data required time                                              4.03051
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04182
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[6][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132166/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[6][16][31]/D (DFCNQD1BWP30P140HVT)          0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[6][16][31]/CP (DFCNQD1BWP30P140HVT)         0.00000    4.07500 r
+  library setup time                                  -0.04449    4.03051
+  data required time                                              4.03051
+  --------------------------------------------------------------------------
+  data required time                                              4.03051
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04182
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[11][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132171/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[11][16][31]/D (DFCNQD1BWP30P140HVT)         0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[11][16][31]/CP (DFCNQD1BWP30P140HVT)        0.00000    4.07500 r
+  library setup time                                  -0.04449    4.03051
+  data required time                                              4.03051
+  --------------------------------------------------------------------------
+  data required time                                              4.03051
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04182
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[2][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132180/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[2][16][31]/D (DFCNQD1BWP30P140HVT)          0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[2][16][31]/CP (DFCNQD1BWP30P140HVT)         0.00000    4.07500 r
+  library setup time                                  -0.04447    4.03053
+  data required time                                              4.03053
+  --------------------------------------------------------------------------
+  data required time                                              4.03053
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04184
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[14][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132175/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[14][16][31]/D (DFCNQD1BWP30P140HVT)         0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[14][16][31]/CP (DFCNQD1BWP30P140HVT)        0.00000    4.07500 r
+  library setup time                                  -0.04447    4.03053
+  data required time                                              4.03053
+  --------------------------------------------------------------------------
+  data required time                                              4.03053
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04184
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[10][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132173/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[10][16][31]/D (DFCNQD1BWP30P140HVT)         0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[10][16][31]/CP (DFCNQD1BWP30P140HVT)        0.00000    4.07500 r
+  library setup time                                  -0.04432    4.03068
+  data required time                                              4.03068
+  --------------------------------------------------------------------------
+  data required time                                              4.03068
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04199
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[9][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132172/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[9][16][31]/D (DFCNQD1BWP30P140HVT)          0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[9][16][31]/CP (DFCNQD1BWP30P140HVT)         0.00000    4.07500 r
+  library setup time                                  -0.04432    4.03068
+  data required time                                              4.03068
+  --------------------------------------------------------------------------
+  data required time                                              4.03068
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04199
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[12][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132179/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[12][16][31]/D (DFCNQD1BWP30P140HVT)         0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[12][16][31]/CP (DFCNQD1BWP30P140HVT)        0.00000    4.07500 r
+  library setup time                                  -0.04431    4.03069
+  data required time                                              4.03069
+  --------------------------------------------------------------------------
+  data required time                                              4.03069
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04200
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[13][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132177/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[13][16][31]/D (DFCNQD1BWP30P140HVT)         0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[13][16][31]/CP (DFCNQD1BWP30P140HVT)        0.00000    4.07500 r
+  library setup time                                  -0.04431    4.03069
+  data required time                                              4.03069
+  --------------------------------------------------------------------------
+  data required time                                              4.03069
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04200
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[3][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132176/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[3][16][31]/D (DFCNQD1BWP30P140HVT)          0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[3][16][31]/CP (DFCNQD1BWP30P140HVT)         0.00000    4.07500 r
+  library setup time                                  -0.04428    4.03072
+  data required time                                              4.03072
+  --------------------------------------------------------------------------
+  data required time                                              4.03072
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04203
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[4][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132165/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[4][16][31]/D (DFCNQD1BWP30P140HVT)          0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[4][16][31]/CP (DFCNQD1BWP30P140HVT)         0.00000    4.07500 r
+  library setup time                                  -0.04333    4.03167
+  data required time                                              4.03167
+  --------------------------------------------------------------------------
+  data required time                                              4.03167
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04298
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[8][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132169/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[8][16][31]/D (DFCNQD1BWP30P140HVT)          0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[8][16][31]/CP (DFCNQD1BWP30P140HVT)         0.00000    4.07500 r
+  library setup time                                  -0.04332    4.03168
+  data required time                                              4.03168
+  --------------------------------------------------------------------------
+  data required time                                              4.03168
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04299
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[7][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132167/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[7][16][31]/D (DFCNQD1BWP30P140HVT)          0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[7][16][31]/CP (DFCNQD1BWP30P140HVT)         0.00000    4.07500 r
+  library setup time                                  -0.04313    4.03187
+  data required time                                              4.03187
+  --------------------------------------------------------------------------
+  data required time                                              4.03187
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04318
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[15][16][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_15
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94079/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115647/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U131381/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U131383/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U131387/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[16].u_adder/a_i[1] (ClusterPsumAdder_15)
+                                                       0.00000    1.43204 f
+  g_psum_adder[16].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[16].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[16].u_adder/U61/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[16].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[16].u_adder/U11/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[16].u_adder/U57/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[16].u_adder/U56/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[16].u_adder/U54/Z (AO21D0BWP30P140HVT)  0.10012    2.06594 f
+  g_psum_adder[16].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12629 r
+  g_psum_adder[16].u_adder/U50/Z (OA21D0BWP30P140HVT)  0.08624    2.21253 r
+  g_psum_adder[16].u_adder/U49/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    2.25881 f
+  g_psum_adder[16].u_adder/U46/Z (AO21D0BWP30P140HVT)  0.09895    2.35776 f
+  g_psum_adder[16].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09003    2.44779 f
+  g_psum_adder[16].u_adder/U43/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    2.50797 r
+  g_psum_adder[16].u_adder/U33/Z (OA21D0BWP30P140HVT)  0.08622    2.59419 r
+  g_psum_adder[16].u_adder/U28/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.64176 f
+  g_psum_adder[16].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07012    2.71188 r
+  g_psum_adder[16].u_adder/U25/Z (OA21D0BWP30P140HVT)  0.08756    2.79944 r
+  g_psum_adder[16].u_adder/U24/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.84712 f
+  g_psum_adder[16].u_adder/U23/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.91863 r
+  g_psum_adder[16].u_adder/U22/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.98390 f
+  g_psum_adder[16].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.06773 r
+  g_psum_adder[16].u_adder/U18/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.13960 f
+  g_psum_adder[16].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.22638 r
+  g_psum_adder[16].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.30407 f
+  g_psum_adder[16].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.39190 r
+  g_psum_adder[16].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.46974 f
+  g_psum_adder[16].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.55596 r
+  g_psum_adder[16].u_adder/U14/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.62116 f
+  g_psum_adder[16].u_adder/U13/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.73305 r
+  g_psum_adder[16].u_adder/sum_o[31] (ClusterPsumAdder_15) <-
+                                                       0.00000    3.73305 r
+  U84578/Z (MUX2D0BWP30P140HVT)                        0.13835    3.87140 r
+  U132168/Z (MUX2D0BWP30P140HVT)                       0.11729    3.98869 r
+  psum_reg[15][16][31]/D (DFCNQD1BWP30P140HVT)         0.00000    3.98869 r
+  data arrival time                                               3.98869
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[15][16][31]/CP (DFCNQD1BWP30P140HVT)        0.00000    4.07500 r
+  library setup time                                  -0.04312    4.03187
+  data required time                                              4.03187
+  --------------------------------------------------------------------------
+  data required time                                              4.03187
+  data arrival time                                              -3.98869
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.04318
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[8][12][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_19
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94280/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115438/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U115439/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U115442/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U115447/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[12].u_adder/a_i[1] (ClusterPsumAdder_19)
+                                                       0.00000    1.43204 f
+  g_psum_adder[12].u_adder/U68/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[12].u_adder/U61/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[12].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[12].u_adder/U58/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[12].u_adder/U9/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[12].u_adder/U56/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[12].u_adder/U55/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[12].u_adder/U52/Z (AO21D0BWP30P140HVT)  0.10010    2.06592 f
+  g_psum_adder[12].u_adder/U8/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12627 r
+  g_psum_adder[12].u_adder/U49/Z (OA21D0BWP30P140HVT)  0.08517    2.21144 r
+  g_psum_adder[12].u_adder/U48/Z (OA21D0BWP30P140HVT)  0.07373    2.28518 r
+  g_psum_adder[12].u_adder/U47/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04622    2.33140 f
+  g_psum_adder[12].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09984    2.43124 f
+  g_psum_adder[12].u_adder/U36/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06035    2.49159 r
+  g_psum_adder[12].u_adder/U31/Z (OA21D0BWP30P140HVT)  0.08624    2.57783 r
+  g_psum_adder[12].u_adder/U27/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.62540 f
+  g_psum_adder[12].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07013    2.69552 r
+  g_psum_adder[12].u_adder/U24/Z (OA21D0BWP30P140HVT)  0.08756    2.78308 r
+  g_psum_adder[12].u_adder/U23/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.83077 f
+  g_psum_adder[12].u_adder/U22/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.90227 r
+  g_psum_adder[12].u_adder/U21/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.96754 f
+  g_psum_adder[12].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.05137 r
+  g_psum_adder[12].u_adder/U17/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.12325 f
+  g_psum_adder[12].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.21002 r
+  g_psum_adder[12].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.28772 f
+  g_psum_adder[12].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.37554 r
+  g_psum_adder[12].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.45338 f
+  g_psum_adder[12].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.53960 r
+  g_psum_adder[12].u_adder/U13/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.60480 f
+  g_psum_adder[12].u_adder/U12/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.71669 r
+  g_psum_adder[12].u_adder/sum_o[31] (ClusterPsumAdder_19) <-
+                                                       0.00000    3.71669 r
+  U84577/Z (MUX2D0BWP30P140HVT)                        0.13835    3.85504 r
+  U136240/Z (MUX2D0BWP30P140HVT)                       0.11729    3.97233 r
+  psum_reg[8][12][31]/D (DFCNQD1BWP30P140HVT)          0.00000    3.97233 r
+  data arrival time                                               3.97233
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[8][12][31]/CP (DFCNQD1BWP30P140HVT)         0.00000    4.07500 r
+  library setup time                                  -0.04479    4.03021
+  data required time                                              4.03021
+  --------------------------------------------------------------------------
+  data required time                                              4.03021
+  data arrival time                                              -3.97233
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.05788
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[0][12][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_19
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94280/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115438/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U115439/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U115442/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U115447/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[12].u_adder/a_i[1] (ClusterPsumAdder_19)
+                                                       0.00000    1.43204 f
+  g_psum_adder[12].u_adder/U68/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[12].u_adder/U61/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[12].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[12].u_adder/U58/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[12].u_adder/U9/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[12].u_adder/U56/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[12].u_adder/U55/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[12].u_adder/U52/Z (AO21D0BWP30P140HVT)  0.10010    2.06592 f
+  g_psum_adder[12].u_adder/U8/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12627 r
+  g_psum_adder[12].u_adder/U49/Z (OA21D0BWP30P140HVT)  0.08517    2.21144 r
+  g_psum_adder[12].u_adder/U48/Z (OA21D0BWP30P140HVT)  0.07373    2.28518 r
+  g_psum_adder[12].u_adder/U47/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04622    2.33140 f
+  g_psum_adder[12].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09984    2.43124 f
+  g_psum_adder[12].u_adder/U36/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06035    2.49159 r
+  g_psum_adder[12].u_adder/U31/Z (OA21D0BWP30P140HVT)  0.08624    2.57783 r
+  g_psum_adder[12].u_adder/U27/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.62540 f
+  g_psum_adder[12].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07013    2.69552 r
+  g_psum_adder[12].u_adder/U24/Z (OA21D0BWP30P140HVT)  0.08756    2.78308 r
+  g_psum_adder[12].u_adder/U23/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.83077 f
+  g_psum_adder[12].u_adder/U22/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.90227 r
+  g_psum_adder[12].u_adder/U21/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.96754 f
+  g_psum_adder[12].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.05137 r
+  g_psum_adder[12].u_adder/U17/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.12325 f
+  g_psum_adder[12].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.21002 r
+  g_psum_adder[12].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.28772 f
+  g_psum_adder[12].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.37554 r
+  g_psum_adder[12].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.45338 f
+  g_psum_adder[12].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.53960 r
+  g_psum_adder[12].u_adder/U13/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.60480 f
+  g_psum_adder[12].u_adder/U12/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.71669 r
+  g_psum_adder[12].u_adder/sum_o[31] (ClusterPsumAdder_19) <-
+                                                       0.00000    3.71669 r
+  U84577/Z (MUX2D0BWP30P140HVT)                        0.13835    3.85504 r
+  U136249/Z (MUX2D0BWP30P140HVT)                       0.11729    3.97233 r
+  psum_reg[0][12][31]/D (DFCNQD1BWP30P140HVT)          0.00000    3.97233 r
+  data arrival time                                               3.97233
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[0][12][31]/CP (DFCNQD1BWP30P140HVT)         0.00000    4.07500 r
+  library setup time                                  -0.04455    4.03045
+  data required time                                              4.03045
+  --------------------------------------------------------------------------
+  data required time                                              4.03045
+  data arrival time                                              -3.97233
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.05812
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[4][13][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_18
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94182/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115770/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U115771/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U115774/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U115779/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[13].u_adder/a_i[1] (ClusterPsumAdder_18)
+                                                       0.00000    1.43204 f
+  g_psum_adder[13].u_adder/U69/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[13].u_adder/U63/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[13].u_adder/U59/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[13].u_adder/U57/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[13].u_adder/U10/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[13].u_adder/U56/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[13].u_adder/U53/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[13].u_adder/U51/Z (AO21D0BWP30P140HVT)  0.10010    2.06592 f
+  g_psum_adder[13].u_adder/U9/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12627 r
+  g_psum_adder[13].u_adder/U48/Z (OA21D0BWP30P140HVT)  0.08517    2.21144 r
+  g_psum_adder[13].u_adder/U47/Z (OA21D0BWP30P140HVT)  0.07373    2.28518 r
+  g_psum_adder[13].u_adder/U46/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04622    2.33140 f
+  g_psum_adder[13].u_adder/U44/Z (AO21D0BWP30P140HVT)  0.09984    2.43124 f
+  g_psum_adder[13].u_adder/U42/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06035    2.49159 r
+  g_psum_adder[13].u_adder/U40/Z (OA21D0BWP30P140HVT)  0.08624    2.57783 r
+  g_psum_adder[13].u_adder/U35/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.62540 f
+  g_psum_adder[13].u_adder/U25/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07013    2.69552 r
+  g_psum_adder[13].u_adder/U24/Z (OA21D0BWP30P140HVT)  0.08756    2.78308 r
+  g_psum_adder[13].u_adder/U23/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.83077 f
+  g_psum_adder[13].u_adder/U22/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.90227 r
+  g_psum_adder[13].u_adder/U21/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.96754 f
+  g_psum_adder[13].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.05137 r
+  g_psum_adder[13].u_adder/U17/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.12325 f
+  g_psum_adder[13].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.21002 r
+  g_psum_adder[13].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.28772 f
+  g_psum_adder[13].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.37554 r
+  g_psum_adder[13].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.45338 f
+  g_psum_adder[13].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.53960 r
+  g_psum_adder[13].u_adder/U13/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.60480 f
+  g_psum_adder[13].u_adder/U12/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.71669 r
+  g_psum_adder[13].u_adder/sum_o[31] (ClusterPsumAdder_18) <-
+                                                       0.00000    3.71669 r
+  U84572/Z (MUX2D0BWP30P140HVT)                        0.13835    3.85504 r
+  U135215/Z (MUX2D0BWP30P140HVT)                       0.11729    3.97233 r
+  psum_reg[4][13][31]/D (DFCNQD1BWP30P140HVT)          0.00000    3.97233 r
+  data arrival time                                               3.97233
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[4][13][31]/CP (DFCNQD1BWP30P140HVT)         0.00000    4.07500 r
+  library setup time                                  -0.04449    4.03051
+  data required time                                              4.03051
+  --------------------------------------------------------------------------
+  data required time                                              4.03051
+  data arrival time                                              -3.97233
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.05818
+
+
+  Startpoint: tmp_fuse_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: psum_reg[5][12][31]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  MacroClockGate_1_163
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  cluster_top        ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+  ClusterPsumAdder_19
+                     ZeroWireload          tcbn22ullbwp30p140hvtssg0p72v0c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                              0.00000    0.00000
+  clock network delay (ideal)                          0.20000    0.20000
+  tmp_fuse_q_reg[1]/CP (DFCNQD1BWP30P140HVT)           0.00000    0.20000 r
+  tmp_fuse_q_reg[1]/Q (DFCNQD1BWP30P140HVT)            0.20615    0.40615 f
+  U80474/ZN (NR2D0BWP30P140HVT)                        0.15772    0.56386 r
+  U115389/ZN (NR2OPTPAD1BWP30P140HVT)                  0.17774    0.74160 f
+  U94280/ZN (ND2D0P7BWP30P140HVT)                      0.07648    0.81808 r
+  U115438/ZN (ND2D1BWP30P140HVT)                       0.21704    1.03512 f
+  U115439/ZN (AOI22D0P7BWP30P140HVT)                   0.21196    1.24708 r
+  U115442/ZN (ND4D1BWP30P140HVT)                       0.07467    1.32175 f
+  U115447/ZN (IND4D2BWP30P140HVT)                      0.11029    1.43204 f
+  g_psum_adder[12].u_adder/a_i[1] (ClusterPsumAdder_19)
+                                                       0.00000    1.43204 f
+  g_psum_adder[12].u_adder/U68/ZN (NR2D0BWP30P140HVT)  0.08863    1.52066 r
+  g_psum_adder[12].u_adder/U61/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06176    1.58242 f
+  g_psum_adder[12].u_adder/U60/Z (AO21D0BWP30P140HVT)  0.10065    1.68307 f
+  g_psum_adder[12].u_adder/U58/Z (AO21D0BWP30P140HVT)  0.09006    1.77313 f
+  g_psum_adder[12].u_adder/U9/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06018    1.83331 r
+  g_psum_adder[12].u_adder/U56/Z (OA21D0BWP30P140HVT)  0.08622    1.91954 r
+  g_psum_adder[12].u_adder/U55/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04628    1.96581 f
+  g_psum_adder[12].u_adder/U52/Z (AO21D0BWP30P140HVT)  0.10010    2.06592 f
+  g_psum_adder[12].u_adder/U8/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06036    2.12627 r
+  g_psum_adder[12].u_adder/U49/Z (OA21D0BWP30P140HVT)  0.08517    2.21144 r
+  g_psum_adder[12].u_adder/U48/Z (OA21D0BWP30P140HVT)  0.07373    2.28518 r
+  g_psum_adder[12].u_adder/U47/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04622    2.33140 f
+  g_psum_adder[12].u_adder/U45/Z (AO21D0BWP30P140HVT)  0.09984    2.43124 f
+  g_psum_adder[12].u_adder/U36/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.06035    2.49159 r
+  g_psum_adder[12].u_adder/U31/Z (OA21D0BWP30P140HVT)  0.08624    2.57783 r
+  g_psum_adder[12].u_adder/U27/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04757    2.62540 f
+  g_psum_adder[12].u_adder/U26/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07013    2.69552 r
+  g_psum_adder[12].u_adder/U24/Z (OA21D0BWP30P140HVT)  0.08756    2.78308 r
+  g_psum_adder[12].u_adder/U23/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.04769    2.83077 f
+  g_psum_adder[12].u_adder/U22/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.07150    2.90227 r
+  g_psum_adder[12].u_adder/U21/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06527    2.96754 f
+  g_psum_adder[12].u_adder/U7/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08383    3.05137 r
+  g_psum_adder[12].u_adder/U17/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.07187    3.12325 f
+  g_psum_adder[12].u_adder/U6/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08678    3.21002 r
+  g_psum_adder[12].u_adder/U5/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07769    3.28772 f
+  g_psum_adder[12].u_adder/U4/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08782    3.37554 r
+  g_psum_adder[12].u_adder/U3/ZN (OAI21D1BWP30P140HVT)
+                                                       0.07784    3.45338 f
+  g_psum_adder[12].u_adder/U2/ZN (AOI21D0P7BWP30P140HVT)
+                                                       0.08622    3.53960 r
+  g_psum_adder[12].u_adder/U13/ZN (OAI21D0P7BWP30P140HVT)
+                                                       0.06520    3.60480 f
+  g_psum_adder[12].u_adder/U12/ZN (XNR2D0BWP30P140HVT)
+                                                       0.11189    3.71669 r
+  g_psum_adder[12].u_adder/sum_o[31] (ClusterPsumAdder_19) <-
+                                                       0.00000    3.71669 r
+  U84577/Z (MUX2D0BWP30P140HVT)                        0.13835    3.85504 r
+  U136245/Z (MUX2D0BWP30P140HVT)                       0.11729    3.97233 r
+  psum_reg[5][12][31]/D (DFCNQD1BWP30P140HVT)          0.00000    3.97233 r
+  data arrival time                                               3.97233
+
+  clock clock (rise edge)                              4.00000    4.00000
+  clock network delay (ideal)                          0.20000    4.20000
+  clock uncertainty                                   -0.12500    4.07500
+  psum_reg[5][12][31]/CP (DFCNQD1BWP30P140HVT)         0.00000    4.07500 r
+  library setup time                                  -0.04449    4.03051
+  data required time                                              4.03051
+  --------------------------------------------------------------------------
+  data required time                                              4.03051
+  data arrival time                                              -3.97233
+  --------------------------------------------------------------------------
+  slack (MET)                                                     0.05818
+
+
+1

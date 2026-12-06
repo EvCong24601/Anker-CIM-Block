@@ -1,0 +1,6 @@
+case_index	case	shape	reference_dir
+0	W8A8_os511_to_os128	0	/scratch/wcwu/anker/fsdb/119287_1_W8A8_tt85_pt_gls.LxeG9AV7
+1	W8A8_os1_ws64_x64	1	/scratch/wcwu/anker/fsdb/119287_1_W8A8_tt85_pt_remaining.rX72fkh1/W8A8_os1_ws64_x64/gls
+2	W8A8_os1_ws1_as1_x1024	2	/scratch/wcwu/anker/fsdb/119287_1_W8A8_tt85_pt_remaining.rX72fkh1/W8A8_os1_ws1_as1_x1024/gls
+3	W8A8_os32_ws16_x128	3	/scratch/wcwu/anker/fsdb/119287_1_W8A8_tt85_pt_remaining.rX72fkh1/W8A8_os32_ws16_x128/gls
+4	W8A8_os32_as16_x128	4	/scratch/wcwu/anker/fsdb/119287_1_W8A8_tt85_pt_remaining.rX72fkh1/W8A8_os32_as16_x128/gls
