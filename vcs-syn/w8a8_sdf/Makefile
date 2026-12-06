@@ -34,7 +34,7 @@ TB_SOURCES := $(addprefix $(TB_DIR)/,cluster_pkg.sv hdsram256w512btop.sv tb_powe
 TB_INCLUDES := $(TB_DIR)/include/cluster_channel_driver.svh
 SDF_BUILD := $(BUILD)$(if $(strip $(PT_SDF)),/external)
 NORMALIZED_SDF := $(SDF_BUILD)/cluster_top.syn.sdf
-SIMV := $(BUILD)/simv
+SIMV := $(SDF_BUILD)/simv
 
 .PHONY: help list sdf build run
 help:
@@ -62,9 +62,8 @@ $(NORMALIZED_SDF): $(RAW_SDF) $(TB_DIR)/normalize_pt_sram.pl $(SDF_REFRESH)
 	$(PERL) "$(TB_DIR)/normalize_pt_sram.pl" "$<" > "$@" 2> "$(SDF_BUILD)/sram_sdf_checks.log"
 	test -s "$@"
 
-$(SIMV): $(NETLIST) $(TB_SOURCES) $(TB_INCLUDES) $(STD_HVT) $(STD_SVT) $(STD_LVT)
-	mkdir -p "$(BUILD)"
-	cd "$(BUILD)" && $(VCS) -full64 -sverilog -top tb_power -debug_access+all -debug_region+cell+lib \
+$(SIMV): $(NORMALIZED_SDF) $(NETLIST) $(TB_SOURCES) $(TB_INCLUDES) $(STD_HVT) $(STD_SVT) $(STD_LVT)
+	cd "$(SDF_BUILD)" && $(VCS) -full64 -sverilog -top tb_power -debug_access+all -debug_region+cell+lib \
 		+neg_tchk -timescale=1ns/1ps '+incdir+$(TB_DIR)' \
 		"$(TB_DIR)/cluster_pkg.sv" "$(TB_DIR)/hdsram256w512btop.sv" \
 		"$(STD_HVT)" "$(STD_SVT)" "$(STD_LVT)" "$(NETLIST)" "$(TB_DIR)/tb_power.sv" \
@@ -80,7 +79,7 @@ run: $(NORMALIZED_SDF) $(SIMV)
 	cd "$(RUN)" && "$(SIMV)" +P=5 +CASE=$(CASE) +FSDB="$(RUN)/compute.fsdb" +sdfverbose -l sim.log
 	grep -q '^SDF end: tb_power.dut MAXIMUM' "$(RUN)/sim.log"
 	grep -q '^PASS gate case=$(CASE) precision=5 ' "$(RUN)/sim.log"
-	@annotation="$(RUN)/sdf_annotate.log"; if [ ! -s "$$annotation" ]; then annotation="$(BUILD)/sdf_annotate.log"; fi; \
+	@annotation="$(RUN)/sdf_annotate.log"; if [ ! -s "$$annotation" ]; then annotation="$(SDF_BUILD)/sdf_annotate.log"; fi; \
 		grep -Eq 'Total errors:.* 0$$' "$$annotation"
 	test -s "$(RUN)/compute.fsdb" && test -s "$(RUN)/issue_windows.txt" && test -s "$(RUN)/window.txt"
 	touch "$(RUN)/sim.ok"
