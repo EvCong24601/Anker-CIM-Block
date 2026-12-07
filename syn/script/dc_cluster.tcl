@@ -59,7 +59,13 @@ if {[catch {
         [file join $SINGLE_MACRO_PATH rtl MacroClockGate.sv] \
         [file join $RTL_PATH ClusterReduceTree.sv] \
         [file join $RTL_PATH cluster_top.sv]]
-    if {![analyze -format sverilog -define {SYNTHESIS CLUSTER_MAPPED_SINGLEMACRO} $rtl_files]} {
+    set rtl_defines {SYNTHESIS CLUSTER_MAPPED_SINGLEMACRO}
+    current_design SingleMacro
+    # Older mapped netlists expose a separate configuration reset pin.
+    if {[sizeof_collection [get_ports -quiet rstn_config]] != 0} {
+        lappend rtl_defines CLUSTER_MAPPED_SINGLEMACRO_CONFIG_RESET
+    }
+    if {![analyze -format sverilog -define $rtl_defines $rtl_files]} {
         error "Could not analyze Cluster RTL"
     }
     if {![elaborate $top]} {

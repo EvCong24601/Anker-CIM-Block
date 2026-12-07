@@ -10,7 +10,7 @@ Cluster/Macro/ReduceTree 的功能复位 `reset_n`（原 `reset`）为低有效�
 
 ### SRAM 配置
 
-- `rstn_config`（输入，1 bit）是独立于 `reset_n` 的低有效异步配置复位，清零 SRAM 配置寄存器、8 个 Macro 的本地修复码和 `mbist_repair_done_o`。
+- 统一的低有效异步复位 `reset_n` 同时清零 SRAM 配置寄存器、8 个 Macro 的本地修复码和 `mbist_repair_done_o`。
 - `timing_config_i[7:0]`（输入，8 bit）连接 SRAM 宏的 `timing_config`。Cluster 在 `clock` 上升沿采样后广播到 8 个 Macro 内的全部 16 块 SRAM。
 - `waen_i` 和 `raen_i`（输入，各 1 bit）分别连接 SRAM 宏的 `waen` 和 `raen` 配置引脚，采样与广播方式同上。v2 行为模型使用固定访问时序，随附测试平台把这三个配置输入都置零。
 
@@ -22,7 +22,7 @@ Cluster/Macro/ReduceTree 的功能复位 `reset_n`（原 `reset`）为低有效�
 - `mbist_test_memory_valid_o`（输出，1 bit）为 1 表示两块 SRAM 的逻辑数据在当前修复映射下均通过。`mbist_out_of_repair_o`（输出，1 bit）为 1 表示至少一块 SRAM 报告超出单个子块的单列修复能力。完成后两个标志均为 0 表示存在可修复的错误。
 - `mbist_test_error_sbk_o[63:0]`（输出，64 bit）为本轮所选 Macro 的 8 个子块错误报告。`mbist_test_red_sbk_i[63:0]`（输入，64 bit）为同样布局的修复码。每字节的 bit 7 表示报告有效或使能修复，bits 6:0 是子块内的普通列号（0～127）。
 - `mbist_repair_we_i`（输入，1 bit）为 1 的每个 `clock` 上升沿都把完整 64-bit 修复码写入当前 ID 所选 Macro 的本地寄存器。为 0 时各 Macro 保持已有修复码。修复写入和测试启动分别控制。
-- `mbist_repair_done_o[7:0]`（输出，8 bit）的 bit M 对应 Macro M。写入沿 N 清零该位，N+3 沿置位。该位保持到同一 Macro 再次写入或 `rstn_config` 复位。这个标志由 Cluster 的固定延迟产生，修复效果通过 MBIST 复测确认。
+- `mbist_repair_done_o[7:0]`（输出，8 bit）的 bit M 对应 Macro M。写入沿 N 清零该位，N+3 沿置位。该位保持到同一 Macro 再次写入或 `reset_n` 复位。这个标志由 Cluster 的固定延迟产生，修复效果通过 MBIST 复测确认。
 
 修复码和错误报告的字节索引均为 `4*bank + sbk`，字节 0 从总线最低位开始。低 512-bit SRAM 对应 `bank=0` 和总线 `[31:0]`，高 512-bit SRAM 对应 `bank=1` 和总线 `[63:32]`。每块 SRAM 的 `sbk=0～3` 按列号从低到高排列，每个子块有 128 根普通位线和一根冗余位线。端口与位序见 [cluster_top.sv](RTL/cluster/rtl/cluster_top.sv) 和 [MacroWeightSRAM.sv](RTL/macro/rtl/MacroWeightSRAM.sv)。
 

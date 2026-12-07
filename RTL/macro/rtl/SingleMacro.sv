@@ -8,7 +8,6 @@ module SingleMacro #(
 ) (
   input  logic          clock,
   input  logic          reset_n,
-  input  logic          rstn_config,
   input  logic [7:0]    timing_config,
   input  logic          waen,
   input  logic          raen,
@@ -41,6 +40,9 @@ module SingleMacro #(
 );
   import single_macro_pkg::*;
 
+  wire rstn_config;
+  assign rstn_config = reset_n;
+
   logic         in_valid;  // Valid request at the input boundary.
   logic [511:0] activation_in;  // Registered ACT digits shared by all OCs.
   logic         mode_w2_in, mode_w4_in, mode_w8_in;
@@ -63,7 +65,7 @@ module SingleMacro #(
   assign issue = cim_ren && (|cim_oc_mask);
   assign write_active = sram_wen && !(&sram_wmask);
   // The selected Macro writes its repair map only when repair_we is asserted.
-  // Otherwise it holds the map until rstn_config; launch is a separate pulse.
+  // Otherwise it holds the map until reset; launch is a separate pulse.
   logic [63:0] repair_config;
   logic mbist_start;
   always_ff @(posedge clock or negedge rstn_config) begin

@@ -28,7 +28,6 @@ module cluster_top #(
 ) (
   input logic clock,
   input logic reset_n,
-  input logic rstn_config,
   input cluster_pkg::cluster_ctrl_t cmd_i,
   input logic cmd_valid_i,
   output wire cmd_ready_o,
@@ -58,7 +57,7 @@ module cluster_top #(
   // the selected Macro's repair register on the rising edge; low holds all
   // eight maps. This write is independent of start. Byte 4*bank+sbk selects
   // one 128-column subbank,
-  // low SRAM first. Other Macros retain their maps until selected or rstn_config.
+  // low SRAM first. Other Macros retain their maps until selected or reset.
   // Read the registered result at done && !busy; reload weights after MBIST.
   input  logic [2:0]  mbist_macro_id_i,
   input  logic [63:0] mbist_test_red_sbk_i,
@@ -73,8 +72,10 @@ module cluster_top #(
   output logic        mbist_out_of_repair_o
 );
   import cluster_pkg::*;
-  // Only the ready/issue arbitration needs a registered copy. The functional
-  // request itself is captured by the existing per-Macro SRAM latches.
+  wire rstn_config;
+  assign rstn_config = reset_n;
+
+  // Register SRAM activity for ready/issue arbitration.
   logic sram_cs_q;
   always_ff @(posedge clock or negedge reset_n) begin
     if (!reset_n) sram_cs_q <= 1'b0;
@@ -729,7 +730,9 @@ module cluster_top #(
 `endif
       .clock(clock),
       .reset_n(reset_n),
-      .rstn_config(rstn_config),
+`ifdef CLUSTER_MAPPED_SINGLEMACRO_CONFIG_RESET
+      .rstn_config(reset_n),
+`endif
       .timing_config(timing_config_q),
       .waen(waen_q),
       .raen(raen_q),

@@ -5,7 +5,7 @@ module tb_ClusterMbist #(parameter bit USE_CLOCK_GATING = 1);
   // The pipelined comparisons overlap the next SRAM operation.
   localparam int MBIST_MIN_CYCLES = 9400;
   localparam int MBIST_TIMEOUT_CYCLES = 9600;
-  logic clock = 0, reset_n = 0, rstn_config = 0;
+  logic clock = 0, reset_n = 0;
   always #5 clock = !clock;
   cluster_ctrl_t cmd_i = '0;
   logic cmd_valid_i = 0, act_valid_i = 0, weight_valid_i = 0;
@@ -168,7 +168,6 @@ module tb_ClusterMbist #(parameter bit USE_CLOCK_GATING = 1);
   initial begin
     repeat (3) @(negedge clock);
     reset_n = 1;
-    rstn_config = 1;
     if (mbist_repair_done_o !== '0) $fatal(1, "repair done reset value");
     timing_config_i = 8'hA5;
     waen_i = 1;
@@ -237,24 +236,18 @@ module tb_ClusterMbist #(parameter bit USE_CLOCK_GATING = 1);
     repeat (20) @(negedge clock);
     write_repair(0, 64'h9182736455aacc33);
     if (dut.g_macro[0].u_macro.repair_config !== 64'h9182736455aacc33)
-      $fatal(1, "Macro0 repair setup before logic reset");
+      $fatal(1, "Macro0 repair setup before system reset");
     reset_n = 0;
-    @(negedge clock);
-    if ({mbist_test_busy_o, mbist_test_done_o, dut.bist_busy} !== '0 ||
-        dut.g_macro[5].u_macro.repair_config !== REPAIR5 ||
-        dut.g_macro[0].u_macro.repair_config !== 64'h9182736455aacc33 ||
-        mbist_repair_done_o !== 8'hA1)
-      $fatal(1, "logic reset changed independent repair configuration");
-    rstn_config = 0;
-    @(negedge clock);
-    if ({dut.timing_config_q, dut.waen_q, dut.raen_q,
+    #1;
+    if ({mbist_test_busy_o, mbist_test_done_o, dut.bist_busy,
+         dut.timing_config_q, dut.waen_q, dut.raen_q,
          dut.g_macro[5].u_macro.repair_config,
          dut.g_macro[0].u_macro.repair_config,
          dut.g_macro[7].u_macro.repair_config,
          mbist_repair_done_o} !== '0)
-      $fatal(1, "configuration reset did not clear timing and repair registers");
+      $fatal(1, "system reset did not asynchronously clear MBIST and configuration state");
+    @(negedge clock);
     reset_n = 1;
-    rstn_config = 1;
     launch(7, 0);
     finish_test(7);
     if ({mbist_test_memory_valid_o,mbist_out_of_repair_o,mbist_test_error_sbk_o} !== {2'b10,64'd0})
@@ -300,11 +293,13 @@ module tb_ClusterMbist #(parameter bit USE_CLOCK_GATING = 1);
     if (mbist_repair_done_o !== 8'h03 ||
         dut.g_macro[0].u_macro.repair_config !== 64'h5555666677778888)
       $fatal(1, "latest repair completion missing");
-    rstn_config = 0;
+    reset_n = 0;
     #1;
-    if (mbist_test_done_o !== 1 || mbist_test_busy_o !== 0 ||
-        {dut.timing_config_q, dut.waen_q, dut.raen_q} !== '0)
-      $fatal(1, "configuration reset changed MBIST status or missed timing registers");
+    if ({mbist_test_done_o, mbist_test_busy_o, mbist_test_memory_valid_o,
+         mbist_out_of_repair_o, mbist_test_error_sbk_o, mbist_repair_done_o,
+         dut.timing_config_q, dut.waen_q, dut.raen_q,
+         dut.g_macro[0].u_macro.repair_config, dut.g_macro[1].u_macro.repair_config} !== '0)
+      $fatal(1, "system reset did not clear completed MBIST and configuration state");
     $display("PASS cluster MBIST gating=%d compute latency=%d", USE_CLOCK_GATING, after_latency);
     $finish;
   end

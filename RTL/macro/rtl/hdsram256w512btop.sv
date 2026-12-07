@@ -41,10 +41,10 @@ module hdsram256w512btop (
     input raen,
 
     // Spare-column observation for the single read port. MBIST pin.
-    output reg redsbk0OUT,
-    output reg redsbk1OUT,
-    output reg redsbk2OUT,
-    output reg redsbk3OUT
+    output wire redsbk0OUT,
+    output wire redsbk1OUT,
+    output wire redsbk2OUT,
+    output wire redsbk3OUT
 );
 
     localparam integer BANKS = 4;
@@ -58,6 +58,7 @@ module hdsram256w512btop (
     integer p;
     integer physical_index;
     reg [511:0] DOUT_0;
+    reg [3:0] spare_data_q;
 
     reg [PHYSICAL_BITS_PER_BANK-1:0] physical_mem [0:PHYSICAL_ROWS-1];
 
@@ -192,12 +193,7 @@ module hdsram256w512btop (
                         // read masks, including the two half-read modes.
                         for (b = 0; b < BANKS; b = b + 1) begin
                             physical_index = b * WORD_LINES + ADDR;
-                            case (b)
-                                0: redsbk0OUT <= physical_mem[physical_index][128];
-                                1: redsbk1OUT <= physical_mem[physical_index][128];
-                                2: redsbk2OUT <= physical_mem[physical_index][128];
-                                3: redsbk3OUT <= physical_mem[physical_index][128];
-                            endcase
+                            spare_data_q[b] <= physical_mem[physical_index][128];
                         end
                     end
 
@@ -205,10 +201,7 @@ module hdsram256w512btop (
                     // not alter the array, but make the sampled output X.
                     default: begin
                         DOUT_0 <= {512{1'bx}};
-                        redsbk0OUT <= 1'bx;
-                        redsbk1OUT <= 1'bx;
-                        redsbk2OUT <= 1'bx;
-                        redsbk3OUT <= 1'bx;
+                        spare_data_q <= 4'bxxxx;
                     end
                 endcase
             end
@@ -221,12 +214,10 @@ module hdsram256w512btop (
             // corrupting a physical row speculatively.
             default: begin
                 DOUT_0 <= {512{1'bx}};
-                redsbk0OUT <= 1'bx;
-                redsbk1OUT <= 1'bx;
-                redsbk2OUT <= 1'bx;
-                redsbk3OUT <= 1'bx;
+                spare_data_q <= 4'bxxxx;
             end
         endcase
     end
     assign #0.8ns DOUT = DOUT_0;
+    assign #0.8ns {redsbk3OUT, redsbk2OUT, redsbk1OUT, redsbk0OUT} = spare_data_q;
 endmodule
