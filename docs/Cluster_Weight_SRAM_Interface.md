@@ -28,7 +28,7 @@
 `reset_n` 同时复位广播配置寄存器、各 Macro 的修复寄存器、顶层 8 位修复完成标志以及 MBIST 控制和结果。释放后，广播配置继续逐拍采样；修复码只在 `mbist_repair_we_i=1` 时写入被当前 `mbist_macro_id_i` 选中的 Macro。修复完成标志在写入后的第 3 个时钟沿置位。
 ## 当前参考模型时序
 
-`MacroWeightSRAM` 在上升沿采样读写请求。普通读的采样沿同时锁存组号和 OC 编号，沿后 `sram_rd_valid` 置 1，v3 模型的读数据在沿后 0.8 ns 更新。同一时钟周期返回响应，支持每拍一笔请求。
+`MacroWeightSRAM` 在上升沿采样读写请求。Cluster 在普通读的采样沿锁存组号和 OC 编号，并在沿后置 `sram_rd_valid=1`。v3 仿真模型的 SRAM `DOUT` 在沿后 0.8 ns 更新，随后经读回 MUX 到达 `sram_rd_data`。接收端在下一上升沿采样数据和 valid，接口支持每拍一笔请求。
 
 采样之后，输入可以切到下一组、OC 或行，也可以改变片选和读写方向。当前响应按已锁存的组号和 OC 返回。下一沿若仍为读，则发布下一响应。空闲或写周期的读有效和读数据都为 0。低有效异步复位 `reset_n` 清除响应有效及标签，SRAM 阵列保留数据。上层应在复位期间保持 `sram_cs_en=0`。直接使用 SingleMacro 时，上层应在复位期间将 `cim_ren`、`sram_wen` 和 `sram_ren` 置 0。
 
@@ -36,7 +36,7 @@ CIM 刷新在 Macro 接受输入的 C0 沿同步读 SRAM 并寄存 ACT，C1 保�
 
 常规访问与 CIM 计算分阶段使用同一 SRAM，无并发双端口能力。片选期间 cmd_ready_o 为零；若常规访问与有效 Command、活动计算批次重叠，仿真报告 CLUSTER_SRAM_PROTOCOL 错误，禁止将其当作静默仲裁。
 
-有效写入只使实际写入的 Macro 的输出行标签失效。常规读更新组内四个 Macro 的行标签，并将本次选中的 OC 标为该行已读。CIM 刷新按 `cim_macro_oc_mask` 更新 SRAM 读出。行地址相同但有 OC 尚未读出时，Macro 在计算发射沿补读缺少的 OC。
+有效写入只使实际写入的 Macro 的输出行标签失效。普通读在组内四个 Macro 上将 `sram_bank_sel` 解码为 one-hot `sram_roc_mask`，并将每个 Macro 的已读 OC 记录重置为这次选中的 OC。该 OC 的 256-bit 读出切片更新，其余切片保持原值。CIM 刷新按 `cim_macro_oc_mask` 读取所需 OC。同一行的后续计算可在发射沿补读尚未有效的 OC。
 
 ## 回归和日志
 

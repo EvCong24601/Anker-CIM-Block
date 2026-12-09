@@ -62,7 +62,7 @@ python RTL/cluster/tb/py/run_sram_regression.py --csa-golden --full
 
 ## 常规 SRAM 访问扩展
 
-`sram_wmask[c]` 控制 OC c 的 32 B 写入，`1` 保持、`0` 写入。`sram_ren` 和 `sram_raddr[7:0]` 使用共享读路径，`sram_rdata[1023:0]` 返回整行。有效写入清除读出行记录，全屏蔽写保持状态。常规读更新输出行号并标记全部 OC 可复用。详见 [Cluster 常规权重 SRAM 规格](../../docs/Cluster_Weight_SRAM_Interface.md)。
+`sram_wmask[c]` 控制本地 OC c 的 32 B 写入，`1` 保持、`0` 写入。常规读在 `sram_ren=1` 时采样 `sram_raddr[7:0]`，并按高有效的 `sram_roc_mask[3:0]` 读取本地 OC。读响应期间，`sram_rdata[256*c+:256]` 只有在 `sram_roc_mask[c]=1` 时才更新为本次读取的数据。其余切片保留 SRAM 的旧读出，响应周期外 `sram_rdata` 为零。独立使用 SingleMacro 时，整行读取需将 `sram_roc_mask` 接为 `4'hf`。常规读以本次掩码重新记录该行的有效 OC，同一行的后续计算可补读其他 OC。有效写入清除读出行记录，全屏蔽写保持记录。详见 [Cluster 常规权重 SRAM 规格](../../docs/Cluster_Weight_SRAM_Interface.md)。
 
 每个 primitive、写行、计算 phase、复位及负向 case 开始打印 CASE_START、仿真时间 ns 和描述；随机计算包含精度、符号、phase、mask、行号和刷新/复用参数。
 

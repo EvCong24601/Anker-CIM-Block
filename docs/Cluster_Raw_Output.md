@@ -172,7 +172,7 @@ DW 按每个 ACT plane 的 K=256 排布，W2/W4/W8 分别使用 2/4/8 个完整 
 
 SingleMacro 始终使用完整权重行，ACT bank 时钟按 W2/W4/W8 分别为 `111/011/001`，仅在有效 issue 时捕获所需 bank。每次计算使用全部 16 个 physical pair，无 DW 专用 bit/pair mask，也无 DW correction 缩放。缓存和当拍直通共享按精度选槽逻辑，Macro 延迟仍为两拍。
 
-每条Macro权重行按四个OC连续排列：OC0为sram_wrdata[255:0]，OC1为[511:256]，OC2为[767:512]，OC3为[1023:768]。OC c的K元素j存放在sram_wrdata[256*c+W*j+:W]，元素0位于该OC区域LSB。sram_wmask[c]对应同编号OC，1保持、0写入。
+每个 Macro 的本地 1024-bit 权重行按 OC0～OC3 从低位到高位排列，每个 OC 占 256 bit。通过 Cluster 常规 SRAM 口装载时，`sram_bank_sel=c` 选择各 Macro 的本地 OC c。组内第 i 个 Macro 的元素 j 放在 `sram_wrdata[256*i+W*j+:W]`，其中 W 为权重位宽，元素 0 位于该片段的最低位。`sram_wmask[i]=1` 保持该 Macro 的 OC c，`0` 允许写入。读回使用相同的 Macro 顺序。
 
 SingleMacro的四个局部phase结果同样按OC从低位排列：cim_odata[18*c+:18]。Cluster内部先按Macro编号拼接，每个Macro占72bit，Macro0位于macro_data[71:0]。
 
