@@ -39,6 +39,8 @@ module cluster_top #(
   output wire act_ready_o,
   input logic sram_cs_en,
   input logic sram_wr_en,
+  // One OC at a common row across Macro 0..3 or Macro 4..7.
+  // Each 256-bit bus slice and its active-high write mask bit select a Macro.
   input logic sram_macro_group,
   input logic [1:0] sram_bank_sel,
   input logic [7:0] sram_row_addr,
@@ -221,11 +223,11 @@ module cluster_top #(
       context_address[write_context_slot] <= weight_raddr_i;
   end
   // ===== 4. Regular SRAM passthrough and protocol checks =====
-  wire [2:0] regular_macro_id;
+  wire [3:0] regular_oc_mask;
   wire regular_access;
   wire regular_read;
   wire regular_write;
-  wire [7:0] memory_wen;
+  wire [7:0] memory_wen, memory_ren;
   wire [8191:0] regular_read_data;
   // MBIST is issued with the functional interface idle. Capture the entire
   // request on a single start pulse. Ignore further pulses while busy.
@@ -307,25 +309,36 @@ module cluster_top #(
     endcase
   end
 
-  assign regular_macro_id = {sram_macro_group, sram_bank_sel};
+  assign regular_oc_mask = 4'b0001 << sram_bank_sel;
   assign regular_access = sram_cs_en && !mbist_test_busy_o;
   assign regular_read = regular_access && !sram_wr_en;
   assign regular_write = regular_access && sram_wr_en && !(&sram_wmask);
-  assign memory_wen = regular_write ? (8'd1 << regular_macro_id) : 8'd0;
-  // Register the response tag at request acceptance. Selected SRAM data
-  // settles after the v2 model's 1.5 ns CK delay in this response cycle.
-  // A synchronous consumer samples valid and data on the next rising edge.
-  logic [2:0] sram_response_macro;
+  assign memory_wen = !regular_write ? 8'b0 :
+      sram_macro_group ? {~sram_wmask, 4'b0} : {4'b0, ~sram_wmask};
+  assign memory_ren = !regular_read ? 8'b0 : sram_macro_group ? 8'hf0 : 8'h0f;
+  // The v3 SRAM samples on the request edge and updates DOUT in this cycle.
+  // Use the captured group and OC while the next request is being driven.
+  logic sram_response_group;
+  logic [1:0] sram_response_oc;
   always_ff @(posedge clock or negedge reset_n) begin
     if (!reset_n) begin
       sram_rd_valid <= 0;
-      sram_response_macro <= '0;
+      sram_response_group <= 0;
+      sram_response_oc <= '0;
     end else begin
       sram_rd_valid <= regular_read;
-      if (regular_read) sram_response_macro <= regular_macro_id;
+      if (regular_read) begin
+        sram_response_group <= sram_macro_group;
+        sram_response_oc <= sram_bank_sel;
+      end
     end
   end
-  assign sram_rd_data = sram_rd_valid ? regular_read_data[1024*sram_response_macro+:1024] : 1024'b0;
+  for (genvar lane = 0; lane < 4; lane++) begin : g_sram_response
+    wire [255:0] low_data = regular_read_data[1024*lane+256*sram_response_oc+:256];
+    wire [255:0] high_data = regular_read_data[1024*(lane+4)+256*sram_response_oc+:256];
+    assign sram_rd_data[256*lane+:256] = !sram_rd_valid ? 256'b0 :
+                                         sram_response_group ? high_data : low_data;
+  end
 `ifndef SYNTHESIS
   always @(posedge clock)
     if (reset_n) begin
@@ -755,10 +768,13 @@ module cluster_top #(
       .cim_phase(2'(phase)),
       .sram_wen(memory_wen[m]),
       .sram_waddr(sram_row_addr),
-      .sram_wdata(sram_wrdata),
-      .sram_wmask(sram_wmask),
-      .sram_ren(regular_read && regular_macro_id == m),
+      .sram_wdata({4{sram_wrdata[256*(m%4)+:256]}}),
+      .sram_wmask(~regular_oc_mask),
+      .sram_ren(memory_ren[m]),
       .sram_raddr(sram_row_addr),
+`ifndef CLUSTER_MAPPED_SINGLEMACRO
+      .sram_roc_mask(regular_oc_mask),
+`endif
       .sram_rdata(regular_read_data[1024*m+:1024]),
       .cim_odata(macro_data[72*m+:72]),
       .cim_odata_valid(macro_valid[m]),
@@ -1088,7 +1104,7 @@ module cluster_top #(
       end
       for (int m = 0; m < 8; m++) begin
         if (memory_wen[m] || bist_select[m]) hold_valid[m] <= 0;
-        else if (regular_read && regular_macro_id == m) begin
+        else if (memory_ren[m]) begin
           hold_valid[m] <= 1;
           hold_addr[m]  <= sram_row_addr;
         end else if (ren[m] && station[m]) begin

@@ -137,9 +137,9 @@ for (genvar macro_id = 0; macro_id < 8; macro_id++) begin : g_check_macro_gate
                 dut.g_macro[macro_id].u_macro.csa_valid || dut.g_macro[macro_id].u_macro.cim_odata_valid;
       read_ocs = '0;
       if (dut.memory_wen[macro_id]) retained_ocs <= '0;
-      else if (dut.regular_read && dut.regular_macro_id == macro_id) begin
-        read_ocs = 4'hf;
-        retained_ocs <= 4'hf;
+      else if (sram_cs_en && !sram_wr_en && sram_macro_group == 1'(macro_id / 4)) begin
+        read_ocs = 4'b0001 << sram_bank_sel;
+        retained_ocs <= read_ocs;
       end else if (dut.ren[macro_id]) begin
         read_ocs = dut.command.cim_macro_oc_mask[4*macro_id+:4];
         if (dut.station[macro_id]) retained_ocs <= read_ocs;

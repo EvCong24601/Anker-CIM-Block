@@ -27,6 +27,7 @@ module SingleMacro #(
   input  logic [   3:0] sram_wmask,
   input  logic          sram_ren,
   input  logic [   7:0] sram_raddr,
+  input  logic [   3:0] sram_roc_mask,
   output wire  [1023:0] sram_rdata,
   output logic [  71:0] cim_odata,
   output logic          cim_odata_valid,
@@ -155,7 +156,7 @@ module SingleMacro #(
   wire same_held_row = hold_valid && (held_address == cim_raddr);
   wire [3:0] missing_ocs = cim_oc_mask & ~held_oc_mask;
   assign sram_read_enable = issue && (cim_station || (same_held_row && (|missing_ocs)));
-  wire [3:0] sram_read_oc_mask = sram_ren ? 4'hf : cim_station ? cim_oc_mask : missing_ocs;
+  wire [3:0] sram_read_oc_mask = sram_ren ? sram_roc_mask : cim_station ? cim_oc_mask : missing_ocs;
   // Both refresh and reuse consume the SRAM's retained read output.
   // There is no second 1024-bit weight data register after the SRAM.
   // Keep weight precompute inputs stable across bubbles. Each OC qualifies
@@ -184,7 +185,7 @@ module SingleMacro #(
     else sram_response_valid <= sram_ren;
   assign sram_rdata = sram_response_valid ? sram_read_data : 1024'b0;
 
-  // Only the selected OC slices of the SRAM output update on a compute read.
+  // Only the selected OC slices of the SRAM output update on a read.
   // Track slices for the current row so a same-row OC change can fetch any
   // missing slice at the issue edge. A write invalidates the retained row.
   always_ff @(posedge memory_clock or negedge reset_n) begin

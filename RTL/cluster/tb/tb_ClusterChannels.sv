@@ -539,13 +539,15 @@ module tb_ClusterChannels;
     reset_n = 1;
     // All weights enter through the real public SRAM write port.
     for (int addr = 0; addr < preload_rows; addr++)
-    for (int m = 0; m < 8; m++) begin
+    for (int group = 0; group < 2; group++)
+    for (int oc = 0; oc < 4; oc++) begin
       sram_cs_en = 1;
       sram_wr_en = 1;
-      sram_macro_group = 1'(m / 4);
-      sram_bank_sel = 2'(m % 4);
+      sram_macro_group = 1'(group);
+      sram_bank_sel = 2'(oc);
       sram_row_addr = 8'(addr);
-      for (int c = 0; c < 4; c++) for (int j = 0; j < 32; j++) sram_wrdata[256*c+8*j+:8] = 8'(row_byte(addr, m, c, j));
+      for (int lane = 0; lane < 4; lane++) for (int j = 0; j < 32; j++)
+        sram_wrdata[256*lane+8*j+:8] = 8'(row_byte(addr, 4*group+lane, oc, j));
       @(negedge clock);
     end
     sram_cs_en = 0;

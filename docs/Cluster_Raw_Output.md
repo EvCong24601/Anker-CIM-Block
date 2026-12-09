@@ -154,7 +154,7 @@ python RTL/cluster/tb/py/run_sram_regression.py --full --sim-dir ../cluster_tb_w
 
 ### Macro编号与控制字段
 
-Macro编号m为0～7。常规SRAM访问使用macro_id={sram_macro_group,sram_bank_sel}，即macro_id=4*sram_macro_group+sram_bank_sel。{0,2'b00}选Macro0，{1,2'b11}选Macro7；sram_wrdata整条1024bit只写选中的Macro，不按8个Macro切分。计算时使能的Macro共享当前issue选定的权重行地址，分别从各自的SRAM读取该行。
+Macro 编号为 0～7。常规 SRAM 访问按 `sram_macro_group` 选择 Macro 0～3 或 4～7，`sram_bank_sel` 选择组内共用的 OC。1024 位读写数据按 Macro 编号由低到高分成四段，每段 256 位。计算时，使能的 Macro 共享当前 issue 选定的权重行地址，分别从各自的 SRAM 读取所需 OC。[常规 SRAM 接口](Cluster_Weight_SRAM_Interface.md)
 
 - cim_macro_en_mask[m]对应Macro m，bit0是Macro0。
 - cim_macro_oc_mask[4*m+c]对应Macro m的本地OC c，c为0～3。

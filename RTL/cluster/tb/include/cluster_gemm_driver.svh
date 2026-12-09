@@ -43,32 +43,32 @@ endtask
 // Preload four N4 tiles into rows 0x40..0x43 of the SAME eight Macros.
 // Selecting a new row at the next batch changes N without reloading SRAM.
 task automatic load_gemm_weights();
-  for (int tile = 0; tile < N_TILES; tile++)
-    for (int macro = 0; macro < 8; macro++) begin
-      @(negedge clock);
-      sram_row_addr = WEIGHT_ADDR + 8'(tile);
-      sram_cs_en = 1;
-      sram_wr_en = 1;
-      sram_macro_group = 1'(macro / 4);
-      sram_bank_sel = 2'(macro % 4);
-      sram_wrdata[0] = weight_rows[8*tile+macro];
-      $display(string'({"[WEIGHT_WRITE] time=%0.3f ns description=load-single-cluster-N-tile ",
-                        "tile=%0d macro=%0d address=0x%02h k=%0d..%0d"}), $realtime, tile, macro, sram_row_addr,
-                 32 * macro, 32 * macro + 31);
-    end
+  logic [1023:0] group_data;
+  for (int access = 0; access < 2; access++)
+    for (int row = 0; row < N_TILES; row++)
+      for (int group = 0; group < 2; group++)
+        for (int oc = 0; oc < 4; oc++) begin
+          for (int lane = 0; lane < 4; lane++)
+            group_data[256*lane+:256] = weight_rows[8*row+4*group+lane][256*oc+:256];
+          @(negedge clock);
+          sram_cs_en = 1;
+          sram_wr_en = access == 0;
+          sram_macro_group = 1'(group);
+          sram_bank_sel = 2'(oc);
+          sram_row_addr = WEIGHT_ADDR + 8'(row);
+          sram_wmask = 4'b0000;
+          sram_wrdata[0] = group_data;
+          if (access == 0)
+            $display("[WEIGHT_WRITE] time=%0.3f ns group=%0d oc=%0d address=0x%02h",
+                     $realtime, group, oc, sram_row_addr);
+          else begin
+            @(posedge clock);
+            #2ns;
+            if (!sram_rd_valid[0] || sram_rd_data[0] !== group_data)
+              $fatal(1, "GEMM: SRAM readback mismatch group=%0d oc=%0d row=%0d", group, oc, row);
+          end
+        end
   @(negedge clock);
-  sram_wr_en = 0;
-  for (int tile = 0; tile < N_TILES; tile++)
-    for (int macro = 0; macro < 8; macro++) begin
-      sram_row_addr = WEIGHT_ADDR + 8'(tile);
-      sram_macro_group = 1'(macro / 4);
-      sram_bank_sel = 2'(macro % 4);
-      @(posedge clock);
-      #2ns;  // Sample after the v2 SRAM clock delay.
-      if (!sram_rd_valid[0] || sram_rd_data[0] !== weight_rows[8*tile+macro])
-        $fatal(1, "GEMM: weight readback mismatch tile=%0d macro=%0d", tile, macro);
-      @(negedge clock);
-    end
   sram_cs_en = 0;
 endtask
 

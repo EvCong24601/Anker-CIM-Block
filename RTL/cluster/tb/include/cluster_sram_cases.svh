@@ -10,26 +10,37 @@ function automatic logic [1023:0] sram_pattern(int m, int a, int salt);
   for (int b = 0; b < 128; b++) row[8*b+:8] = 8'(m * 37 + a * 13 + b * 7 + salt);
   return row;
 endfunction
-task automatic sram_write(int m, int a, logic [1023:0] data, logic [3:0] mask, bit selected = 1);
-  // Drive on the falling edge and commit on the rising edge; the mirror updates per byte
-  // and the 32 B behind a 1-mask bit stays unchanged.
-  $display(string'({"[CASE_START] time=%0.3f ns suite=sram_write case=%0d ",
-                    "description=32B-active-high-mask/write-isolation macro=%0d row=%0d mask=%h cs=%0d"}), $realtime,
-             sram_write_cases, m, a, mask, selected);
+function automatic logic [1023:0] sram_group_pattern(int group, int oc, int row, int salt);
+  logic [1023:0] data, macro_row;
+  for (int lane = 0; lane < 4; lane++) begin
+    macro_row = sram_pattern(4*group + lane, row, salt);
+    data[256*lane+:256] = macro_row[256*oc+:256];
+  end
+  return data;
+endfunction
+task automatic record_sram_write(int group, int oc, int row, logic [1023:0] data, logic [3:0] mask);
+  for (int lane = 0; lane < 4; lane++)
+    if (!mask[lane]) sram_reference[4*group+lane][row][256*oc+:256] = data[256*lane+:256];
+endtask
+task automatic sram_write(int group, int oc, int row, logic [1023:0] data, logic [3:0] mask, bit selected = 1);
+  $display("[CASE_START] time=%0.3f ns suite=sram_write case=%0d group=%0d oc=%0d row=%0d mask=%h cs=%0d",
+           $realtime, sram_write_cases, group, oc, row, mask, selected);
   @(negedge clock);
   sram_cs_en = selected;
   sram_wr_en = 1;
-  sram_macro_group = 1'(m / 4);
-  sram_bank_sel = 2'(m % 4);
-  sram_row_addr = 8'(a);
+  sram_macro_group = 1'(group);
+  sram_bank_sel = 2'(oc);
+  sram_row_addr = 8'(row);
   sram_wrdata = data;
   sram_wmask = mask;
   @(posedge clock);
   #0.002;
-  for (int b = 0; b < 128; b++) if (selected && !mask[b/32]) sram_reference[m][a][8*b+:8] = data[8*b+:8];
-  // The caller can release every write pin before the SRAM's delayed edge.
+  if (selected) record_sram_write(group, oc, row, data, mask);
+  // Release the request immediately after sampling.
   sram_cs_en = 0;
   sram_wr_en = 0;
+  sram_macro_group = ~sram_macro_group;
+  sram_bank_sel = ~sram_bank_sel;
   sram_row_addr = ~sram_row_addr;
   sram_wmask = ~mask;
   sram_wrdata = ~data;
@@ -38,31 +49,29 @@ task automatic sram_write(int m, int a, logic [1023:0] data, logic [3:0] mask, b
   sram_wr_en = 0;
   sram_write_cases++;
 endtask
-task automatic sram_read_check(int m, int a, logic [3:0] mask = 0);
-  // Synchronous read: the address is sampled on the rising edge and the full 128 B is
-  // compared after that edge.
-  // DUT.mem is never used as the golden, so address-decode errors cannot be hidden by a
-  // same-source reference.
-  $display(string'({"[CASE_START] time=%0.3f ns suite=sram_read case=%0d ",
-                    "description=full-row-read/macro-row-isolation/read-ignores-mask macro=%0d row=%0d mask=%h"}),
-             $realtime, sram_read_checks, m, a, mask);
+task automatic sram_read_check(int group, int oc, int row, logic [3:0] mask = 0);
+  logic [1023:0] expected;
+  for (int lane = 0; lane < 4; lane++)
+    expected[256*lane+:256] = sram_reference[4*group+lane][row][256*oc+:256];
+  $display("[CASE_START] time=%0.3f ns suite=sram_read case=%0d group=%0d oc=%0d row=%0d mask=%h",
+           $realtime, sram_read_checks, group, oc, row, mask);
   @(negedge clock);
   sram_cs_en = 1;
   sram_wr_en = 0;
-  sram_macro_group = 1'(m / 4);
-  sram_bank_sel = 2'(m % 4);
-  sram_row_addr = 8'(a);
+  sram_macro_group = 1'(group);
+  sram_bank_sel = 2'(oc);
+  sram_row_addr = 8'(row);
   sram_wmask = mask;
   @(posedge clock);
-  #2ns;  // Sample after the v2 SRAM clock delay.
-  if (!sram_rd_valid || sram_rd_data !== sram_reference[m][a])
-    $fatal(1, "SRAM read mismatch macro=%0d row=%0d mask=%h", m, a, mask);
+  #2ns;
+  if (!sram_rd_valid || sram_rd_data !== expected)
+    $fatal(1, "SRAM read mismatch group=%0d oc=%0d row=%0d mask=%h", group, oc, row, mask);
   if (cmd_ready_o !== 0) $fatal(1, "Command ready during regular SRAM access");
   sram_read_checks++;
   @(negedge clock);
   sram_cs_en = 0;
   #0.002;
-  if (!sram_rd_valid || sram_rd_data !== sram_reference[m][a])
+  if (!sram_rd_valid || sram_rd_data !== expected)
     $fatal(1, "Read response changed when request CS dropped");
   @(posedge clock);
   #0.002;
@@ -105,48 +114,51 @@ task automatic sram_compute_check(bit patched);
   repeat (3) @(negedge clock);
 endtask
 task automatic run_sram_cases;
-  // Scenario order: all addresses -> all masks/isolation -> CS off -> back-to-back writes
-  // -> reset_n retention -> per-Macro write/readback -> write-to-compute, Hold invalidation
-  // and all-masked retention.
-  int a;
-  logic [7:0] saved_hold;
-  // Every physical address and Macro has a distinct complete row.
-  for (int m = 0; m < 8; m++) for (int row = 0; row < 256; row++) sram_write(m, row, sram_pattern(m, row, 0), 4'h0);
-  for (int m = 0; m < 8; m++) for (int row = 0; row < 256; row++) sram_read_check(m, row);
-  // All masks at low/high and interior addresses; verify all other Macros.
-  for (int m = 0; m < 8; m++)
+  int row, group, oc;
+  logic [3:0] mask;
+  logic [1023:0] data;
+  for (int g = 0; g < 2; g++) for (int c = 0; c < 4; c++)
+    for (int a = 0; a < 256; a++) sram_write(g, c, a, sram_group_pattern(g, c, a, 0), 4'h0);
+  for (int g = 0; g < 2; g++) for (int c = 0; c < 4; c++)
+    for (int a = 0; a < 256; a++) sram_read_check(g, c, a);
+  // Verify neighboring groups and OCs after each masked write.
+  for (int g = 0; g < 2; g++) for (int c = 0; c < 4; c++)
     for (int boundary = 0; boundary < 4; boundary++) begin
       case (boundary)
-        0: a = 0;
-        1: a = 1;
-        2: a = 127;
-        default: a = 255;
+        0: row = 0;
+        1: row = 1;
+        2: row = 127;
+        default: row = 255;
       endcase
-      for (int mask = 0; mask < 16; mask++) begin
-        sram_write(m, a, sram_pattern(m, a, mask + 91), 4'(mask));
-        for (int other = 0; other < 8; other++) sram_read_check(other, a, 4'(mask));
+      for (int k = 0; k < 16; k++) begin
+        sram_write(g, c, row, sram_group_pattern(g, c, row, k + 91), 4'(k));
+        for (int other_group = 0; other_group < 2; other_group++)
+          for (int other_oc = 0; other_oc < 4; other_oc++)
+            sram_read_check(other_group, other_oc, row, 4'(k));
       end
     end
-  // With CS low writes must have no effect; read ignores all 16 masks.
-  for (int m = 0; m < 8; m++) begin
-    sram_write(m, 0, '1, 4'h0, 0);
-    for (int mask = 0; mask < 16; mask++) sram_read_check(m, 0, 4'(mask));
+  for (int g = 0; g < 2; g++) for (int c = 0; c < 4; c++) begin
+    sram_write(g, c, 0, '1, 4'h0, 0);
+    for (int k = 0; k < 16; k++) sram_read_check(g, c, 0, 4'(k));
   end
-  // Back-to-back writes change Macro, group, row and mask on every cycle.
+  // Back-to-back writes change group, OC, row and mask.
   for (int n = 0; n < 32; n++) begin
-    $display(string'({"[CASE_START] time=%0.3f ns suite=sram_back_to_back case=%0d ",
-                      "description=consecutive-writes/change-macro-row-mask"}), $realtime, n);
+    group = n % 2;
+    oc = (n + n / 8) % 4;
+    row = 200 + n / 8;
+    mask = 4'(n);
+    data = sram_group_pattern(group, oc, row, n + 171);
     @(negedge clock);
     sram_cs_en = 1;
     sram_wr_en = 1;
-    sram_macro_group = 1'((n % 8) / 4);
-    sram_bank_sel = 2'(n % 4);
-    sram_row_addr = 8'(200 + n / 8);
-    sram_wmask = 4'(n % 16);
-    sram_wrdata = sram_pattern(n % 8, 200 + n / 8, n + 171);
+    sram_macro_group = 1'(group);
+    sram_bank_sel = 2'(oc);
+    sram_row_addr = 8'(row);
+    sram_wmask = mask;
+    sram_wrdata = data;
     @(posedge clock);
     #0.002;
-    for (int b = 0; b < 128; b++) if (!sram_wmask[b/32]) sram_reference[n%8][200+n/8][8*b+:8] = sram_wrdata[8*b+:8];
+    record_sram_write(group, oc, row, data, mask);
     sram_write_cases++;
   end
   @(negedge clock);
@@ -157,25 +169,27 @@ task automatic run_sram_cases;
   reset_n = 0;
   repeat (3) @(negedge clock);
   reset_n = 1;
-  for (int m = 0; m < 8; m++) for (int row = 0; row < 256; row++) sram_read_check(m, row);
-  // Per-Macro writes and public readback share the same addressed storage.
-  $display("[CASE_START] time=%0.3f ns suite=sram_row_load description=regular-write-and-readback-all-macros",
-           $realtime);
-  for (int m = 0; m < 8; m++) sram_write(m, 8, sram_pattern(m, 8, 231), 4'h0);
-  for (int m = 0; m < 8; m++) sram_read_check(m, 8);
-  for (int m = 0; m < 8; m++) sram_write(m, 7, {128{8'h11}}, 4'h0);
+  for (int g = 0; g < 2; g++) for (int c = 0; c < 4; c++)
+    for (int a = 0; a < 256; a++) sram_read_check(g, c, a);
+  for (int g = 0; g < 2; g++) for (int c = 0; c < 4; c++)
+    sram_write(g, c, 7, {128{8'h11}}, 4'h0);
   sram_compute_check(0);
-  saved_hold = dut.hold_valid;
-  sram_read_check(5, 8);
-  if (dut.hold_valid !== saved_hold || dut.hold_addr[5] !== 8)
-    $fatal(1, "Ordinary read did not retag the selected Macro SRAM output");
-  sram_compute_check(0);  // Macro5 must refresh Row7 rather than reuse Row8.
-  sram_write(5, 7, {128{8'h22}}, 4'b1101);  // only OC1 changes
+  sram_read_check(1, 2, 8);
+  for (int m = 0; m < 8; m++)
+    if (!dut.hold_valid[m] || dut.hold_addr[m] !== (m >= 4 ? 8'd8 : 8'd7))
+      $fatal(1, "Ordinary read did not retag only the selected Macro group");
+  sram_compute_check(0);
+  sram_write(1, 1, 7, {128{8'h22}}, 4'b1101);  // Macro 5, OC1 only.
   if (dut.hold_valid !== 8'hdf) $fatal(1, "Masked write did not invalidate only Macro5 Hold");
   sram_compute_check(1);
-  sram_write(5, 7, '1, 4'hf);
+  sram_write(1, 1, 7, '1, 4'hf);
   if (dut.hold_valid !== 8'hff) $fatal(1, "All-masked write invalidated Hold");
-  sram_read_check(5, 7);
+  // Reading OC2 at one row clobbers only that OC in DOUT. Returning to
+  // Row7 with another OC2-only read must not tag the old OC1 value as Row7.
+  sram_read_check(1, 1, 8);
+  sram_read_check(1, 2, 7);
+  if (dut.g_macro[5].u_macro.held_oc_mask !== 4'b0100)
+    $fatal(1, "Ordinary read retained stale OC validity from another row");
   sram_compute_check(1);
   $display("PASS sram_rw writes=%0d reads=%0d masks=16 macros=8 rows=256 compute=4", sram_write_cases,
            sram_read_checks);

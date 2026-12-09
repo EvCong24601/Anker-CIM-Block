@@ -36,31 +36,39 @@ task automatic send_act_frame(input cluster_ctrl_t descriptor, input logic [4095
     end
   join
 endtask
-// Load one Macro row through the public WLC port and independently read it back.
-// Initialization runs outside the monitored compute interval; one call writes
-// one 128 B row, with all four active-high mask bits cleared.
+// Load one Macro row via four OC accesses, masking the other three Macros.
 task automatic load_weight_row(input int macro_id, input logic [7:0] address, input logic [1023:0] data);
-  @(negedge clock);
-  sram_cs_en = 1;
-  sram_wr_en = 1;
-  sram_macro_group = 1'(macro_id / 4);
-  sram_bank_sel = 2'(macro_id % 4);
-  sram_row_addr = address;
-  sram_wmask = 0;
-  sram_wrdata = data;
-  @(posedge clock);
-  #0.002;
-  if (cmd_ready_o !== 0) $fatal(1, "Weight load: Command ready during SRAM write");
-  @(negedge clock);
-  sram_wr_en = 0;
-  @(posedge clock);
-  #2ns;  // Sample after the v2 SRAM clock delay.
-  if (!sram_rd_valid || sram_rd_data !== data)
-    $fatal(1, "Weight load readback mismatch macro=%0d row=%0d", macro_id, address);
+  int lane;
+  logic [1023:0] saved_response;
+  lane = macro_id % 4;
+  for (int oc = 0; oc < 4; oc++) begin
+    @(negedge clock);
+    sram_cs_en = 1;
+    sram_wr_en = 1;
+    sram_macro_group = 1'(macro_id / 4);
+    sram_bank_sel = 2'(oc);
+    sram_row_addr = address;
+    sram_wmask = ~(4'b0001 << lane);
+    sram_wrdata = '0;
+    sram_wrdata[256*lane+:256] = data[256*oc+:256];
+    @(posedge clock);
+    #0.002;
+    if (cmd_ready_o !== 0) $fatal(1, "Weight load: Command ready during SRAM write");
+  end
+  for (int oc = 0; oc < 4; oc++) begin
+    @(negedge clock);
+    sram_wr_en = 0;
+    sram_bank_sel = 2'(oc);
+    @(posedge clock);
+    #2ns;
+    if (!sram_rd_valid || sram_rd_data[256*lane+:256] !== data[256*oc+:256])
+      $fatal(1, "Weight load readback mismatch macro=%0d row=%0d oc=%0d", macro_id, address, oc);
+  end
+  saved_response = sram_rd_data;
   @(negedge clock);
   sram_cs_en = 0;
   #0.002;
-  if (!sram_rd_valid || sram_rd_data !== data) $fatal(1, "Weight load: response changed before next edge");
+  if (!sram_rd_valid || sram_rd_data !== saved_response) $fatal(1, "Weight load: response changed before next edge");
   @(posedge clock);
   #0.002;
   if (sram_rd_valid || sram_rd_data !== 0) $fatal(1, "Weight load: response did not drain");

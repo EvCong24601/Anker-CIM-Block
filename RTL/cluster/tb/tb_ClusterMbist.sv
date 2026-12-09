@@ -109,14 +109,20 @@ module tb_ClusterMbist #(parameter bit USE_CLOCK_GATING = 1);
 
   task automatic access_row(input logic [2:0] id, input bit write_access,
                             input logic [3:0] mask, input logic [1023:0] data);
-    {sram_macro_group,sram_bank_sel} = id;
+    int lane;
+    lane = int'(id[1:0]);
+    sram_macro_group = id[2];
     sram_wr_en = write_access;
-    sram_wrdata = data;
-    sram_wmask = mask;
-    sram_cs_en = 1;
-    @(negedge clock);
-    if (!write_access && (sram_rd_valid !== 1 || sram_rd_data !== data))
-      $fatal(1, "functional read failed id=%d", id);
+    sram_wmask = ~(4'b0001 << lane);
+    for (int oc = 0; oc < 4; oc++) begin
+      sram_bank_sel = 2'(oc);
+      sram_cs_en = !write_access || !mask[oc];
+      sram_wrdata = '0;
+      sram_wrdata[256*lane+:256] = data[256*oc+:256];
+      @(negedge clock);
+      if (!write_access && (sram_rd_valid !== 1 || sram_rd_data[256*lane+:256] !== data[256*oc+:256]))
+        $fatal(1, "functional read failed id=%d oc=%d", id, oc);
+    end
     sram_cs_en = 0;
     sram_wr_en = 0;
     @(negedge clock);

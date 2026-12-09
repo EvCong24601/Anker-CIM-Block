@@ -38,32 +38,32 @@ task automatic load_as_gemm_os1_ws32_w8a16_vectors();
 endtask
 
 task automatic load_as_weights();
-  for (int address = 0; address < OS * AS; address++)
-    for (int macro = 0; macro < 8; macro++) begin
-      @(negedge clock);
-      sram_cs_en = 1;
-      sram_wr_en = 1;
-      sram_row_addr = BASE_ADDR + 8'(address);
-      sram_macro_group = 1'(macro / 4);
-      sram_bank_sel = 2'(macro % 4);
-      sram_wrdata = weight_rows[address*8+macro];
-      $display(
-        "[WEIGHT_WRITE] time=%0.3f ns description=OS2-AS4-weight-layout k_tile=%0d ctx=%0d macro=%0d address=0x%02h",
-        $realtime, address / AS, address % AS, macro, sram_row_addr);
-    end
+  logic [1023:0] group_data;
+  for (int access = 0; access < 2; access++)
+    for (int row = 0; row < OS * AS; row++)
+      for (int group = 0; group < 2; group++)
+        for (int oc = 0; oc < 4; oc++) begin
+          for (int lane = 0; lane < 4; lane++)
+            group_data[256*lane+:256] = weight_rows[8*row+4*group+lane][256*oc+:256];
+          @(negedge clock);
+          sram_cs_en = 1;
+          sram_wr_en = access == 0;
+          sram_macro_group = 1'(group);
+          sram_bank_sel = 2'(oc);
+          sram_row_addr = BASE_ADDR + 8'(row);
+          sram_wmask = 4'b0000;
+          sram_wrdata = group_data;
+          if (access == 0)
+            $display("[WEIGHT_WRITE] time=%0.3f ns group=%0d oc=%0d address=0x%02h",
+                     $realtime, group, oc, sram_row_addr);
+          else begin
+            @(posedge clock);
+            #2ns;
+            if (!sram_rd_valid || sram_rd_data !== group_data)
+              $fatal(1, "AS GEMM: SRAM readback mismatch group=%0d oc=%0d row=%0d", group, oc, row);
+          end
+        end
   @(negedge clock);
-  sram_wr_en = 0;
-  for (int address = 0; address < OS * AS; address++)
-    for (int macro = 0; macro < 8; macro++) begin
-      sram_row_addr = BASE_ADDR + 8'(address);
-      sram_macro_group = 1'(macro / 4);
-      sram_bank_sel = 2'(macro % 4);
-      @(posedge clock);
-      #2ns;  // Sample after the v2 SRAM clock delay.
-      if (!sram_rd_valid || sram_rd_data !== weight_rows[address*8+macro])
-        $fatal(1, "AS GEMM: SRAM readback mismatch");
-      @(negedge clock);
-    end
   sram_cs_en = 0;
 endtask
 

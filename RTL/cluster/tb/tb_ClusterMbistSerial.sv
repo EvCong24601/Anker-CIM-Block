@@ -134,19 +134,24 @@ module tb_ClusterMbistSerial #(parameter bit USE_CLOCK_GATING = 1);
   endtask
 
   task automatic check_functional_repair(input int id);
-    {sram_macro_group, sram_bank_sel} = 3'(id);
+    int lane;
+    lane = id % 4;
+    sram_macro_group = 1'(id / 4);
     sram_wr_en = 1;
-    sram_wmask = 0;
+    sram_wmask = ~(4'b0001 << lane);
     sram_wrdata = ONES;
     sram_cs_en = 1;
-    @(negedge clock);
-    sram_cs_en = 0;
+    for (int oc = 0; oc < 4; oc++) begin
+      sram_bank_sel = 2'(oc);
+      @(negedge clock);
+    end
     sram_wr_en = 0;
-    @(negedge clock);
-    sram_cs_en = 1;
-    @(negedge clock);
-    if (sram_rd_valid !== 1 || sram_rd_data !== ONES)
-      $fatal(1, "Macro%0d functional read after repair failed", id);
+    for (int oc = 0; oc < 4; oc++) begin
+      sram_bank_sel = 2'(oc);
+      @(negedge clock);
+      if (sram_rd_valid !== 1 || sram_rd_data[256*lane+:256] !== ONES[255:0])
+        $fatal(1, "Macro%0d OC%0d functional read after repair failed", id, oc);
+    end
     sram_cs_en = 0;
     @(negedge clock);
   endtask
