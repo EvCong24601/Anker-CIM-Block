@@ -38,6 +38,8 @@ CIM 刷新在 Macro 接受输入的 C0 沿同步读 SRAM 并寄存 ACT，C1 保�
 
 有效写入只使实际写入的 Macro 的输出行标签失效。普通读在组内四个 Macro 上将 `sram_bank_sel` 解码为 one-hot `sram_roc_mask`，并将每个 Macro 的已读 OC 记录重置为这次选中的 OC。该 OC 的 256-bit 读出切片更新，其余切片保持原值。CIM 刷新按 `cim_macro_oc_mask` 读取所需 OC。同一行的后续计算可在发射沿补读尚未有效的 OC。
 
+常规读时，`sram_bank_sel[1]` 决定启用哪块 512-bit SRAM，另一块保持 `CEN=1`。`sram_bank_sel[0]` 决定被选 SRAM 的 `read_mask` 为 `2'b01`（低 256 bit）或 `2'b10`（高 256 bit）。Cluster 仍用采样的组号和 OC 编号选出返回的数据。旧版 `SingleMacro` 映射网表若没有 `sram_roc_mask` 端口，仍按整行读取，返回值由 Cluster 选出。
+
 ## 回归和日志
 
 从仓库根目录运行：

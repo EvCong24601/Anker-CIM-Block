@@ -743,9 +743,6 @@ module cluster_top #(
 `endif
       .clock(clock),
       .reset_n(reset_n),
-`ifdef CLUSTER_MAPPED_SINGLEMACRO_CONFIG_RESET
-      .rstn_config(reset_n),
-`endif
       .timing_config(timing_config_q),
       .waen(waen_q),
       .raen(raen_q),

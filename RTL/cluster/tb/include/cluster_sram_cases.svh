@@ -5,6 +5,27 @@
 // Shared signals/counters are declared in the parent TB; do not add a module or any
 // extra begin/end scope.
 
+// Check the SRAM pins at the sampling edge. The Cluster response can still
+// look correct if both SRAMs read the entire row and the output mux selects one OC.
+for (genvar macro_id = 0; macro_id < 8; macro_id++) begin : g_check_regular_sram_read
+  for (genvar bank = 0; bank < 2; bank++) begin : g_bank
+    always @(posedge clock) begin
+      logic [1:0] expected_mask;
+      logic group_selected;
+      logic expected_cen;
+      if (reset_n && sram_cs_en && !sram_wr_en && !dut.mbist_test_busy_o) begin
+        group_selected = sram_macro_group == 1'(macro_id / 4);
+        expected_mask = sram_bank_sel[1] == 1'(bank) ? (2'b01 << sram_bank_sel[0]) : 2'b00;
+        expected_cen = !group_selected || (expected_mask == 2'b00);
+        if (dut.g_macro[macro_id].u_macro.u_weight_sram.g_bank[bank].u_wrapper.u_sram.CEN !== expected_cen ||
+            (group_selected && dut.g_macro[macro_id].u_macro.u_weight_sram.g_bank[bank].u_wrapper.u_sram.read_mask !== expected_mask))
+          $fatal(1, "Regular SRAM read select mismatch macro=%0d bank=%0d group=%b OC=%0d",
+                 macro_id, bank, sram_macro_group, sram_bank_sel);
+      end
+    end
+  end
+end
+
 function automatic logic [1023:0] sram_pattern(int m, int a, int salt);
   logic [1023:0] row;
   for (int b = 0; b < 128; b++) row[8*b+:8] = 8'(m * 37 + a * 13 + b * 7 + salt);

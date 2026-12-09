@@ -61,10 +61,8 @@ if {[catch {
         [file join $RTL_PATH cluster_top.sv]]
     set rtl_defines {SYNTHESIS CLUSTER_MAPPED_SINGLEMACRO}
     current_design SingleMacro
-    # Older mapped netlists expose a separate configuration reset pin.
-    if {[sizeof_collection [get_ports -quiet rstn_config]] != 0} {
-        lappend rtl_defines CLUSTER_MAPPED_SINGLEMACRO_CONFIG_RESET
-    }
+    set mapped_sram_read_mask [expr {[sizeof_collection [get_ports -quiet sram_roc_mask*]] != 0}]
+    set mapped_config_reset [expr {[sizeof_collection [get_ports -quiet rstn_config]] != 0}]
     if {![analyze -format sverilog -define $rtl_defines $rtl_files]} {
         error "Could not analyze Cluster RTL"
     }
@@ -83,6 +81,16 @@ if {[catch {
         error "Unresolved references after link"
     }
     set macros [check_macro_hierarchy link]
+    if {$mapped_config_reset} {
+        source [file join $SCRIPT_PATH bind_singlemacro_config_reset.tcl]
+        bind_singlemacro_config_reset $macros
+    }
+    if {$mapped_sram_read_mask} {
+        source [file join $SCRIPT_PATH bind_singlemacro_sram_read_mask.tcl]
+        bind_singlemacro_sram_read_mask $macros
+    } else {
+        puts "CLUSTER_SRAM_READ_MASK_LEGACY (full-row SingleMacro reads)"
+    }
     set_ungroup $macros false
     set_boundary_optimization $macros false
     set_dont_touch $macro_design true
